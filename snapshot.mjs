@@ -25,7 +25,8 @@ async function standalone(mode) {
       () => '<script type="module">' + js.replaceAll('</script', '<\\/script') + '</script></body>',
     )
   if (
-    !js.includes('data:image/png;base64,') ||
+    (mode !== 'forest' && !js.includes('data:image/png;base64,')) ||
+    (['forest', 'launcher'].includes(mode) && !js.includes(';base64,Z2xURg')) ||
     output.filter((a) => a.type === 'chunk').length !== 1 ||
     /<script[^>]* src=|<link[^>]*stylesheet/.test(html)
   )
@@ -38,6 +39,8 @@ if (name === '--home') {
   mkdirSync(directory, { recursive: true })
   const home = await standalone('launcher')
   const train = await standalone('offline')
+  const forest = await standalone('forest')
+  writeFileSync(directory + '/forest.html', forest)
   writeFileSync(directory + '/train.html', train)
   writeFileSync(directory + '/index.html', home)
 } else {

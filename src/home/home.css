@@ -599,3 +599,66 @@ time {
 .fallback #rail {
   background: inherit;
 }
+
+#forest {
+  background: #113b46;
+}
+@media (min-width: 761px) and (orientation: landscape) and (max-width: 1190px) {
+  .card {
+    width: 13.3vw;
+  }
+  .card span {
+    left: 7%;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .transport {
+    gap: 7px;
+  }
+  .counter {
+    gap: 7px;
+    margin-right: 3px;
+  }
+  .bar {
+    width: 5vw;
+  }
+}
+@media (min-width: 761px) and (orientation: landscape) and (max-width: 905px) {
+  .card span svg,
+  .counter {
+    display: none;
+  }
+  .card {
+    width: 15vw;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .card {
+    width: calc((100% - 36px) / 4);
+  }
+  .card span {
+    font-size: clamp(11px, 2.9vw, 15px);
+    left: 0;
+    width: 100%;
+    justify-content: center;
+  }
+  .card span svg {
+    display: none;
+  }
+  #apps {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 480px) {
+  #apps {
+    gap: 9px;
+  }
+  .card {
+    width: calc((100% - 27px) / 4);
+    aspect-ratio: 1.18;
+  }
+  .card span {
+    letter-spacing: 0;
+    font-size: 12px;
+  }
+}
