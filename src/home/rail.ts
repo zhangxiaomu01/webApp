@@ -47,7 +47,7 @@ export function railway(canvas: HTMLCanvasElement, setPoster: (tile: HTMLCanvasE
     line.move(uni.travel.value)
     wake.update(Math.min(0.12, dt), step)
     sea.render(camera, 0.78, false)
-    if (!thumb && uni.cloudAtlas.value.image) {
+    if (!thumb && uni.cloudAtlas.value?.image) {
       const w = canvas.width,
         h = canvas.height
       const width = Math.min(w, 1.18 * h * s)

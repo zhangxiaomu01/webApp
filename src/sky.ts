@@ -55,7 +55,9 @@ const common = `
 
 export const atmosphere =
   common +
+  '\n#ifndef LAKE_SKY\n' +
   paintedLayers +
+  '\n#endif\n' +
   `
   varying vec3 pos;
   varying vec4 clip;
@@ -115,8 +117,13 @@ export const atmosphere =
   // Only optical depth and incident light are integrated at reduced resolution.
   // Shape the edges and the bands of sunlight in the final sky pixels.
   vec3 shadeClouds(vec3 base,vec3 d,float h,vec2 uv){
+    #ifdef LAKE_SKY
+    // Only the ray-marched field supplies fair-weather silhouettes at the lake.
+    float fair=1.-smoothstep(.26,.62,cloudiness);
+    #else
     float painted=1.-smoothstep(.535,.82,cloudiness);
     if(painted>0.)base=paintSky(base,d,h,painted);
+    #endif
     vec2 wind=clock*vec2(.98,.22);
     vec2 ray=d.xz/sqrt(h*h+.005);
     float glow=pow(max(0.,dot(d,solarDirection)),7.);
@@ -128,6 +135,7 @@ export const atmosphere =
     bright=mix(bright,vec3(.32,.39,.54)-vec3(.13,.15,.19)*cover,night);
     shade=mix(shade,vec3(.06,.10,.19)-vec3(.03,.04,.055)*cover,night);
 
+    #ifndef LAKE_SKY
     // Long strokes of cirrus behind the cumulus.
     vec2 ci=ray+wind*.032;
     float arc=detail(ci*.074,.74+clock*.001);
@@ -135,6 +143,7 @@ export const atmosphere =
     float silk=smoothstep(.092-.24*cloudiness,.26-.2*cloudiness,.28*arc+.72*veil);
     base=mix(base,bright,silk*(.34+.43*cloudiness)*smoothstep(0.,.19,cloudiness));
 
+    #endif
     // Sample the fine structure on a curved shell. Projecting it onto a
     // horizontal plane would stretch the edges into streaks near the horizon.
     vec3 p=d*(.29+.185/(.28+h))+clock*vec3(.00784,.0017,.00176);
@@ -162,6 +171,10 @@ export const atmosphere =
     float edge=smoothstep(.23,.395,density);
     float alpha=mix(edge,smoothstep(.06,.64,density),.16+.29*cover);
     alpha*=smoothstep(0.,.19,cloudiness)*mix(smoothstep(.046,.18,h),1.,cover);
+    #ifdef LAKE_SKY
+      // Sunlight penetrates shallow banks. Preserve the cores and soften the fringe.
+      alpha*=mix(1.,.24+.40*smoothstep(.15,.82,density),fair);
+    #endif
     float light=body.g+.57*erosion;
     float rim=(1.-smoothstep(.33,.53,density))*smoothstep(.09,.59,light+.22*glow);
     vec3 tint=cloudColor(shade,bright,light,rim,glow);
@@ -184,7 +197,11 @@ export const atmosphere =
     sheet*=smoothstep(.034,.135,h)*(1.-smoothstep(.42,.69,h));
     sheet*=smoothstep(.06,.26,cloudiness)*(1.-smoothstep(.55,.94,cloudiness));
     vec3 streamer=mix(shade,bright,.47+.51*smoothstep(.095,.185,ribbon+fluff*.16));
-    base=mix(base,streamer,sheet*(1.-.63*painted)*(.73+.15*gale));
+    #ifdef LAKE_SKY
+      base=mix(base,streamer,sheet*(1.-fair)*(.48+.17*gale));
+    #else
+      base=mix(base,streamer,sheet*(1.-.63*painted)*(.73+.15*gale));
+    #endif
 
     // Fast, low rain clouds have their own leading edges.
     if(cloudiness>.28){
@@ -195,6 +212,10 @@ export const atmosphere =
       vec3 low=mix(shade,bright,.09+.68*smoothstep(-.12,.31,shred));
       base=mix(base,low,front*smoothstep(.28,.92,cloudiness)*(.74+.22*gale)*smoothstep(.02,.13,h));
     }
+    #ifdef LAKE_SKY
+      // Let the veil of distant rain soften the line between peaks and cloud base.
+      base=mix(base,vec3(.49,.59,.68),rain*.65*(1.-smoothstep(.04,.31,h)));
+    #endif
     return mix(base,vec3(.68,.78,.84)*(1.-.7*night),rain*.23*(1.-smoothstep(.0,.23,h)));
   }
 
@@ -202,6 +223,10 @@ export const atmosphere =
     vec3 d=normalize(pos-cameraPosition);
     float h=clamp(d.y,0.,1.);
     vec3 base=skyColor(d,h,length(d-solarDirection));
+    #ifdef LAKE_SKY
+      // Diffuse skylight beneath a continuous rain front, including gaps between puffs.
+      base=mix(base,mix(vec3(.64,.75,.825),vec3(.24,.33,.445),smoothstep(.0,.57,h)),cover*.96);
+    #endif
     if(cloudiness>0. && h>0.){
       vec2 uv=.5+.5*clip.xy/clip.w;
       if(mirrored)uv.y=1.-uv.y;
@@ -333,6 +358,10 @@ export const cloudPass =
     vec2 farCloud=vec2(0.);
     if(rainFront>0.)farCloud=bank(d,h);
     farCloud.x*=rainFront;
-    alpha*=mix(.23+.77*smoothstep(.15,.49,h),1.,rainFront);
+    #ifdef LAKE_SKY
+      alpha*=mix(.56+.44*smoothstep(.12,.4,h),1.,rainFront);
+    #else
+      alpha*=mix(.23+.77*smoothstep(.15,.49,h),1.,rainFront);
+    #endif
     gl_FragColor=vec4(alpha,midLight,farCloud);
   }`

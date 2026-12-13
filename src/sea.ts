@@ -1,97 +1,25 @@
-import { atmosphere, cloudNoise, cloudPass } from './sky'
-import { towerField, billowField } from './towers'
 import cloudAtlasURL from '../cloud-study/clouds.png'
+import { hybridSky, noise } from './cloudscape'
 import { waveField } from './waves'
 import * as T from 'three'
 
-const noise = `
-float hash(vec2 p){
-  vec3 p3=fract(p.xyx*.1031);
-  p3+=dot(p3,p3.yzx+33.33);
-  return fract((p3.x+p3.y)*p3.z);
-}
-float noise(vec2 p){
- vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
- return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),
-            mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);
-}`
-
 export function makeSea(scene: T.Scene, renderer: T.WebGLRenderer) {
   const target = new T.WebGLRenderTarget(1, 1)
-  const cloudTarget = new T.WebGLRenderTarget(1, 1, { depthBuffer: false })
-  const mirror = new T.PerspectiveCamera()
-  const flip = new T.Matrix4().makeScale(1, -1, 1)
   const atlas = new T.TextureLoader().load(cloudAtlasURL)
   atlas.premultiplyAlpha = true
   atlas.anisotropy = 4
+  const { uniforms: sky, cloudTarget, dome, prepare } = hybridSky(renderer, 1350, atlas)
+  const mirror = new T.PerspectiveCamera()
+  const flip = new T.Matrix4().makeScale(1, -1, 1)
   const uniforms = {
-    cloudAtlas: { value: atlas },
-    volume: { value: cloudNoise() },
-    towers: { value: towerField() },
-    billows: { value: billowField() },
-    highDetail: { value: false },
-    cloudMap: { value: cloudTarget.texture },
-    sunUV: { value: new T.Vector2() },
-    solarDirection: { value: new T.Vector3() },
-    mirrored: { value: false },
-    inverseProjection: { value: new T.Matrix4() },
-    time: { value: 0 },
-    cover: { value: 0 },
-    rain: { value: 0 },
-    gale: { value: 0 },
-    swell: { value: 0 },
+    ...sky,
     coast: { value: new T.Vector2(2000, 1) },
     shelter: { value: new T.Vector3(2000, 0, 1) },
-    cloudiness: { value: 0 },
-    clock: { value: 0 },
-    wind: { value: 1 },
     motion: { value: 1 },
     travel: { value: 0 },
-    warmth: { value: 0 },
-    night: { value: 0 },
-    dawn: { value: 0 },
-    horizon: { value: new T.Color() },
     reflection: { value: target.texture },
     resolution: { value: new T.Vector2() },
   }
-  // The mirror camera flips both world Y and screen Y. Fold the lower
-  // hemisphere upwards in the cloud pass, then reuse it in both views.
-  const clouds = new T.Mesh(
-    new T.PlaneGeometry(2, 2),
-    new T.ShaderMaterial({
-      uniforms,
-      depthTest: false,
-      depthWrite: false,
-      vertexShader: `
-      varying vec3 direction;
-      uniform mat4 inverseProjection;
-      void main(){
-        gl_Position=vec4(position.xy,0.,1.);
-        direction=(inverseProjection*gl_Position).xyz*mat3(viewMatrix);
-      }`,
-      fragmentShader: cloudPass,
-    }),
-  )
-  clouds.frustumCulled = false
-  const vertexShader = `
- varying vec3 pos;
- varying vec4 clip;
- void main(){
-  pos=(modelMatrix*vec4(position,1.)).xyz;
-  clip=projectionMatrix*viewMatrix*vec4(pos,1.);
-  gl_Position=clip;
- }`
-  const dome = new T.Mesh(
-    new T.SphereGeometry(1350, 48, 32),
-    new T.ShaderMaterial({
-      uniforms,
-      vertexShader,
-      side: T.BackSide,
-      depthWrite: false,
-      fragmentShader: noise + atmosphere,
-    }),
-  )
-  dome.renderOrder = -2
   scene.add(dome)
   // Concentrate the wave mesh near the camera, with longer cells at the horizon.
   function waveGrid(segments: number) {
@@ -213,7 +141,6 @@ export function makeSea(scene: T.Scene, renderer: T.WebGLRenderer) {
   )
   ocean.rotation.x = -Math.PI / 2
   scene.add(ocean)
-  const solarRay = new T.Vector3()
   mirror.matrixAutoUpdate = false
   function render(camera: T.PerspectiveCamera, quality: number, fullClouds: boolean) {
     renderer.getDrawingBufferSize(uniforms.resolution.value)
@@ -221,29 +148,14 @@ export function makeSea(scene: T.Scene, renderer: T.WebGLRenderer) {
     ocean.geometry = quality < 0.8 ? lightGrid : grid
     const scale = Math.min(0.8 * quality, 1440 / x)
     target.setSize(Math.ceil(x * scale), Math.ceil(y * scale))
-    dome.position.copy(camera.position)
     ocean.position.set(camera.position.x, 0, camera.position.z)
-    camera.updateMatrixWorld()
     const altitude = T.MathUtils.lerp(
       T.MathUtils.lerp(0.215, 0.125, uniforms.warmth.value),
       0.185,
       uniforms.night.value,
     )
     uniforms.solarDirection.value.set(-0.55, altitude, -1).normalize()
-    if (uniforms.cloudiness.value > 0) {
-      // The drawing buffer already reflects the quality setting. Scale once.
-      const cloudScale = fullClouds ? 1 : Math.min(0.62, 1152 / x)
-      uniforms.highDetail.value = fullClouds
-      solarRay.copy(uniforms.solarDirection.value).transformDirection(camera.matrixWorldInverse)
-      if (solarRay.z < -0.001) {
-        solarRay.applyMatrix4(camera.projectionMatrix)
-        uniforms.sunUV.value.set(0.5 + 0.5 * solarRay.x, 0.5 + 0.5 * solarRay.y)
-      } else uniforms.sunUV.value.set(-1, -1)
-      cloudTarget.setSize(Math.ceil(x * cloudScale), Math.ceil(y * cloudScale))
-      uniforms.inverseProjection.value.copy(camera.projectionMatrixInverse)
-      renderer.setRenderTarget(cloudTarget)
-      renderer.render(clouds, camera)
-    }
+    prepare(camera, x, y, fullClouds)
     mirror.projectionMatrix.copy(camera.projectionMatrix)
     mirror.matrix.multiplyMatrices(flip, camera.matrixWorld).multiply(flip)
     mirror.matrixWorldNeedsUpdate = true

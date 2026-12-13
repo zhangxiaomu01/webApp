@@ -6,12 +6,24 @@
 | --- | --- | --- |
 | 海上列车 | `./train.html` | 海上漫游、天气切换、车头起波和自然消散的尾波 |
 | 菌海幽林 | `./forest.html` | 约 89 米的林间环线，可环顾、切换昼夜或跳到五个路段 |
+| 晴湖小屋 | `./lake.html` | 湖岸短途漫游，四处停靠点、360° 环顾、雪山与湖面倒影 |
 | 落日电台 | `./?app=radio` | 在日落海景中混合海浪、微风与细雨，分别调节音量 |
 | 星夜时钟 | `./?app=clock` | 显示设备本地时间，可切换 12 / 24 小时制和秒数 |
 
-离线使用时，打开 [漫游集首页](reviews/roamscapes/index.html)，将 `train.html`、`forest.html` 与它放在同一目录。运行 `npm run offline` 重新打包这三个文件。网站部署使用 `npm run build` 生成的整个 `dist` 目录。列车、森林及其首页实时预览需要 WebGL 2。
+离线使用时，打开 [漫游集首页](reviews/roamscapes/index.html)，将 `train.html`、`forest.html`、`lake.html` 与它放在同一目录。运行 `npm run offline` 重新打包这四个文件。网站部署使用 `npm run build` 生成的整个 `dist` 目录。列车、森林、湖畔及其首页实时预览需要 WebGL 2。
 
 首页代码位于 `src/home/`。列车预览使用实际列车模型、混合云和水面材质。电台与时钟使用 Canvas 生成风景，声音由 Web Audio 在本地合成。之前的评审页面仍然可以单独打开。
+
+## 晴湖小屋 · Lakeside Cottage
+
+[打开湖畔离线版](reviews/roamscapes/lake.html)。开场停在观湖台，保留左屋右湖的取景。横屏主页预览左右镜像，为标题留出空间。
+
+- 点击下方播放按钮或按 G 沿小径漫游。走到尽头后再次播放可沿原路返回。拖进度条或按 W / S 前后移动。
+- 点击地名或按 1–4 跳到观湖台、花径、庭院和廊下。全程可以拖动环顾，A / D 左右转向，T 回头，滚轮缩放，R 回到开场。
+- 点击右上角风力图标打开天气面板。C 依次切换无云、少云、多云、小雨和暴雨，B 切换无风、微风和大风。开启自动变化后每 45 秒切换一次，手动选择会退出自动变化。
+- 空格暂停或继续场景动画，暂停时切换天气会直接显示对应状态。M 开关环境音，F 切换全屏，H 隐藏界面。轻点画面或按 Esc 恢复界面。
+
+`src/lake/` 使用 Three.js 实时生成场景。`trail.ts` 定义路线与取景，`horizon.ts` 生成环绕山脊。湖畔和列车共享 `src/cloudscape.ts`、`src/sky.ts` 和 `src/weather.ts`。湖畔晴天只显示较通透的体积云，列车继续叠加手绘云层。`cottage.ts`、`cabin.ts` 和 `valley.ts` 搭建小屋、栈桥与周边景物，`meadow.ts` 生成树木和花草。`sun.ts` 预计算日照遮挡。`water.ts` 根据岸坡与水位高差绘制水线和浅滩碎浪，`scene.ts` 使用镜像相机渲染倒影。运行时无需参考 GIF 或 UE4 工程。执行 `node tests/lake.mjs` 检查路线、岸坡和模型数据。
 
 ## 菌海幽林 · Mycelial Grove
 

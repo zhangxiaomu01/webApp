@@ -25,7 +25,7 @@ async function standalone(mode) {
       () => '<script type="module">' + js.replaceAll('</script', '<\\/script') + '</script></body>',
     )
   if (
-    (mode !== 'forest' && !js.includes('data:image/png;base64,')) ||
+    (!['forest', 'lake'].includes(mode) && !js.includes('data:image/png;base64,')) ||
     (['forest', 'launcher'].includes(mode) && !js.includes(';base64,Z2xURg')) ||
     output.filter((a) => a.type === 'chunk').length !== 1 ||
     /<script[^>]* src=|<link[^>]*stylesheet/.test(html)
@@ -40,6 +40,8 @@ if (name === '--home') {
   const home = await standalone('launcher')
   const train = await standalone('offline')
   const forest = await standalone('forest')
+  const lake = await standalone('lake')
+  writeFileSync(directory + '/lake.html', lake)
   writeFileSync(directory + '/forest.html', forest)
   writeFileSync(directory + '/train.html', train)
   writeFileSync(directory + '/index.html', home)

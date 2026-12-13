@@ -159,6 +159,23 @@ try {
   assert(tick(0).swell > 0.2 && tick(0).wind < 0.02)
   for (let i = 0; i < 14 * 60; i++) tick(1 / 60)
   assert(tick(0).swell < 0.01)
+  // The lakeside panel works without train-specific controls. Paused changes
+  // update the image without advancing the wind, rainfall or day clocks.
+  const previousGet = document.getElementById
+  document.getElementById = (id) => (id === 'destinations' ? null : previousGet(id))
+  els.wind.click()
+  assert.equal(els.weather.hidden, false)
+  const { time, clock } = tick(0)
+  els.skies.children[4].click()
+  els.winds.children[2].click()
+  const storm = tick(0, true)
+  assert.equal(storm.time, time)
+  assert.equal(storm.clock, clock)
+  assert.equal(storm.rain, 1)
+  assert.equal(storm.swell, 1)
+  els.skies.children[0].click()
+  assert.equal(tick(0, true).rain, 0)
+  assert.equal(tick(0).cover, 0)
   console.log(combos, 'manual combinations, 315s cycle and slow/fast transitions OK')
 } finally {
   await server.close()

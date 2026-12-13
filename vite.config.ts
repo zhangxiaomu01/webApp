@@ -6,13 +6,13 @@ export default defineConfig(({ mode }) => ({
   build: {
     rollupOptions: {
       input:
-        mode === 'forest'
-          ? 'forest.html'
+        mode === 'forest' || mode === 'lake'
+          ? mode + '.html'
           : mode === 'launcher'
             ? 'index.html'
             : ['study', 'snapshot', 'offline'].includes(mode)
               ? 'train.html'
-              : ['index.html', 'train.html', 'forest.html'],
+              : ['index.html', 'train.html', 'forest.html', 'lake.html'],
     },
   },
   plugins: [

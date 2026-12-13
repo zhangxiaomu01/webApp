@@ -20,6 +20,14 @@ const apps = [
     icon: '<path d="M2 12a10 9 0 0 1 20 0Q12 15 2 12ZM10 14l-1 6q3 2 6 0l-1-6M9 7h.5M15 9h.5"/>',
   },
   {
+    title: '晴湖小屋',
+    english: 'Lakeside Cottage',
+    text: '沿着开满野花的湖岸，看云影在水面散开。',
+    start: '来到湖畔',
+    url: './lake.html',
+    icon: '<path d="M3 11 12 4l9 7M6 9v6h12V9M4 19q2-2 4 0t4 0 4 0 4 0"/><circle cx="12" cy="10" r="1.5"/>',
+  },
+  {
     title: '落日电台',
     english: 'Sunset Radio',
     text: '调和海浪与细雨，听一场海边的日落。',
@@ -43,7 +51,7 @@ const radio = query === 'radio',
   clock = query === 'clock',
   inside = radio || clock
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-let selected = radio ? 2 : clock ? 3 : 0
+let selected = inside ? apps.findIndex((app) => app.url === '?app=' + query) : 0
 let paused = reduced.matches,
   elapsed = 0,
   last = performance.now()
@@ -99,6 +107,7 @@ const movies: Array<((dt: number) => void) | undefined> = []
 const cards: HTMLButtonElement[] = []
 let railStarted = false
 let forestStarted = false
+let lakeStarted = false
 function setPoster(index: number, tile: HTMLCanvasElement) {
   // A static preview survives the browser discarding an idle canvas.
   cards[index].querySelector('img')!.src = tile.toDataURL()
@@ -141,8 +150,42 @@ function prepare(i: number) {
       .catch(() => {
         if (selected === 1) notify('森林预览需要支持 WebGL 2 的浏览器')
       })
-  } else if (i > 1 && !movies[i]) {
-    const render = landscape(canvases[i], i === 3)
+  } else if (i === 2 && !lakeStarted) {
+    lakeStarted = true
+    import('../lake/scene')
+      .then(({ lakeside }) => {
+        const screen = canvases[i]
+        const view = lakeside(screen, true)
+        movies[i] = (dt) => view.draw(Math.min(dt, 0.12))
+        movies[i](0)
+        const tile = document.createElement('canvas')
+        tile.width = 420
+        tile.height = 240
+        const ratio = Math.min(screen.width / 420, screen.height / 240)
+        tile
+          .getContext('2d')!
+          .drawImage(
+            screen,
+            (screen.width - 420 * ratio) / 2,
+            (screen.height - 240 * ratio) / 2,
+            420 * ratio,
+            240 * ratio,
+            0,
+            0,
+            420,
+            240,
+          )
+        setPoster(i, tile)
+        window.addEventListener('resize', () => {
+          view.resize()
+          movies[i]!(0)
+        })
+      })
+      .catch(() => {
+        if (selected === i) notify('湖畔预览需要支持 WebGL 2 的浏览器')
+      })
+  } else if (i > 2 && !movies[i]) {
+    const render = landscape(canvases[i], i === 4)
     let age = 0
     movies[i] = (dt) => render((age += dt))
   }
@@ -221,12 +264,15 @@ if (inside) {
       '<img alt=""><span><svg viewBox="0 0 24 24">' + app.icon + '</svg>' + app.title + '</span>'
     $('apps').append(b)
     cards.push(b)
-    if (i === 1) {
+    if (i === 1 || i === 2) {
       const tile = b.querySelector('img')!
-      tile.src = new URL('../forest/cover.svg', import.meta.url).href
+      tile.src =
+        i === 1
+          ? new URL('../forest/cover.svg', import.meta.url).href
+          : new URL('../lake/cover.svg', import.meta.url).href
     } else if (i > 1) {
       const tile = document.createElement('canvas')
-      landscape(tile, i === 3, true)
+      landscape(tile, i === 4, true)
       setPoster(i, tile)
     }
     b.onclick = () => select(i)
@@ -282,9 +328,9 @@ function animate(now: number) {
         distance,
         selected === 0 && playing,
         0.85,
-        selected === 3 ? 0.26 : 0.72,
+        selected === 4 ? 0.26 : 0.72,
         0,
-        selected === 2 ? 0.75 : 0,
+        selected === 3 ? 0.75 : selected === 2 ? 0.28 : 0,
       )
   }
 }

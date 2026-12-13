@@ -19,7 +19,8 @@ const progression = [
 ]
 const $ = (id: string) => document.getElementById(id)!
 
-export function weather() {
+export type Climate = ReturnType<ReturnType<typeof weather>>
+export function weather(onChange?: () => void) {
   const panel = $('weather'),
     button = $('wind')
   let sky = 1,
@@ -33,7 +34,8 @@ export function weather() {
     button.setAttribute('aria-expanded', String(open))
   }
   button.onclick = () => {
-    if (!$('destinations').hidden) $('scenery').click()
+    const destinations = document.getElementById('destinations')
+    if (destinations && !destinations.hidden) $('scenery').click()
     expand(panel.hidden)
   }
   document.addEventListener('pointerdown', (e) => {
@@ -69,6 +71,7 @@ export function weather() {
     const label = skies[sky].name + ' · ' + winds[wind]
     button.querySelector('span')!.textContent = label
     button.setAttribute('aria-label', '天气与风力 · ' + label)
+    onChange?.()
   }
   $('weather-cycle').onclick = () => {
     automatic = !automatic
@@ -83,14 +86,15 @@ export function weather() {
     if (e.code === 'KeyC') cloudBtns[(sky + 1) % skies.length].click()
     if (['Escape', 'KeyH', 'KeyJ', 'KeyN'].includes(e.code)) expand(false)
   })
-  return (dt: number) => {
+  return (dt: number, immediate = false) => {
     if (automatic && (timer += dt) >= 45) {
       timer -= 45
       step = (step + 1) % progression.length
       ;[sky, wind] = progression[step]
       refresh()
     }
-    const damp = (x: number, y: number, k: number) => T.MathUtils.damp(x, y, k, dt)
+    const damp = (x: number, y: number, k: number) =>
+      immediate ? y : T.MathUtils.damp(x, y, k, dt)
     state.time += dt
     const preset = skies[sky]
     // The cloud front precedes the rain. Swells outlast a passing gust.
