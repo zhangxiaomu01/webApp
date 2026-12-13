@@ -1,0 +1,47 @@
+#cloud-study {
+  pointer-events: auto;
+  background: #0e334fb5;
+  border: 1px solid #ffffff60;
+  padding: 4px;
+  gap: 2px;
+  white-space: nowrap;
+  backdrop-filter: blur(16px);
+}
+#cloud-study button {
+  font-size: 14px;
+  height: 35px;
+  padding: 0 14px;
+}
+#cloud-study kbd {
+  font: 12px monospace;
+  border: 1px solid #ffffff80;
+  border-radius: 5px;
+  padding: 2px 5px;
+  margin: 0 10px 0 5px;
+}
+@media (max-width: 800px) {
+  #cloud-study button {
+    font-size: 12px;
+    padding: 0 9px;
+    height: 30px;
+  }
+  #cloud-study kbd {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+  }
+  #cloud-study {
+    position: absolute;
+    top: calc(100% + 9px);
+  }
+  #weather,
+  #destinations {
+    z-index: 3;
+  }
+  #fps {
+    top: 103px;
+  }
+}
