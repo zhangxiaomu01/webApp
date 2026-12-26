@@ -1,0 +1,4 @@
+[agents]
+enabled = true
+# 主对话担任 PM，四个专业岗位各占一个子线程。
+max_concurrent_threads_per_session = 4
