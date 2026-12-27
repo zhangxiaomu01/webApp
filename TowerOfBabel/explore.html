@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灰汀庄园 · 三镇漫游</title>
+<link rel="stylesheet" href="src/tour.css">
+<link rel="stylesheet" href="src/explore.css">
+</head>
+<body>
+<main id="stage" aria-label="灰汀庄园漫游">
+  <section id="world" aria-label="当前地点">
+    <div id="terrain"><div id="picture"></div><div id="light"></div><div id="dust"></div>
+    <div id="people"></div><div id="player" class="actor"><i></i></div>
+    <div id="points"></div><div id="ping"></div></div>
+  </section>
+  <div id="hud">
+    <header>
+      <button id="location" title="展开地图 (M)"><span id="compass">✥</span><span><small id="region"></small><strong id="place"></strong></span></button>
+      <div id="times" aria-label="切换时段"></div>
+      <nav>
+        <button id="map" title="路线地图 (M)"><svg viewBox="0 0 28 28"><path d="M3 6l7-3 8 3 7-3v19l-7 3-8-3-7 3ZM10 3v19M18 6v19"/></svg>地图</button>
+        <button id="roster" title="寻找人物 (R)"><svg viewBox="0 0 28 28"><circle cx="11" cy="9" r="5"/><path d="M2 24q0-8 9-8t9 8M19 5q7 4 0 8M20 16q6 2 6 7"/></svg>人物</button>
+        <button id="notes" title="巡游笔记 (N)"><svg viewBox="0 0 28 28"><path d="M14 6Q8 3 2 5v18q7-2 12 1 5-3 12-1V5q-6-2-12 1v18"/></svg>笔记</button>
+        <button id="options" title="巡游选项 (Esc)" aria-label="选项"><svg viewBox="0 0 28 28"><path d="M4 7h20M4 14h20M4 21h20"/></svg></button>
+      </nav>
+    </header>
+    <button id="radar" title="展开当地地图 (M)" aria-label="当地地图"><span id="viewbox"></span><span id="me"></span></button>
+    <div id="roads"></div>
+    <footer><span id="hint"></span><button id="clean" title="显隐界面 (H)">隐藏界面　H</button></footer>
+  </div>
+  <section id="modal" role="dialog" aria-modal="true" hidden>
+    <div id="sheet"><button id="close" aria-label="关闭">×</button><div id="body"></div></div>
+  </section>
+  <div id="notice" role="status" hidden></div>
+</main>
+<script src="src/walk.js"></script>
+<script src="src/sound.js"></script>
+<script src="docs/design/tour-cast.js"></script>
+<script src="src/tour-state.js"></script>
+<script src="src/tour-places.js"></script>
+<script src="src/fields.js"></script>
+<script src="src/field-walk.js"></script>
+<script src="src/explore.js"></script>
+</body>
+</html>

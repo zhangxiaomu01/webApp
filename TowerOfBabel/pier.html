@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第四双靴子 · 灰汀庄园</title>
+  <link rel="stylesheet" href="src/pier.css">
+</head>
+<body>
+<main id="game" aria-label="石堤村遭遇试玩">
+  <section id="scene" aria-label="浮桥">
+    <div id="lake"></div>
+    <div class="person" id="eli"><i></i></div>
+    <div class="person" id="tao"><i></i></div>
+    <div class="person" id="ghost" hidden><i></i></div>
+    <div id="shade"></div>
+    <header>
+      <div class="where">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 2 58 30 30 58 2 30Z M15 30h30l-5 7H20zM30 28V12l11 14h-9M27 18l-8 8h8M20 41q5-3 10 0t10 0"/></svg>
+        <div><h1>石堤村 · 西浮桥</h1><small>周六入夜　／　第四双靴子</small></div>
+      </div>
+      <nav>
+        <button id="history" title="查看记录 (J)"><svg viewBox="0 0 32 32"><path d="M16 8Q11 5 3 6v20q8-3 13 0 5-3 13 0V6q-8-1-13 2v18M7 11l5 1M7 16l5 1M20 12l5-1M20 17l5-1"/></svg>记录</button>
+        <button id="mute" title="音效 (M)" aria-label="关闭音效"><svg viewBox="0 0 32 32"><path d="M4 12H10L17 6V26L10 20H4Z"/><path id="waves" d="M21 12Q25 16 21 20M25 8Q33 16 25 24"/></svg></button>
+        <button id="restart" title="重新开始" aria-label="重新开始"><svg viewBox="0 0 32 32"><path d="M5 13a11 11 0 1 1 2 11M5 5v8h8"/></svg></button>
+      </nav>
+    </header>
+    <footer>
+      <div id="stats">
+        <strong>伊莱</strong>
+        <label>生命 <b id="hp"></b><meter id="health" max="10"></meter></label>
+        <label>理智 <b id="san"></b><meter id="mind" max="60"></meter></label>
+      </div>
+      <div id="threat"></div>
+    </footer>
+  </section>
+  <section id="desk">
+    <article aria-live="polite">
+      <div id="eyebrow"></div>
+      <h2 id="title"></h2>
+      <p id="story"></p>
+      <div id="outcome"></div>
+    </article>
+    <div id="choices"></div>
+  </section>
+  <dialog id="modal"><h2 id="modalTitle"></h2><div id="entries"></div>
+    <div class="buttons"><button id="confirm">重新开始</button><button id="back" autofocus>返回</button></div>
+  </dialog>
+</main>
+<script src="src/sound.js"></script>
+<script src="src/encounter.js"></script>
+<script src="src/pier.js"></script>
+</body>
+</html>
