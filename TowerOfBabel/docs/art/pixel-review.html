@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灰汀庄园 · 像素美术评审</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#121b1f;color:#f2e6d1;--gold:#e1b776;--line:#3c4748;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+body{margin:auto;width:min(1320px,92vw)}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}button{background:none;font:inherit;color:inherit;padding:6px 13px;border:1px solid #586061;cursor:pointer}button:hover,button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#e6b97210}
+header,.tools,.bar,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:22px 0 16px;border-bottom:1px solid var(--line)}.kicker{letter-spacing:.14em;color:var(--gold);font:13px Georgia,serif}
+h1,h2{font:500 clamp(22px,3vw,36px)/1.25 Georgia,SimSun,serif;letter-spacing:.08em;margin:0}h2{font-size:24px}.tools{gap:8px}nav{display:flex;gap:14px}nav a{color:#d7d9cf}
+.bar{margin:23px 0 14px}p{margin:10px 0 16px;color:#b8c3c2}small{font-size:13px;color:#b8c3c2}
+figure{margin:0;position:relative;container-type:inline-size}figure img{display:block;width:100%;height:auto}.location{position:absolute;top:4%;left:2.5%;background:#10191fe6;border:1px solid #bba176;padding:1cqw 2cqw;box-shadow:inset 0 0 0 3px #17242b,0 3px 12px #0004;color:#fff0d2;font-size:1.35cqw;letter-spacing:.1em}.location small{display:block;color:#ddb978;font-size:1cqw}
+.quote{position:absolute;bottom:4%;left:15%;width:70%;background:#121c22f5;padding:1.1cqw 2.2cqw;border:1px solid #c5995e;box-shadow:0 0 0 3px #101617cf;color:#fff4de;font:1.62cqw/1.5 SimSun,serif}.quote b{display:block;color:var(--gold);font:1.25cqw system-ui;margin:0 0 .25cqw}.quote:after{content:'◆';position:absolute;color:var(--gold);font-size:1cqw;right:1.5cqw;bottom:1cqw}
+#screen{max-width:min(100%,132vh);margin:auto;background:#0d1416}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px auto;max-width:min(100%,132vh)}.tabs button{display:flex;align-items:center;gap:15px;text-align:left;padding:6px 10px 6px 6px}.tabs img{width:26%;display:block}.tabs span{letter-spacing:.06em}
+section{padding:10px 0 26px;border-bottom:1px solid var(--line)}.row{margin-top:12px}.tools label{cursor:pointer}input{accent-color:#d9ac70;vertical-align:middle}#panel{background:#d6c3a6;overflow:hidden;padding:2% 0 0;position:relative}#panel img{display:block;width:100%;image-rendering:pixelated}
+#panel.dark,#compare.dark{background:#334247}.legends{display:flex;justify-content:space-around;padding:12px 0;gap:8px;flex-wrap:wrap;font-size:14px}
+#compare{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:22px 14px;background:#d6c3a6;color:#242324}.dark .unit{color:#f2e6d1}.unit{text-align:center;font-size:13px}.sprite{position:relative;overflow:hidden;margin:0 auto 8px}.sprite img{position:absolute;image-rendering:pixelated;max-width:none}.sprite.lines:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent calc(35% - 1px),#b15131 calc(35% - 1px),#b15131 35%,transparent 35%);pointer-events:none}
+footer{padding:24px 0 48px}.note{color:#cbbda5;font-size:14px}article{display:flex;gap:15px;align-items:start}article span{flex:none;color:var(--gold)}article p{margin:0 0 12px}
+@media(max-width:680px){body{width:94vw}header{padding-top:12px}button{padding:5px 9px;font-size:13px}.tabs{gap:6px}.tabs button{display:block;padding:4px;text-align:center}.tabs img{width:100%;margin-bottom:6px}.tabs span{font-size:12px}nav{font-size:13px}h2{font-size:21px}.bar{margin:16px 0 10px}#compare{gap:8px}.legends{font-size:12px}}
+</style></head>
+<body>
+<header><div><div class="kicker">TOWER OF BABEL　 /　 ART REVIEW　02</div><h1>灰汀庄园</h1></div><nav><a href="#scene">场景</a><a href="#cast">人物</a><a href="#scale">比例对照</a><a href="grey-manor.html">上轮概念稿 ↗</a></nav></header>
+<section id="scene">
+<div class="bar"><h2>游戏画面预览</h2><div class="tools"><label><input id="ui" type="checkbox" checked> 模拟界面</label>　<a id="full" target="_blank" rel="noopener">查看原图 ↗</a></div></div>
+<figure id="screen"><img id="scenePic" alt=""><div id="overlay"><div class="location"><small id="time"></small><span id="place"></span></div><div class="quote"><b id="who"></b><span id="words"></span></div></div></figure>
+<div class="tabs" id="tabs"></div>
+<p class="note" id="caption"></p>
+</section>
+<section id="cast">
+<div class="bar"><h2>人物站姿</h2><div class="tools" id="groups"></div></div>
+<div id="panel"><img id="sheet" alt=""></div><div id="names" class="legends"></div>
+<div class="row"><button id="bg">深色底</button><small id="spec"></small><a id="sheetLink" target="_blank" rel="noopener">透明底原图 ↗</a></div>
+</section>
+<section id="scale">
+<div class="bar"><h2>同高对照</h2><div class="tools"><label><input type="checkbox" id="line"> 头高参考线</label>　<label>成人高度 <input type="range" min="38" max="228" step="2" value="114" id="size"> <output id="n"></output></label></div></div>
+<div id="compare"></div>
+<p>左起首位为你提供的 351 号参考角色，取第三行第一帧。其余为新画稿。参考线标在成人全高约 35% 处，便于比较发顶至下巴的距离。这里的继承人采用 C 稿，皮普按成人的 70% 示意。</p>
+</section><section>
+<h2>本轮看什么</h2>
+<article><span>01</span><p>室外的伊莱约占画高 15%，室内约占 19%。先看场景能否一眼找到他，再看靠近角色后能否分清表情和衣着。</p></article>
+<article><span>02</span><p>晚餐里的信件是气氛示意，正式画面应只出现六封继承信。东翼以粉笔铁轨刚画好为准，检查线条在铜门槛处是否清晰。</p></article>
+<article><span>03</span><p>当前为静态构图与站姿评审，角色大小和道具位置仍有少量差别。切换深浅底查看边缘。正式动作表需要统一像素网格、落脚点和挎包朝向。</p></article>
+</section>
+<footer><small>1934　·　灰汀庄园　/　第一章美术探索</small><a href="prompts-v02.md">图稿记录</a></footer>
+<script>
+const $=id=>document.getElementById(id),base='../../assets/concepts/grey-manor/v02/';
+const scenes=[
+['04-shore','桦村湖岸','初秋　·　黄昏','伊莱','往水里去的那条街……我小时候走过。','远景探索　/　上方是码头，左边是学校，右侧的旧路一直伸向水下。'],
+['05-dinner','庄园晚餐','周五　·　入夜','诺拉','把信都摊开。你们看，连他手抖的地方都一样。','室内群像　/　六位继承人第一次到齐。试着从衣着和站姿找出每个人。'],
+['06-threshold','东翼教室','第一响　·　夜','皮普','你看，铁轨能画到门边。可我一迈过去，就又回来了。','调查场面　/　暗处的伊莱与明处的皮普。对话框移至教室一侧，给主角和断线让路。']
+];
+const people=[
+['01-eli','伊莱四向',['正面','向左','背面','向右']],
+['02-heirs-c','继承人 C · 推荐',['诺拉','费恩','露西','康拉德','西蒙']],
+['03-village','庄园与村民',['玛塔','黛娅','皮普']],
+['02-heirs','继承人 A',['诺拉','费恩','露西','康拉德','西蒙']],
+['02-heirs-b','继承人 B',['诺拉','费恩','露西','康拉德','西蒙']]
+];
+const file=id=>base+id+'.png';
+function controls(id,items,apply,thumb){
+ const buttons=items.map((item,i)=>{
+ const el=document.createElement('button');
+ if(thumb){const im=document.createElement('img');im.src=file(item[0]);im.alt='';el.append(im)}
+ const span=document.createElement('span');span.textContent=item[1];el.append(span);$(id).append(el);
+ el.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===el)));apply(item,i)};
+ return el
+ });buttons[0].click();return buttons
+}
+const tabs=controls('tabs',scenes,([src,place,time,who,line,desc],i)=>{
+ $('full').href=$('scenePic').src=file(src);$('scenePic').alt=place;$('place').textContent=place;
+ $('time').textContent=time;$('who').textContent=who;$('words').textContent=line;$('caption').textContent=desc;
+ document.querySelector('.quote').style.bottom=i===2?'80%':'3%';
+ document.querySelector('.quote').style.left=i===2?'35%':'15%';
+ document.querySelector('.quote').style.width=i===2?'61%':'70%';
+},true);
+$('ui').onchange=()=>$('overlay').hidden=!$('ui').checked;
+controls('groups',people,([src,label,names],i)=>{
+ $('sheetLink').href=$('sheet').src=file(src);$('sheet').alt=label;
+ $('names').replaceChildren(...names.map(n=>{const sp=document.createElement('span');sp.textContent=n;return sp}));
+ $('spec').textContent=['主角四向站姿','推荐比例','两位成人与一名儿童','备选 · 头部偏大','备选 · 身形偏长'][i]+'　/　透明 PNG';
+});
+$('bg').onclick=()=>{let dark=$('panel').classList.toggle('dark');$('compare').classList.toggle('dark',dark);$('bg').textContent=dark?'浅色底':'深色底'};
+const bounds={"01-eli.png":{"name":"01-eli.png","width":2172,"height":724,"format":"Format32bppArgb","regions":[[178,45,460,669],[686,45,948,669],[1202,45,1480,669],[1750,45,1988,669]]},"02-heirs-b.png":{"name":"02-heirs-b.png","width":2172,"height":724,"format":"Format32bppArgb","regions":[[140,78,348,678],[510,66,834,678],[982,75,1242,678],[1366,63,1634,678],[1808,72,2036,678]]},"02-heirs-c.png":{"name":"02-heirs-c.png","width":2172,"height":724,"format":"Format32bppArgb","regions":[[130,69,354,675],[506,60,842,675],[976,69,1244,675],[1354,57,1634,675],[1798,66,2036,675]]},"02-heirs.png":{"name":"02-heirs.png","width":2172,"height":724,"format":"Format32bppArgb","regions":[[80,72,384,690],[468,60,876,690],[938,66,1276,690],[1344,54,1684,690],[1784,66,2080,690]]},"03-village.png":{"name":"03-village.png","width":2172,"height":724,"format":"Format32bppArgb","regions":[[428,27,710,711],[860,15,1288,711],[1484,159,1732,711]]}};
+const samples=[['参考 351','../../Ref/modern-city-free-pack/351-1787787880896-frames64.png',384,832,[23,153,40,190],1]];
+for(const [i,p] of people.slice(0,3).entries()){
+ const meta=bounds[p[0]+'.png'];
+ meta.regions.forEach((r,j)=>{if(i===0&&j!==0)return;samples.push([i?p[2][j]:'伊莱',file(p[0]),meta.width,meta.height,r,i===2&&j===2 ? 0.70 : 1])})
+}
+const units=samples.map(([name,src,iw,ih,r,ratio])=>{
+ const u=document.createElement('div'),box=document.createElement('div'),img=document.createElement('img');
+ u.className='unit';box.className='sprite';img.src=src;img.alt=name;box.append(img);u.append(box,document.createTextNode(name));$('compare').append(u);
+ return h=>{const [x,y,x2,y2]=r,k=h*ratio/(y2-y+1),pad=name==='参考 351'?1:7;
+ box.style.width=(x2-x+1+2*pad)*k+'px';box.style.height=h*ratio+4+'px';
+ box.style.marginTop=(1-ratio)*h+'px';box.classList.toggle('lines',$('line').checked&&ratio===1);
+ img.style.width=iw*k+'px';img.style.height=ih*k+'px';img.style.left=(pad-x)*k+'px';img.style.top=2-y*k+'px'
+ }
+});
+function resize(){let h=Number($('size').value);$('n').textContent=h+' px';units.forEach(u=>u(h))}
+$('line').onchange=$('size').oninput=resize;resize()
+</script></body></html>

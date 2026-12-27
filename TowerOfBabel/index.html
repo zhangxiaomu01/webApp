@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>巴别塔 · 灰汀庄园 | 第二声钟</title>
+  <link rel="stylesheet" href="src/game.css">
+</head>
+<body>
+<main id="stage" aria-label="灰汀庄园">
+  <div id="world">
+    <div id="set"></div>
+    <svg id="chalk" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+    <div id="locals"></div><div id="eli"></div>
+    <div id="air"></div><div id="target"></div>
+    <div id="spots"></div>
+  </div>
+  <div id="hud" hidden>
+    <div id="heading"><div id="place"></div><div id="goal"></div></div>
+    <div id="tools">
+      <button id="journal" title="调查手记 (J)" aria-label="调查手记"><svg viewBox="0 0 32 32"><path d="M16 9Q10 5 3 7V25Q10 23 16 27Q22 23 29 25V7Q22 5 16 9V27M8 12L12 13M8 17L12 18M20 13L24 12M20 18L24 17"/></svg></button>
+      <button id="sound" aria-label="音效" title="音效 (M)"><svg viewBox="0 0 32 32"><path d="M4 12H10L17 6V26L10 20H4Z"/><path id="waves" d="M21 12Q25 16 21 20M25 8Q33 16 25 24"/></svg></button>
+      <button id="menu" aria-label="菜单" title="菜单 (Esc)"><svg viewBox="0 0 32 32"><path d="M5 9H27M5 16H27M5 23H27"/></svg></button>
+    </div>
+    <div id="hint"></div><output id="toast" aria-live="polite"></output>
+  </div>
+  <div id="overlay" hidden></div>
+  <div id="fade"></div>
+  <div id="home">
+    <div class="titleBlock">
+      <div class="eyebrow">巴 别 塔　　 /　　 第 一 部</div>
+      <h1>灰汀庄园</h1>
+      <div class="ornament">第二声钟</div>
+      <div id="launch"></div>
+    </div>
+    <div class="imprint">北岸共和国　 ·　 一九三四年秋</div><div class="version">试玩版　 /　 0.1</div>
+  </div>
+</main>
+<div id="rotate">横过屏幕，能看清更多细节</div>
+<script src="src/walk.js"></script>
+<script src="src/sound.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
