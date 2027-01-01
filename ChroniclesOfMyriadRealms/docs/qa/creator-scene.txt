@@ -1,0 +1,117 @@
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+
+PASS S1 calendar runs on launch
+PASS S1 advancing world and residents
+PASS S1 pause freezes clock and motion
+PASS S2 camera follows carrier
+PASS S2 Tab tracks next resident
+PASS S2 P finds first resident
+PASS S2 carrier moving without remote pay
+PASS S2 restore during walk
+PASS S3 carrier reaches work before wages
+PASS S3 following camera crosses bridge
+PASS S8 opens agenda tab
+PASS S8 agenda row 1 goes to (32.0, 56.0)
+PASS S8 agenda row 2 goes to (82.0, 44.0)
+PASS S8 agenda row 3 goes to (32.0, 56.0)
+PASS S8 agenda row 4 goes to (55.0, 61.0)
+PASS S8 agenda row 5 goes to (82.0, 44.0)
+PASS S8 agenda row 6 goes to (32.0, 56.0)
+PASS S8 agenda row 7 goes to (55.0, 61.0)
+PASS S8 agenda row 8 goes to (13.0, 22.0)
+PASS S8 follow button returns to resident
+PASS S8 biography tab
+PASS S8 daily tab, no world changes
+PASS S3 Home returns to hero
+PASS S4 region map opens
+PASS S4 region map pans to northern temple
+PASS S4 carrier outside camera
+PASS S4 atlas replaces region map
+PASS S4 work and sleep while region hidden
+PASS S4 accelerated clock
+PASS S4 F9 undoes seasonal advance and pauses
+PASS S4 keyboard control after following and restore
+PASS S5 new seed and paused
+PASS S5 west bank bridge damage blocks carrier only
+PASS S6 zoom out to northern works
+PASS S6 route from bridge to dam and breach
+PASS S6 diversion sends keeper uphill
+PASS S6 keeper reaches high ground
+PASS S6 reload mid-evacuation
+PASS S6 evacuation finishes once
+PASS S7 legacy save untouched
+PASS S7 region save untouched
+PASS scene complete
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+
+PASS C1 character creator on clean start
+PASS C1 hero, 64 residents, 8 previews and 3 bandits have complete 29-bone hierarchies
+PASS C1 no save of unconfirmed draft
+PASS C2 category 0
+PASS C2 category 1
+PASS C2 category 2
+PASS C2 category 3
+PASS C2 rotate right
+PASS C2 rotate back
+PASS C2 skeleton overlay
+PASS C3 idle grip, arm lengths and finite transforms
+PASS C3 walk grip, arm lengths and finite transforms
+PASS C3 attack grip, arm lengths and finite transforms
+PASS C3 bow grip, arm lengths and finite transforms
+PASS C3 eat grip, arm lengths and finite transforms
+PASS C3 work grip, arm lengths and finite transforms
+PASS C3 pose changes alter arm geometry
+PASS C3 paused job preview seeks to 0.88s
+  different job grips at same time: 10
+PASS C3 10 jobs change the hand position at the same instant
+PASS C3 Space loops from work to idle
+PASS C3 all four directions have valid bones for six poses
+PASS C3 movement freeze holds joints
+PASS C3 resume animates joints
+PASS C3 five different idle bearings from body editor
+PASS C4 height slider changes preview stature
+PASS C4 undo restores proportions
+PASS C4 four weapon-specific grip angles at 0.31s
+PASS C4 weapon selection starts attack preview
+PASS C4 blank name rejected
+PASS C4 first Enter exits name field
+PASS C4 apply enters world
+PASS C4 preview and player height, saved name
+PASS C4 no time leaked into creator
+PASS C4 bearing persists after weapon and clothes edits
+PASS C4 face, hair and hat persisted
+PASS C4 clothes, weapon and dyes persisted
+PASS C4 K toggles in-world skeleton overlay
+PASS C5 C reopens active avatar
+PASS C5 name field can acquire focus
+PASS C5 first Esc exits name field
+PASS C5 cancel preserves world and avatar
+PASS C5 Enter applies new appearance
+PASS C5 F9 restores saved appearance
+PASS C6 greeting moves grip bones
+PASS C7 two residents working in warehouse have different moving grips
+PASS C7 approach working carrier on foot
+PASS C7 E gives named greeting and acknowledgement
+PASS C7 resident responds with moving grip
+PASS C7 repeated greeting gives no extra mood or life entries
+PASS C8 rebuild world retains custom avatar
+PASS C9 L opens first roster page
+PASS C9 previous wraps to page four
+PASS C9 next, arrows and Esc
+PASS C9 all 16 cards select and follow their resident on page 1
+PASS C9 all 16 cards select and follow their resident on page 2
+PASS C9 all 16 cards select and follow their resident on page 3
+PASS C9 all 16 cards select and follow their resident on page 4
+PASS C9 64 distinct residents, no save changes during paused visit
+  checked 204 indexed sprites on 18 sheets
+PASS C10 sprite indices are in bounds and nonempty
+PASS scene complete
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+
+PASS L1 initial creator with a legacy save
+PASS L2 F9 opens V2 before any V3 write
+PASS L3 real V2 flood and all local schedules preserved
+PASS L4 V3 has priority over older V2
+PASS L5 no write to previous versions
+PASS L6 broken V3 does not overwrite, roll back or fall through to V2
+PASS scene complete

@@ -5,5 +5,5 @@
     <Nullable>enable</Nullable>
     <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
-  <ItemGroup><Compile Remove="tests/e2e/**/*.cs" /></ItemGroup></Project>
+  <ItemGroup><Compile Remove="tests/e2e/**/*.cs;docs/pm/week-01/output/play/**/*.cs" /></ItemGroup></Project>
 

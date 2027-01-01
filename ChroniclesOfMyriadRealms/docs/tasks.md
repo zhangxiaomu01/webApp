@@ -1,5 +1,14 @@
 # 《大千录》任务板
 
+**人族角色试玩 03 已退回。** 以下为历史任务。 [解压版](pm/week-01/output/play/Daqianlu-Bailu-03.zip) · [捏人说明与实机](pm/week-01/human-review.md) · [QA 结果](qa/creator.md) · [D33–D34](pm/week-01/minutes.md#d33)。
+
+| 编号 | 负责人 | 范围与依赖 | 验证 |
+| --- | --- | --- | --- |
+| H01 | artist | assets/human 与 docs/art/human，按 D12 拆分各方向的面部、躯干与四肢 | 图集坐标、穿戴、转身与缩放 |
+| H02 | engineer | src、tests/unit 与 docs/tech，骨架和挂点、动作、NPC、存档 | H01 与 H03 联调，真实窗口截图 |
+| H03 | pm | 与主程序约定协助 src/Creation.cs、头饰道具、界面背景和 docs/pm | 用 H02 的角色预览，应用、取消、城内复核 |
+| H04 | qa | tests/e2e 与 docs/qa，独立检查 H01–03，保存回归证据 | 旧档、角色参数与真实场景输入 |
+
 **白芦津区域试玩 02 已完成内部复核。** [启动游戏](../Play.cmd) · [解压版](pm/week-01/output/play/Daqianlu-Bailu-02.zip) · [实机画面与结果](pm/week-01/region-review.md) · [D29–D32](pm/week-01/minutes.md#d29)。首版归档，两个版本的存档各自独立。
 
 | 编号 | 负责人 | 可写范围与交付 | 验证 | 状态 |

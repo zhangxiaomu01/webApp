@@ -36,6 +36,8 @@
 | [D30](pm/week-01/minutes.md#d30) | 按职业模拟居民的一天，显示真实的起床、吃饭、上下工和就寝。 |
 | [D31](pm/week-01/minutes.md#d31) | 以一座完整城镇及周边河流、山脉为连续可探索的模拟区域。 |
 | [D32](pm/week-01/minutes.md#d32) | 设为长程任务，团队自主多轮迭代，再统一交付试玩。 |
+| [D33](pm/week-01/minutes.md#d33) | 维持白芦津区域版的美术方向与信息密度。 |
+| [D34](pm/week-01/minutes.md#d34) | 先做人族捏人与可复用的完整 2D 骨骼。 |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 
