@@ -1,0 +1,10 @@
+jian-idle frames=72 distinct=72 clear_margin=2px sole_offset=+0.85..+0.85px
+jian-walk frames=28 distinct=28 clear_margin=2px sole_offset=+0.85..+0.85px
+jian-attack frames=48 distinct=48 clear_margin=2px sole_offset=+0.35..+0.35px
+great-idle frames=72 distinct=72 clear_margin=4px sole_offset=+0.85..+0.85px
+great-walk frames=28 distinct=28 clear_margin=5px sole_offset=+0.85..+0.85px
+great-attack frames=64 distinct=64 clear_margin=3px sole_offset=+0.35..+0.35px
+spear-idle frames=72 distinct=72 clear_margin=4px sole_offset=+0.85..+0.85px
+spear-walk frames=28 distinct=28 clear_margin=5px sole_offset=+0.85..+0.85px
+spear-attack frames=52 distinct=52 clear_margin=4px sole_offset=+0.85..+0.85px
+Checked 464 frames with declared page sizes, margins and origin alignment

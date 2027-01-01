@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>白芦津 · 白衣女修演武</title>
+<style>
+*{box-sizing:border-box}body{background:#101d20;color:#ebe7d8;font:15px/1.7 "Microsoft Yahei",sans-serif;margin:0}main{width:min(1160px,96%);margin:auto;padding:3vh 1.5vw}header,.line,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}a{color:#edc38c;text-underline-offset:5px}h1{font:normal 30px/1.4 SimSun,serif;letter-spacing:.09em;margin:0}small,b{color:#9bcbb9;letter-spacing:.08em}nav{margin:20px 0 12px}button{color:inherit;background:#1a2e31;padding:8px 17px;border:1px solid #395450;border-radius:4px;cursor:pointer;font:inherit}button:hover{border-color:#e2c8a1}button[aria-pressed=true],#play{color:#1b2928;background:#eac58f}section{display:grid;grid-template-columns:1.45fr 1fr;gap:2px}article{background:radial-gradient(ellipse at 54% 52%,#4a5c59,#25363b 75%);position:relative;display:flex;align-items:center;justify-content:center}article small{position:absolute;top:9px;left:15px}canvas{display:block;width:100%;height:auto}#detail{width:95%}output{margin-left:auto;color:#edc38c;font:18px monospace}input{width:100%;accent-color:#c6aa7d;margin:20px 0}p{color:#bed0cb}details{border-top:1px solid #30484a;padding:14px 0;color:#bdcbc8}summary{cursor:pointer;color:#ebc990}img{width:100%}.push{margin-left:auto}.labels{display:flex;justify-content:space-around;padding:12px;background:#25363b} @media(max-width:690px){section{grid-template-columns:1fr}button{padding:5px 10px}.push{margin-left:0}#detail{max-width:300px}}
+</style>
+<main><header><div><small>大千录　/　白芦津</small><h1>白衣女修 · 演武</h1></div><a href="preview/Bailu.mp4">查看白芦津实景录像 ↗</a></header>
+<nav><button data-w="jian">单手剑</button><button data-w="great">双手剑</button><button data-w="spear">长枪</button><button class="push" data-k="idle">待机</button><button data-k="walk">行走</button><button data-k="attack">出招</button></nav>
+<section><article><small>全身</small><canvas id="body" width="896" height="784"></canvas></article><article><small>握持特写</small><canvas id="detail" width="612" height="456"></canvas></article></section>
+<input id="time" type="range" min="0" value="0" aria-label="帧">
+<div class="line"><button id="play">暂停</button><button id="prev">← 上一帧</button><button id="next">下一帧 →</button><button id="speed">半速</button><button id="peak">看关键帧</button><output id="read"></output></div>
+<p id="note"></p>
+<details><summary>同一招式，三种身形</summary><p>双手剑举剑与下劈。手臂、腿长和肩宽分别变化，剑柄与握距保持一致。左侧同时更换上衣和下裳。</p><div class="labels"><span>短臂 · 靛衣</span><span>标准 · 白衣</span><span>长臂 · 白衣</span></div><img src="preview/profiles.webp" alt="短臂、标准和长臂角色的双手剑动作对照"></details>
+</main>
+<script>
+const bank=__DATA__, $=s=>document.querySelector(s), body=$('#body'),detail=$('#detail'),line=$('#time');
+let w='great',k='attack',frame=0,rate=.5,playing=true,clip,pics,seq=0,last=0;
+const notes={great:'双手剑　前手近护手，后手压住柄尾。观察下劈后近袖和小指之间的空隙。',jian:'单手剑　右手直刺，左手随重心向后。留意出手到收剑之间的手腕和剑格。',spear:'长枪　后手送杆，前手导向。观察枪杆在前手掌心滑动时拇指的遮挡。'};
+function tick(){
+ if(!pics)return;
+ const {cols,w:width,h,ox,oy,count}=clip,i=Math.floor(frame)%count;
+ const ctx=body.getContext('2d'),crop=detail.getContext('2d')
+ ctx.clearRect(0,0,896,784);crop.clearRect(0,0,612,456)
+ ctx.drawImage(pics[0],(i%cols)*width,Math.floor(i/cols)*h,width,h,Math.round(277-2*ox),Math.round(731-2*oy),width*2,h*2)
+ crop.drawImage(pics[1],i%8*204+1,Math.floor(i/8)*152+1,202,150,0,0,612,456)
+ line.value=i;$('#read').textContent=String(i+1).padStart(2,'0')+' / '+count
+}
+async function load(){
+ const id=++seq;pics=null;clip=bank.clips[w][k];frame=0;line.max=clip.count-1;
+ for(const btn of document.querySelectorAll('nav button'))btn.setAttribute('aria-pressed',btn.dataset.w===w||btn.dataset.k===k)
+ $('#note').textContent=k==='attack'?notes[w]:k==='walk'?'行走　这里按固定脚点循环。打开实景演武，沿桥走动时按 J 可检查收步和出手。':'待机　观察呼吸、眨眼以及双手和武器的相对位置。'
+ let a=await Promise.all(['game/'+clip.image,'preview/'+w+'-'+k+'.webp'].map(async path=>{let im=new Image();im.src=path;await im.decode();return im}))
+ if(seq===id){pics=a;last=performance.now();tick()}
+}
+function pause(v){playing=!v;$('#play').textContent=v?'继续':'暂停'}
+function seek(n){pause(true);frame=(n+clip.count)%clip.count;tick()}
+for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>{w=btn.dataset.w||w;k=btn.dataset.k||k;load()}
+$('#speed').onclick=()=>{rate=rate===1?.5:rate===.5?.25:1;$('#speed').textContent=rate===1?'原速':rate===.5?'半速':'四分之一速'}
+$('#prev').onclick=()=>seek(Math.floor(frame)-1);$('#next').onclick=()=>seek(Math.floor(frame)+1);$('#play').onclick=()=>pause(playing)
+$('#peak').onclick=()=>seek(k==='attack'?{great:36,jian:20,spear:22}[w]:k==='walk'?7:36)
+line.oninput=()=>seek(+line.value)
+document.onkeydown=e=>{if(e.code==='Space'||e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();if(e.code==='Space')pause(playing);else seek(Math.floor(frame)+(e.code==='ArrowLeft'?-1:1))}}
+function run(t){if(playing&&pics){frame=(frame+Math.max(0,Math.min(100,t-last))*rate*.03)%clip.count;tick()}last=t;requestAnimationFrame(run)}
+load();requestAnimationFrame(run)
+</script></html>

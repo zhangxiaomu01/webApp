@@ -1,0 +1,19 @@
+Snapshot WhiteRobeLayers.json  36 bones  23 slots  6 clips
+Arm and leg lengths 88 98 139 103
+01-breath n=96 loop=0.0000px/0.0000deg(forearm-far) flips=0 min_area=0.829 default/ribbon@46 max_area=1.350
+  wrist near=0.196@10 far=0.238@90
+02-bow n=90 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.665 default/sleeve-far@54 max_area=1.545
+  wrist near=0.313@68 far=0.222@4
+03-jian n=72 loop=0.0000px/0.0000deg(forearm-far) flips=0 min_area=0.717 default/leg-near@36 max_area=1.468
+  wrist near=0.539@26.5 far=0.237@68
+  grips=0.0 tip_dx=+5.01 head_overlap_px2=0.0@0 wrap_under_near_sleeve sword-hand=23.9%@50
+04-greatsword n=84 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.282 default/sleeve-far@32 max_area=1.524
+  wrist near=0.436@42.5 far=0.331@81
+  grips=0.0,68.0 tip_dx=-0.14 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 support-hand=25.8%@46
+05-spear n=72 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.528 default/sleeve-far@46 max_area=1.509
+  wrist near=0.754@28.5 far=0.615@28.5
+  grips=0.0,105.0 tip_dx=+1.46 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 support-hand=25.2%@45
+06-walk n=30 loop=0.0000px/0.0000deg(forearm-far) flips=0 min_area=0.493 default/leg-far@20 max_area=1.339
+  wrist near=0.289@14.25 far=0.238@16.5
+  near stance=15..30 boot_y=36.90..67.66 inferred_stride=216.00 x_span@240=16.236 y_span=0.314
+  far stance=0..15 boot_y=36.90..67.66 inferred_stride=216.00 x_span@240=16.237 y_span=0.314

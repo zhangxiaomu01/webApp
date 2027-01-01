@@ -215,7 +215,7 @@ public partial class Main
         Landmark(19, 64, 2, 88); Landmark(21, 89, 3, 154); Landmark(58, 87, 1, 127);
 
         foreach (int c in path) DrawCircle(Mid(c), 2, Gold);
-        if (!hideUi && !bird && Tile(GetLocalMousePosition()) is int hover && hover >= 0) DrawRect(new Rect2(Mid(hover) - new Vector2(17, 17), new(34, 34)), new Color("ffe8ac70"), false);
+        if (study == null && !hideUi && !bird && Tile(GetLocalMousePosition()) is int hover && hover >= 0) DrawRect(new Rect2(Mid(hover) - new Vector2(17, 17), new(34, 34)), new Color("ffe8ac70"), false);
         for (int i = 0; i < Local; i++)
         {
             var s = w.Locals[i]; var p = Citizen(i); bool moving = w.Now < s.Arrive && !s.Blocked, active = !moving && !s.Blocked;
@@ -268,7 +268,8 @@ public partial class Main
             var m = Mid(Sites[t]); DrawEllipse(m + new Vector2(0, 10), 15, 6, Red, false, 1.7f);
             StampArt("folk", 12 + t % 2, m + new Vector2(0, 13), 61, flash > 0 && attack == t ? Red : Colors.White);
         }
-        if (w.Hp > 0)
+        if (study != null) DrawStudyActor();
+        else if (w.Hp > 0)
         {
             DrawEllipse(visual + new Vector2(0, 11), 16, 6, new Color("160c0580"));
             DrawEllipse(visual + new Vector2(0, 11), 18, 7, Gold, false, 1.8f);
@@ -295,7 +296,7 @@ public partial class Main
                 }
             }
         }
-        if (hideUi) return;
+        if (hideUi || study != null) return;
         int at = TargetAt(Tile(GetLocalMousePosition()));
         for (int i = 0; i < Sites.Length; i++) if ((showLabels || i == at || i == structure) && w.Durability[i] > 0)
         {

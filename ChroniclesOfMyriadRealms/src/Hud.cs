@@ -182,6 +182,7 @@ public partial class Main
     {
         if (w == null) return;
         buttons.Clear(); Box(0, 0, 1440, 840, Ink);
+        if (IsStudy) { DrawStudy(); return; }
         if (map) { Pad(1110, 72, 314, 648); DrawMap(); }
         else if (bird) DrawOverview();
         else

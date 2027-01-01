@@ -1,0 +1,94 @@
+{
+  "fps": 30,
+  "bodyHeight": 256,
+  "stride": 96,
+  "clips": {
+    "jian": {
+      "idle": {
+        "image": "jian-idle.png",
+        "cols": 8,
+        "count": 72,
+        "w": 296,
+        "h": 276,
+        "ox": 111,
+        "oy": 257.15
+      },
+      "walk": {
+        "image": "jian-walk.png",
+        "cols": 8,
+        "count": 28,
+        "w": 310,
+        "h": 278,
+        "ox": 121.5,
+        "oy": 259.15
+      },
+      "attack": {
+        "image": "jian-attack.png",
+        "cols": 8,
+        "count": 48,
+        "w": 352,
+        "h": 275,
+        "ox": 118.25,
+        "oy": 256.65
+      }
+    },
+    "great": {
+      "idle": {
+        "image": "great-idle.png",
+        "cols": 8,
+        "count": 72,
+        "w": 324,
+        "h": 276,
+        "ox": 111,
+        "oy": 257.15
+      },
+      "walk": {
+        "image": "great-walk.png",
+        "cols": 8,
+        "count": 28,
+        "w": 335,
+        "h": 278,
+        "ox": 121.5,
+        "oy": 259.15
+      },
+      "attack": {
+        "image": "great-attack.png",
+        "cols": 8,
+        "count": 64,
+        "w": 377,
+        "h": 368,
+        "ox": 122.25,
+        "oy": 349.65
+      }
+    },
+    "spear": {
+      "idle": {
+        "image": "spear-idle.png",
+        "cols": 8,
+        "count": 72,
+        "w": 337,
+        "h": 276,
+        "ox": 111,
+        "oy": 257.15
+      },
+      "walk": {
+        "image": "spear-walk.png",
+        "cols": 8,
+        "count": 28,
+        "w": 349,
+        "h": 278,
+        "ox": 121.5,
+        "oy": 259.15
+      },
+      "attack": {
+        "image": "spear-attack.png",
+        "cols": 8,
+        "count": 52,
+        "w": 410,
+        "h": 275,
+        "ox": 123,
+        "oy": 256.15
+      }
+    }
+  }
+}

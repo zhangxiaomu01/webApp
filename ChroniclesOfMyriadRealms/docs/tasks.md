@@ -1,5 +1,7 @@
 # 《大千录》任务板
 
+**白芦津演武待制作人审阅**　[D42](pm/week-01/minutes.md#d42) · [启动](../Play-WeaponStudy.cmd) · [实景录像](../assets/SpineProject/WhiteRobeMotion/preview/Bailu.mp4) · [握持逐帧对照](../assets/SpineProject/WhiteRobeMotion/Review.html) · [体型迁移说明](../assets/SpineProject/WhiteRobeMotion/README.md) · [独立验收](qa/white-robe-motion/README.md)。三种武器各含待机、行走和攻击。先看双手剑回收和长枪送杆，再决定是否向其他角色推广。
+
 **人物动作参考**　[D41](pm/week-01/minutes.md#d41) 允许用 Adjustable Mannequin 检查握持与全身重心。所有比例仍按 D12 原画校正。
 
 **白衣行者分层试作待审阅。** [D40](pm/week-01/minutes.md#d40) · [全身与手部同步回放](../assets/SpineProject/WhiteRobeLayers/Review.html) · [绑定与装备说明](../assets/SpineProject/WhiteRobeLayers/README.md)。两个 MCP 已注册并通过独立客户端实测。保留 [D39 整身网格版](../assets/SpineProject/WhiteRobe/README.md)供对比。

@@ -1,0 +1,25 @@
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+
+PASS weapon study opens paused
+PASS Tab mirrors the viewing direction without walking
+PASS Z changes magnification
+PASS G selects quarter rate
+PASS F2 hides overlay
+PASS weapon 1 moves one right-facing stride
+PASS weapon 1 retraces stride left
+PASS weapon 1 attack holds ground for 48 frames
+PASS weapon 1 repeated J did not restart attack
+PASS weapon 2 moves one right-facing stride
+PASS weapon 2 retraces stride left
+PASS weapon 2 attack holds ground for 64 frames
+PASS weapon 2 repeated J did not restart attack
+PASS weapon 3 moves one right-facing stride
+PASS weapon 3 retraces stride left
+PASS weapon 3 attack holds ground for 52 frames
+PASS weapon 3 repeated J did not restart attack
+PASS mid-walk attack lands on double support
+PASS held walk input cannot move during attack
+PASS held walk resumes after recovery
+PASS continuous playback and pause respect D
+PASS Home resets position, F5/F9 leave V2 save intact
+PASS scene complete

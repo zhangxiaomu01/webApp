@@ -1,0 +1,195 @@
+Snapshot WhiteRobeMotion.json  37 bones  24 slots  9 clips
+Arm and leg lengths 88 98 139 103
+great-attack n=64 loop=0.0000px/0.0000deg(sash-end) flips=0 min_area=0.346 default/sleeve-far@21 max_area=1.384
+  wrist near=0.207@28.75 far=0.095@25.75
+  spacing=68.000..68.000 shaft_support=68.000..68.000 off_axis=0.00000
+  grips=0.0,68.0 tip_dx=-0.14 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=12.2%@10 hand_zone=0.0%@0 xmax=-21.20 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.193 boot_tilt_span=0.081deg
+  far planted x_span=0.171 boot_tilt_span=0.077deg
+great-idle n=72 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.635 default/sleeve-far@65 max_area=1.294
+  wrist near=0.064@29 far=0.052@40
+  spacing=68.000..68.000 shaft_support=68.000..68.000 off_axis=0.00000
+  grips=0.0,68.0 tip_dx=-0.14 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=10.7%@3 hand_zone=0.0%@0 xmax=-26.66 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.130 boot_tilt_span=0.069deg
+  far planted x_span=0.138 boot_tilt_span=0.069deg
+great-walk n=28 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.507 default/leg-far@22 max_area=1.336
+  wrist near=0.069@11 far=0.068@17.5
+  spacing=68.000..68.000 shaft_support=68.000..68.000 off_axis=0.00000
+  grips=0.0,68.0 tip_dx=-0.14 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=11.0%@5 hand_zone=0.0%@0 xmax=-25.57 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near stance=14..28 boot_y=36.92..66.00 inferred_stride=240.00 x_span@240=0.128 y_span=0.129
+  far stance=0..14 boot_y=36.94..66.00 inferred_stride=240.00 x_span@240=0.128 y_span=0.115
+jian-attack n=48 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.585 default/leg-far@14 max_area=1.354
+  wrist near=0.277@18.75 far=0.072@28
+  grips=0.0 tip_dx=+0.01 head_overlap_px2=0.0@0 wrap_under_near_sleeve sword-hand=10.7%@6 hand_zone=0.0%@0 xmax=-21.75 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.190 boot_tilt_span=0.075deg
+  far planted x_span=0.120 boot_tilt_span=0.045deg
+jian-idle n=72 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.911 default/ribbon@54 max_area=1.128
+  wrist near=0.069@40 far=0.063@8
+  grips=0.0 tip_dx=+0.01 head_overlap_px2=0.0@0 wrap_under_near_sleeve sword-hand=10.0%@10 hand_zone=0.0%@0 xmax=-25.02 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.130 boot_tilt_span=0.069deg
+  far planted x_span=0.138 boot_tilt_span=0.069deg
+jian-walk n=28 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.507 default/leg-far@22 max_area=1.235
+  wrist near=0.065@18 far=0.045@27
+  grips=0.0 tip_dx=+0.01 head_overlap_px2=0.0@0 wrap_under_near_sleeve sword-hand=10.7%@4 hand_zone=0.0%@0 xmax=-25.57 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near stance=14..28 boot_y=36.92..66.00 inferred_stride=240.00 x_span@240=0.128 y_span=0.129
+  far stance=0..14 boot_y=36.94..66.00 inferred_stride=240.00 x_span@240=0.128 y_span=0.115
+spear-attack n=52 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.486 default/leg-far@16 max_area=1.878
+  wrist near=0.526@17.75 far=0.282@17.75
+  spacing=86.000..118.000 shaft_support=112.000..112.000 off_axis=0.00000
+  grips=0.0,112.0 tip_dx=+0.46 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=12.1%@5 hand_zone=0.0%@0 xmax=-19.56 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.190 boot_tilt_span=0.065deg
+  far planted x_span=0.176 boot_tilt_span=0.044deg
+spear-idle n=72 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.662 default/sleeve-far@65 max_area=1.487
+  wrist near=0.064@66 far=0.073@40
+  spacing=112.000..112.000 shaft_support=112.000..112.000 off_axis=0.00000
+  grips=0.0,112.0 tip_dx=+0.46 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=10.7%@0 hand_zone=0.0%@0 xmax=-25.57 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.130 boot_tilt_span=0.069deg
+  far planted x_span=0.138 boot_tilt_span=0.069deg
+spear-walk n=28 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.507 default/leg-far@22 max_area=1.509
+  wrist near=0.083@9.5 far=0.069@4.5
+  spacing=112.000..112.000 shaft_support=112.000..112.000 off_axis=0.00000
+  grips=0.0,112.0 tip_dx=+0.46 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=11.1%@22 hand_zone=0.0%@0 xmax=-25.57 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near stance=14..28 boot_y=36.92..66.00 inferred_stride=240.00 x_span@240=0.128 y_span=0.129
+  far stance=0..14 boot_y=36.94..66.00 inferred_stride=240.00 x_span@240=0.128 y_span=0.115
+jian idle->attack 0.000px weapon 0.00deg
+jian attack->idle 0.000px weapon 0.00deg
+jian idle->walk 0.000px weapon 0.00deg
+jian walk->idle 0.000px weapon 0.00deg
+great idle->attack 0.000px weapon 0.00deg
+great attack->idle 0.000px sash-end 0.00deg
+great idle->walk 0.000px weapon 0.00deg
+great walk->idle 0.000px weapon 0.00deg
+spear idle->attack 0.000px weapon 0.00deg
+spear attack->idle 0.000px weapon 0.00deg
+spear idle->walk 0.000px weapon 0.00deg
+spear walk->idle 0.000px weapon 0.00deg
+Snapshot short.json  37 bones  23 slots  9 clips
+Arm and leg lengths 77.44 86.24 125.1 92.7
+great-attack n=64 loop=0.0000px/0.0000deg(arm-near) flips=0 min_area=0.411 default/sleeve-far@21 max_area=1.361
+  wrist near=0.210@28.75 far=0.084@25.75
+  spacing=68.000..68.000 shaft_support=68.000..68.000 off_axis=0.00000
+  grips=0.0,68.0 tip_dx=-0.14 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=9.8%@0 hand_zone=0.0%@0 xmax=-21.75 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.182 boot_tilt_span=0.082deg
+  far planted x_span=0.153 boot_tilt_span=0.077deg
+great-idle n=72 loop=0.0000px/0.0000deg(arm-near) flips=0 min_area=0.673 default/sleeve-far@65 max_area=1.293
+  wrist near=0.075@30 far=0.045@24
+  spacing=68.000..68.000 shaft_support=68.000..68.000 off_axis=0.00000
+  grips=0.0,68.0 tip_dx=-0.14 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=9.8%@0 hand_zone=0.0%@0 xmax=-26.66 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.138 boot_tilt_span=0.070deg
+  far planted x_span=0.128 boot_tilt_span=0.070deg
+great-walk n=28 loop=0.0000px/0.0000deg(arm-near) flips=0 min_area=0.559 default/leg-far@22 max_area=1.326
+  wrist near=0.065@6.5 far=0.083@6.5
+  spacing=68.000..68.000 shaft_support=68.000..68.000 off_axis=0.00000
+  grips=0.0,68.0 tip_dx=-0.14 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=9.8%@0 hand_zone=0.0%@0 xmax=-25.57 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near stance=14..28 boot_y=36.86..63.10 inferred_stride=216.00 x_span@216=0.128 y_span=0.193
+  far stance=0..14 boot_y=36.86..63.10 inferred_stride=216.00 x_span@216=0.148 y_span=0.195
+jian-attack n=48 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.633 default/leg-far@14 max_area=1.304
+  wrist near=0.244@18.75 far=0.065@1.5
+  grips=0.0 tip_dx=+0.01 head_overlap_px2=0.0@0 wrap_under_near_sleeve sword-hand=9.7%@7 hand_zone=0.0%@0 xmax=-24.48 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.163 boot_tilt_span=0.063deg
+  far planted x_span=0.134 boot_tilt_span=0.046deg
+jian-idle n=72 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.911 default/ribbon@54 max_area=1.110
+  wrist near=0.056@6 far=0.055@8
+  grips=0.0 tip_dx=+0.01 head_overlap_px2=0.0@0 wrap_under_near_sleeve sword-hand=9.3%@0 hand_zone=0.0%@0 xmax=-26.66 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.138 boot_tilt_span=0.070deg
+  far planted x_span=0.128 boot_tilt_span=0.070deg
+jian-walk n=28 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.559 default/leg-far@22 max_area=1.235
+  wrist near=0.059@18 far=0.040@27
+  grips=0.0 tip_dx=+0.01 head_overlap_px2=0.0@0 wrap_under_near_sleeve sword-hand=9.6%@6 hand_zone=0.0%@0 xmax=-26.66 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near stance=14..28 boot_y=36.86..63.10 inferred_stride=216.00 x_span@216=0.128 y_span=0.193
+  far stance=0..14 boot_y=36.86..63.10 inferred_stride=216.00 x_span@216=0.148 y_span=0.195
+spear-attack n=52 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.546 default/leg-far@16 max_area=1.846
+  wrist near=0.538@17.75 far=0.248@17.75
+  spacing=86.000..118.000 shaft_support=112.000..112.000 off_axis=0.00000
+  grips=0.0,112.0 tip_dx=+0.46 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=10.6%@10 hand_zone=0.0%@0 xmax=-19.02 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.172 boot_tilt_span=0.060deg
+  far planted x_span=0.213 boot_tilt_span=0.053deg
+spear-idle n=72 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.697 default/sleeve-far@65 max_area=1.544
+  wrist near=0.068@33 far=0.038@53
+  spacing=112.000..112.000 shaft_support=112.000..112.000 off_axis=0.00000
+  grips=0.0,112.0 tip_dx=+0.46 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=9.8%@0 hand_zone=0.0%@0 xmax=-25.57 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.138 boot_tilt_span=0.070deg
+  far planted x_span=0.128 boot_tilt_span=0.070deg
+spear-walk n=28 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.559 default/leg-far@22 max_area=1.549
+  wrist near=0.074@9.5 far=0.068@6
+  spacing=112.000..112.000 shaft_support=112.000..112.000 off_axis=0.00000
+  grips=0.0,112.0 tip_dx=+0.46 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=9.8%@0 hand_zone=0.0%@0 xmax=-23.93 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near stance=14..28 boot_y=36.86..63.10 inferred_stride=216.00 x_span@216=0.128 y_span=0.193
+  far stance=0..14 boot_y=36.86..63.10 inferred_stride=216.00 x_span@216=0.148 y_span=0.195
+jian idle->attack 0.000px weapon 0.00deg
+jian attack->idle 0.000px weapon 0.00deg
+jian idle->walk 0.000px weapon 0.00deg
+jian walk->idle 0.000px weapon 0.00deg
+great idle->attack 0.000px weapon 0.00deg
+great attack->idle 0.000px weapon 0.00deg
+great idle->walk 0.000px weapon 0.00deg
+great walk->idle 0.000px weapon 0.00deg
+spear idle->attack 0.000px weapon 0.00deg
+spear attack->idle 0.000px weapon 0.00deg
+spear idle->walk 0.000px weapon 0.00deg
+spear walk->idle 0.000px weapon 0.00deg
+Snapshot tall.json  37 bones  23 slots  9 clips
+Arm and leg lengths 98.56 109.76 152.9 113.3
+great-attack n=64 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.283 default/sleeve-far@21 max_area=1.437
+  wrist near=0.207@28.75 far=0.106@25.75
+  spacing=68.000..68.000 shaft_support=68.000..68.000 off_axis=0.00000
+  grips=0.0,68.0 tip_dx=-0.14 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=13.0%@27 hand_zone=0.0%@0 xmax=-21.20 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.251 boot_tilt_span=0.086deg
+  far planted x_span=0.189 boot_tilt_span=0.064deg
+great-idle n=72 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.599 default/sleeve-far@65 max_area=1.299
+  wrist near=0.078@40 far=0.054@66
+  spacing=68.000..68.000 shaft_support=68.000..68.000 off_axis=0.00000
+  grips=0.0,68.0 tip_dx=-0.14 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=11.6%@0 hand_zone=0.0%@0 xmax=-25.57 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.173 boot_tilt_span=0.060deg
+  far planted x_span=0.173 boot_tilt_span=0.059deg
+great-walk n=28 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.454 default/leg-far@22 max_area=1.350
+  wrist near=0.083@19.5 far=0.079@6.5
+  spacing=68.000..68.000 shaft_support=68.000..68.000 off_axis=0.00000
+  grips=0.0,68.0 tip_dx=-0.14 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=12.0%@2 hand_zone=0.0%@0 xmax=-25.02 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near stance=14..28 boot_y=36.84..68.90 inferred_stride=264.00 x_span@264=0.097 y_span=0.205
+  far stance=0..14 boot_y=36.85..68.90 inferred_stride=264.00 x_span@264=0.168 y_span=0.200
+jian-attack n=48 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.535 default/leg-far@14 max_area=1.408
+  wrist near=0.310@18.75 far=0.086@18.25
+  grips=0.0 tip_dx=+0.01 head_overlap_px2=0.0@0 wrap_under_near_sleeve sword-hand=11.6%@0 hand_zone=0.0%@0 xmax=-21.20 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.209 boot_tilt_span=0.076deg
+  far planted x_span=0.139 boot_tilt_span=0.040deg
+jian-idle n=72 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.911 default/ribbon@54 max_area=1.147
+  wrist near=0.070@6 far=0.066@68
+  grips=0.0 tip_dx=+0.01 head_overlap_px2=0.0@0 wrap_under_near_sleeve sword-hand=11.6%@0 hand_zone=0.0%@0 xmax=-24.48 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.173 boot_tilt_span=0.060deg
+  far planted x_span=0.173 boot_tilt_span=0.059deg
+jian-walk n=28 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.454 default/leg-far@22 max_area=1.239
+  wrist near=0.054@6.5 far=0.051@14.75
+  grips=0.0 tip_dx=+0.01 head_overlap_px2=0.0@0 wrap_under_near_sleeve sword-hand=11.6%@0 hand_zone=0.0%@0 xmax=-24.48 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near stance=14..28 boot_y=36.84..68.90 inferred_stride=264.00 x_span@264=0.097 y_span=0.205
+  far stance=0..14 boot_y=36.85..68.90 inferred_stride=264.00 x_span@264=0.168 y_span=0.200
+spear-attack n=52 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.425 default/leg-far@16 max_area=1.895
+  wrist near=0.535@17.75 far=0.316@17.75
+  spacing=86.000..118.000 shaft_support=112.000..112.000 off_axis=0.00000
+  grips=0.0,112.0 tip_dx=+0.46 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=13.0%@9 hand_zone=0.0%@0 xmax=-20.66 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.186 boot_tilt_span=0.067deg
+  far planted x_span=0.161 boot_tilt_span=0.051deg
+spear-idle n=72 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.628 default/sleeve-far@65 max_area=1.437
+  wrist near=0.066@40 far=0.072@40
+  spacing=112.000..112.000 shaft_support=112.000..112.000 off_axis=0.00000
+  grips=0.0,112.0 tip_dx=+0.46 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=11.5%@0 hand_zone=0.0%@0 xmax=-25.57 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near planted x_span=0.173 boot_tilt_span=0.060deg
+  far planted x_span=0.173 boot_tilt_span=0.059deg
+spear-walk n=28 loop=0.0000px/0.0000deg(weapon) flips=0 min_area=0.454 default/leg-far@22 max_area=1.478
+  wrist near=0.076@2 far=0.075@4.5
+  spacing=112.000..112.000 shaft_support=112.000..112.000 off_axis=0.00000
+  grips=0.0,112.0 tip_dx=+0.46 head_overlap_px2=0.0@0 wrap_under_near_sleeve finger-lock=0.0%@0 hand_zone=0.0%@0 xmax=-100.00 support-hand=12.0%@3 hand_zone=0.0%@0 xmax=-25.02 pads=0%@0,0%@0,0%@0,0%@0,0%@0
+  near stance=14..28 boot_y=36.84..68.90 inferred_stride=264.00 x_span@264=0.097 y_span=0.205
+  far stance=0..14 boot_y=36.85..68.90 inferred_stride=264.00 x_span@264=0.168 y_span=0.200
+jian idle->attack 0.000px weapon 0.00deg
+jian attack->idle 0.000px weapon 0.00deg
+jian idle->walk 0.000px weapon 0.00deg
+jian walk->idle 0.000px weapon 0.00deg
+great idle->attack 0.000px weapon 0.00deg
+great attack->idle 0.000px weapon 0.00deg
+great idle->walk 0.000px weapon 0.00deg
+great walk->idle 0.000px weapon 0.00deg
+spear idle->attack 0.000px weapon 0.00deg
+spear attack->idle 0.000px weapon 0.00deg
+spear idle->walk 0.000px weapon 0.00deg
+spear walk->idle 0.000px weapon 0.00deg

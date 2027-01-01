@@ -56,6 +56,8 @@ public partial class Main : Node2D
         }
         Reset(World.Create(1701));
         paused = args.Contains("--capture") || args.Contains("--paused");
+        if (args.Contains("--jian-study")) BeginStudy(StudyProfile.Jian);
+        else if (args.Contains("--weapon-study")) BeginStudy(StudyProfile.Weapon);
     }
     void Reset(World world)
     {
@@ -150,6 +152,7 @@ public partial class Main : Node2D
     public override void _Process(double delta)
     {
         if (w == null) return;
+        if (IsStudy) { ProcessStudy(delta); return; }
         clock += delta; step -= delta; notice -= delta; walk -= delta; flash -= delta;
         if (args.Contains("--capture")) Capture();
         if (!Modal)
@@ -199,6 +202,7 @@ public partial class Main : Node2D
     public override void _Input(InputEvent e)
     {
         if (w == null) return;
+        if (IsStudy) { InputStudy(e); return; }
         if (e is InputEventKey k && k.Pressed && !k.Echo)
         {
             Key key = k.Keycode;
