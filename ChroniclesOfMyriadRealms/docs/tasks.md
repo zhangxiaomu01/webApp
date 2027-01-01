@@ -1,5 +1,7 @@
 # 《大千录》任务板
 
+**人族角色制作路线评估完成，试制待审**　[D46](pm/week-01/minutes.md#d46) · [三维换装与二维呈现](pm/week-01/character-3d-evaluation.md)。建议先用白袍正背面和斜向刺击、横劈检查肩袖与画风，再评估换装复用与人群开销。
+
 **横劈已修，俯视朝向待审**　[D45](pm/week-01/minutes.md#d45) · [横劈前后对照](../assets/SpineProject/WhiteRobeJian/preview/Shoulder.png) · [八方向预演](pm/week-01/jian-study/directions/Review.html) · [向上、向右、向下同步对照](pm/week-01/jian-study/directions/Facing.gif)。白衣角色正背面分层、斜向与正式移动出招尚未接入。
 
 **白衣女修长剑四式待实景审阅**　[D44](pm/week-01/minutes.md#d44) · [启动](../Play-JianStudy.cmd) · [同步对照](../assets/SpineProject/WhiteRobeJian/Review.html) · [原速录像](../assets/SpineProject/WhiteRobeJian/preview/Bailu-Jian.mp4) · [QA](qa/jian-transfer/README.md)。已按 [D43 参考 02](pm/week-01/jian-study/Review.html) 试迁四招，D42 独立保留。

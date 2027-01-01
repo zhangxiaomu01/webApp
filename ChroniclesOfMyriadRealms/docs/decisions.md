@@ -49,6 +49,7 @@
 | <a id="d43"></a>[D43](pm/week-01/minutes.md#d43) | 单手长剑先做挥砍、上挑、刺击、横劈四套独立 GIF 与关键姿势。待制作人确认动作后再迁移 Spine。[逐帧审阅](pm/week-01/jian-study/Review.html) |
 | <a id="d44"></a>[D44](pm/week-01/minutes.md#d44) | 制作人同意以 D43 参考 02 试迁白衣女修四式。使用独立 Spine 工程，在白芦津实景按同帧比较，保留 D42。[审阅](../assets/SpineProject/WhiteRobeJian/Review.html) |
 | <a id="d45"></a>[D45](pm/week-01/minutes.md#d45) | 横劈修订肩袖接缝。制作人指出俯视角要核对上下行走与出招。新增[八方向人偶预演](pm/week-01/jian-study/directions/Review.html)，正式角色方向方案待评审。 |
+| <a id="d46"></a>[D46](pm/week-01/minutes.md#d46) | 制作人提出评估人族三维换装与二维呈现。[PM 评估和容量核算](pm/week-01/character-3d-evaluation.md)已完成，制作路线待审。D12 画风及 D45 样片保留。 |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 
