@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大千录 · 渡口地志</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#101e21;color:#e9e4d2;font:15px/1.65 "Microsoft YaHei",sans-serif;max-width:1192px;padding:16px 24px 30px}
+header,nav,footer,.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer{justify-content:space-between}
+h1{font:30px KaiTi,serif;letter-spacing:4px;margin:0}small,.note{color:#a1b7ae;font-size:13px}button,input{font:inherit;border:1px solid #4a6563;border-radius:4px;padding:4px 11px;background:#182f32;color:inherit;cursor:pointer}button:hover,button.active{background:#e3c181;color:#172a29}input[type=number]{width:100px;color:#f5cd83}
+#view{position:relative;border:1px solid #8c855f;margin:14px 0 10px}canvas{display:block;width:100%;image-rendering:pixelated}
+#legend{position:absolute;inset:3% 2% auto;display:flex;justify-content:space-between;align-items:start;pointer-events:none;font-size:clamp(11px,1.5vw,17px)}
+#legend span{padding:4px 12px;background:#152927e8;color:#ffe8af;border-left:3px solid #dda951;letter-spacing:1px}nav{margin-bottom:12px}input[type=range]{accent-color:#dbb369;flex:1;min-width:80px}output{min-width:65px;color:#f4cf89}article{border-top:1px solid #46605b;padding:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px}b{font-weight:500;color:#f2ce8d;font-size:17px}footer{font-size:13px;color:#a7bdb4}@media(max-width:740px){body{padding:12px}article{grid-template-columns:1fr}button{font-size:12px;padding:4px 6px}}
+</style>
+<header><h1>大千录 <small>规则测试 02</small></h1><a style="color:#f2ce8d" href="bailu-art.html">查看仙侠美术 03</a>
+<div class="tools"><label>种子 <input id="seed" type="number" min="1" max="999999" value="2720"></label><button id="next">换个世界</button><button id="bridge">断桥对照</button><button id="hud">隐藏界面</button></div></header>
+<div id="view"><canvas width="480" height="270" aria-label="程序绘制的渡口和高度切片"></canvas><div id="legend"><span id="title"></span><span id="where"></span></div></div>
+<nav><div class="tools" id="layers"></div><input id="height" type="range" min="-128" max="128" value="0" aria-label="查看高度"><output id="level"></output></nav>
+<article><section><b id="quest"></b><div id="why"></div></section><section><b id="read"></b><div id="detail"></div></section></article>
+<footer>按 1–6 快览，↑ ↓ 逐层，空格回地表。切层仅查看。<span>规则示意 · 480 × 270 像素 · 未运行世界模拟</span></footer>
+<script>
+const $=id=>document.getElementById(id), g=document.querySelector('canvas').getContext('2d');
+function random(n){return max=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return Math.floor((n/4294967296)*max)}}
+const ink='#222f37',wood='#774936',amber='#edab4b',white='#fff4d4',red='#d24636',deep='#315563',rock='#536468',gold='#f6d574';
+function r(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.floor(x),Math.floor(y),Math.round(w),Math.round(h))}
+function oval(x,y,a,b,c){for(let t=-b;t<=b;t++){let w=Math.round(a*Math.sqrt(1-t*t/b/b));r(x-w,y+t,w*2+1,1,c)}}
+function steps(x,y,w,h,c){r(x+4,y,w-8,h,c);r(x+2,y+2,w-4,h-4,c);r(x,y+4,w,h-8,c)}
+function shadow(x,y,w){oval(x+2,y,w,3,'#243e4055')}
+function house(x,y,wide=0,royal=false){
+let w=25+wide,roof=royal?'#417e79':'#476073',tile=royal?'#87c3a3':'#77909a';
+r(x-w+4,y-14,2*w+3,17,'#35434055');r(x-w,y-24,w*2,24,ink);r(x-w+1,y-21,w*2-2,18,royal?'#b24e31':'#edcd98');
+r(x-w+2,y-19,2*w-4,6,'#ba855f');r(x-w+1,y-3,w*2-2,2,'#8a8170');
+for(let i of [-1,1]){
+r(x+i*(w-3)-1,y-18,3,16,wood);let a=x+i*(w-10)-5;r(a,y-13,10,8,wood);for(let j=1;j<10;j+=3)r(a+j,y-12,2,5,'#fdb65d');r(a,y-10,10,1,wood)}
+r(x-6,y-14,12,13,wood);r(x-4,y-12,8,12,ink);r(x-7,y-1,14,3,'#aba290');r(x-6,y-1,12,1,white);
+for(let i=0;i<15;i++){let a=w-6+Math.floor(i*.86);r(x-a,y-32+i,a*2,1,ink);r(x-a+2,y-32+i,a*2-4,1,i%5?roof:deep);for(let j=-a+3;j<a-2;j+=6)r(x+j+2*Math.floor((a-1)%6/2),y-32+i,1,1,tile)}
+for(let s of [-1,1]){let a=x+s*(w+4);r(a-3,y-22,6,5,ink);r(a-2,y-21,5,2,tile);r(x+s*(w-5)-2,y-36,4,5,ink)}
+r(x-w-3,y-18,2*w+6,3,ink);r(x-w-4,y-19,2*w+8,1,tile);r(x-w+3,y-34,2*w-6,3,ink);r(x-w+4,y-34,2*w-8,1,tile);
+for(let s of [-1,1]){let a=x+s*9;r(a,y-16,1,11,wood);r(a-2,y-13,5,6,red);r(a-1,y-12,2,4,'#ffac42');r(a,y-7,1,3,red)}
+}
+function tree(x,y,type=0){shadow(x,y,11);r(x-2,y-15,5,15,wood);r(x-1,y-9,1,8,'#c08149');
+let [d,m,l]=[['#234b48','#367058','#75a95e'],['#834432','#d87b31','#fbd057'],['#344c43','#5b894f','#a2bd60'],['#6a3755','#ad4255','#ff8867']][type];
+for(let [i,j,a] of [[-6,-12,9],[7,-13,9],[0,-20,10],[-2,-25,6]]){
+steps(x+i-a,y+j-6,2*a,13,d);steps(x+i-a,y+j-8,2*a,12,m);r(x+i-a+4,y+j-8,a,2,l);r(x+i-a+2,y+j-6,4,3,l);r(x+i+1,y+j,3,1,l)}}
+function human(x,y,col,hero=false){
+shadow(x,y,7);r(x-4,y-4,3,4,ink);r(x+2,y-4,3,4,ink);r(x-4,y-11,9,9,ink);r(x-6,y-10,13,5,ink);r(x-5,y-10,11,4,col);r(x-3,y-9,7,6,col);r(x-5,y-5,11,3,ink);r(x-4,y-5,9,2,col);r(x-3,y-8,7,1,wood);r(x-1,y-10,2,3,white);
+r(x-4,y-18,9,8,ink);r(x-2,y-20,5,3,ink);r(x-2,y-19,5,1,hero?red:wood);r(x-2,y-15,6,5,'#efae78');r(x-2,y-15,6,1,'#bb7253');r(x+2,y-14,1,2,ink);r(x-4,y-15,2,6,ink);
+if(hero){r(x-4,y-11,7,2,red);r(x-9,y-10,6,2,red);r(x-13,y-12,5,2,red);r(x-14,y-13,2,2,red);r(x-6,y-16,3,8,ink);r(x-7,y-13,2,7,ink);r(x-6,y-11,2,3,ink);for(let i=0;i<9;i++)r(x+5+i,y-6-i,2,2,i<2?amber:'#d3ffff');r(x+4,y-10,5,1,wood);r(x-6,y-25,13,1,gold);r(x-3,y-24,7,1,gold);r(x-1,y-23,3,1,gold)}}
+function pine(x,y){r(x-2,y-8,4,9,wood);for(let k=0;k<3;k++)for(let i=0;i<10;i++){let a=Math.round(i*.92)-k+2;r(x-a,y-17-k*7+i,a*2+1,2,i>7?'#1e4242':i>5?'#296155':'#518769');r(x-a,y-17-k*7+i,2,1,'#86b789')}}
+function farm(x,y){r(x,y,72,36,wood);for(let j=1;j<35;j+=7){r(x+1,y+j,70,6,'#b9884e');for(let i=3;i<70;i+=5){r(x+i,y+j,3,4,'#799746');r(x+i,y+j-1,2,3,'#edc95a')}}}
+function fence(x,y,w){r(x,y-4,w,3,wood);r(x,y-4,w,1,'#ddac6b');for(let i=0;i<=w;i+=8){r(x+i,y-6,2,7,wood);r(x+i,y-6,2,1,white)}}
+function boat(x,y){oval(x,y+2,8,17,'#1b5858');oval(x,y,7,17,wood);oval(x,y-1,5,14,'#c2854f');r(x-5,y-8,11,13,ink);r(x-5,y-9,11,10,'#e5b269');for(let i=-4;i<=4;i+=3)r(x+i,y-9,1,10,wood);r(x-6,y+9,13,2,wood)}
+function water(x,y,w,h,R){r(x,y,w,h,'#408e8b');for(let i=0;i<w*h/110;i++){let a=R(w-9),b=R(h);r(x+a,y+b,2+R(7),1,['#66b0a2','#307877','#84c9b5'][R(3)])}}
+function meadow(R){r(0,0,480,270,'#95b96b');for(let i=0;i<220;i++)steps(R(480)-10,R(270),15+R(19),9+R(7),R(2)?'#a5c476':'#89ae60');for(let i=0;i<1000;i++){let x=R(480),y=R(270);r(x,y,2,1,'#6d9c55');r(x+2,y-1,1,1,R(4)?'#c3d876':white)}}
+function ground(w){
+let R=random(w.seed+37),x=w.x,b=w.b;
+meadow(R);r(0,b-13,480,27,'#dbb67c');r(0,b-11,480,22,'#e7ca92');r(91,0,18,270,'#e7ca92');r(382,0,17,270,'#e7ca92');
+for(let i=0;i<145;i++)r(R(480),b-10+R(21),2+R(4),1,R(2)?'#c99b65':'#f3deaa');
+for(let a of [48,153,350,434]){r(a-5,b-43,11,32,'#e7ca92');house(a,b-40,R(2)*4,a===434);if(a!==350)fence(a-22,b-22,16)}
+for(let a of [48,350,434]){let p=a-21; r(p,b-59,2,28,wood);r(p-5,b-58,12,2,ink);r(p-4,b-56,9,16,a===350?deep:red);r(p-3,b-54,7,1,gold);r(p-3,b-43,7,1,gold);r(p-1,b-51,3,5,white);r(p-2,b-50,5,2,white)}
+for(let a of [48,153]){let t=a===48?'#b74630':'#c48035';r(a-17,b-45,34,3,ink);r(a-18,b-51,36,7,t);for(let i=-18;i<18;i+=6){r(a+i,b-51,2,7,'#f2b966');r(a+i,b-45,5,2,t)}}
+house(46,b+83,4);house(345,b+76);farm(124,b+34);farm(403,b+36);fence(124,b+76,72);
+for(let j=0;j<5;j++)for(let i=0;i<18;i++){let a=i*29+R(14)-4,y=[16,44,228,252,274][j]+R(8);if(a<89||a>113&&a<377||a>403)if(j!==2||y>b+108)tree(a,y,R(3))}
+for(let a of [12,83,191,313,413,472])tree(a,b-19,a===191?1:2);
+for(let a of [8,74,210,310,376,471])tree(a,b+49,0);
+water(x-36,0,72,270,R);
+for(let y=0;y<270;y+=12){let step=Math.abs(y-b)<24?0:R(3)*3;for(let s of [-1,1]){let a=x+s*(36-step);r(s<0?x-45:a,y,9+step,12,'#93b267');r(a-3,y,6,12,'#9a6945');r(a-2,y,4,12,'#c29462');r(a-s*4,y,2,12,'#84c8ac');r(a+s*2,y,3,12,'#6e9853');if(R(4)===1)r(a-s*7,y+5,5,1,'#d2edd4')}}
+for(let i=-41;i<=41;i++){if(w.broken&&Math.abs(i)<16+Math.floor(Math.sin(i)*3))continue;let a=b+Math.floor(i*i/320);r(x+i,a-12,1,27,'#6e5140');r(x+i,a-11,1,22,i%5?'#d49d61':'#905a3d');r(x+i,a+11,1,2,wood);r(x+i,a-14,1,3,wood);r(x+i,a-14,1,1,'#f8c887');if(i%10===0){for(let s of [-11,11]){r(x+i-1,a+s-5,3,8,wood);r(x+i-1,a+s-5,3,2,'#f1ce87')}}}
+if(w.boat){r(x-43,b+48,30,13,wood);for(let j=0;j<5;j++)r(x-38+5*j,b+48,4,11,'#d49c57');boat(x-9,b+53)}
+for(let [a,dy,c] of [[60,-4,'#56768d'],[110,15,'#c87443'],[145,-14,'#905672'],[365,5,'#556b96'],[434,-9,'#ba5d3a'],[87,65,'#498779']])human(a,b+dy,c);
+human(x-55,b+8,white,true);human(x+57,b+6,'#425968');
+for(let i=0;i<Math.min(w.stock,6);i++){let a=328+i%3*9,y=b-28-8*Math.floor(i/3);r(a,y,9,8,wood);r(a+1,y+1,7,5,'#c28755');r(a+2,y+3,5,1,white)}
+if(w.raid)for(let i=0;i<2;i++)human(402+17*i,b+11,'#a73c32');
+}function slice(w,z){
+let R=random(w.seed+81),sky=z>=120,under=z<=-120,mt=z>0&&z<=80;
+if(z===0){ground(w);return}
+if(z<0&&!under){
+r(0,0,480,270,'#252834');for(let j=0;j<270;j+=12)for(let i=0;i<480;i+=16)steps(i,j,16,12,['#363342','#2c303a','#353342'][R(3)]);
+let h=10+Math.max(0,36-Math.abs(z+10)*3);
+for(let x=0;x<480;x++){let y=128+Math.round(24*Math.sin((x+w.seed%13)/55+z*.15));r(x,y-h,1,2*h+7,'#645251');r(x,y-h,1,2*h,'#938071');r(x,y-h,1,4,'#b5a188')}
+if(z>=-15&&z<=-6){water(300,0,38,270,R);r(295,114,50,19,wood);for(let a=0;a<10;a++)r(296+a*5,115,4,17,'#bb8855')}
+for(let i=0;i<8;i++){let a=30+R(413),y=128+Math.round(24*Math.sin((a+w.seed%13)/55+z*.15));if(a>286&&a<353)continue;for(let j=0;j<4;j++){let x=a+R(14),l=6+R(8);r(x,y-h-l+3,4,l,z<-45?'#ac6795':'#43a899');r(x,y-h-l+3,2,l-2,z<-45?'#ecabcb':'#89e6cc')}}
+return}
+if(under){r(0,0,480,270,'#22213c');water(192,0,96,270,R);r(192,0,96,270,'#30236db0');for(let i=0;i<80;i++)tree(R(2)?R(166):310+R(170),R(270),3);r(144,136,63,20,wood);boat(223,142);house(348,135,9,true);for(let i=0;i<65;i++)r(R(480),R(270),2,2,'#ef9971');return}
+r(0,0,480,270,mt?'#89a6a2':sky?'#89bbcf':'#4e728b');
+for(let i=0;i<92;i++){let x=R(480),y=R(270);steps(x-45,y,90,10,sky?'#c9e2dc':'#cadcd53a');if(!mt)r(x-40,y+4,62,1,'#ebffff77')}
+if(!mt&&!sky){for(let i=0;i<24;i++){let x=R(480),y=R(270);for(let j=0;j<53;j++)r(x+j,y+Math.floor(3*Math.sin((z+x+j)/10)),2,1,'#c8eeee')}return}
+let a=sky?123:186-2*z, x=238+w.seed%19,y=145;
+for(let k=0;k<4;k++){let d=a-k*5;oval(x,y+12-k*4,d+7,Math.round(d*.51)+4,[rock,'#827e72','#b0a891',sky||z>=64?'#f8efd5':'#98b166'][k])}
+if(sky){for(let i of [-65,65])house(x+i,y+4,0,true);house(x,y-21,13,true);r(x-10,y-16,20,75,'#ceb590');for(let j=0;j<16;j++)r(x-10,y-16+j*5,20,3,white)}
+else{for(let i=0;i<38;i++){let u=R(2*a)-a,v=R(a)-a/2;if(u*u+4*v*v<(a-16)**2&&Math.abs(u)>16)pine(x+u,y+v)}if(z<45)house(x,y,4,true);else{r(x-2,y-17,4,19,wood);r(x,y-18,14,7,red)}}}
+function model(seed,flip){
+let q=random(seed),pick=A=>A[q(A.length)];
+let w={seed,x:249+(q(18)+seed%9)%18,b:120+q(13),stock:q(10),need:4+q(4),boat:q(3)>0,broken:q(3)===0,raid:q(3)===0,name:pick(['石门','乌桕','云溪','白芦','青禾','秋水'])+pick(['津','渡','集']),person:pick(['沈','陆','宋','白','叶'])+pick(['小满','怀舟','青','长安','如松']),paid:1+q(4)};
+if(flip)w.broken=!w.broken;
+let gap=Math.max(0,w.need-w.stock),road=w.broken?(w.boat?'渡船':''):'木桥';
+let job=gap&&!road?'修通渡口':gap?'从西岸运粮':w.raid&&road?'巡守渡口':'暂无急务';
+let msg=gap?road?'西岸有余粮，请走'+road+'送来 '+gap+' 袋。':'缺粮 '+gap+' 袋，桥断又无船。先向西岸木匠打旗语求援。':w.raid&&road?'有敌兵靠近，请协防'+road+'。':'当前没有同时符合条件的委托。';
+w.job=job;w.msg=msg;return w}
+let flip=false,ui=true;const presets=[-122,-10,0,42,98,123],labels=['幽冥','矿脉','地表','山腰','罡风','白玉京'];
+function draw(){
+let z=+$('height').value,w=model(Math.min(999999,Math.max(1,Math.floor(+$('seed').value))),flip);
+slice(w,z);let h='Z '+(z>0?'+':'')+z;
+$('where').textContent=h+'　'+(z<=-120?'幽冥':z<0?'地下':z===0?'地表':z<=80?'山地':z<120?'罡风':'白玉京');
+$('title').textContent=w.name+'　·　'+w.seed;$('legend').style.display=ui?'flex':'none';$('level').textContent=h;
+$('quest').textContent='地表委托　/　'+w.job;$('why').textContent=(w.job==='暂无急务'?'':'东岸仓吏'+w.person+'愿付 '+w.paid+' 两。')+w.msg;
+$('read').textContent='东仓 '+w.stock+' 袋　需 '+w.need+' 袋　·　'+(w.broken?'断桥':'桥通')+'　'+(w.boat?'有船':'无船')+'　'+(w.raid?'有敌':'无敌');
+$('detail').textContent=z===0?'白衣红带为主角。试着切换桥况，查看东仓的需求如何影响委托。':'正在查看地形切片，地表委托不变。山体向上逐层收窄，暗渠位于 −15 至 −6。';
+$('bridge').textContent=w.broken?'修桥对照':'断桥对照';$('hud').textContent=ui?'隐藏界面':'显示界面';
+Array.from($('layers').children).forEach((b,i)=>b.classList.toggle('active',presets[i]===z))}
+function layer(v){$('height').value=v;draw()}
+presets.forEach((z,i)=>{let b=document.createElement('button');b.textContent=(i+1)+' '+labels[i];b.onclick=()=>layer(z);$('layers').append(b)});
+$('seed').onchange=()=>{$('seed').value=Math.min(999999,Math.max(1,Math.floor(+$('seed').value)));flip=false;draw()};$('next').onclick=()=>{$('seed').value=(+$('seed').value+1)%1000000||1;$('seed').onchange()};
+$('bridge').onclick=()=>{flip=!flip;layer(0)};$('hud').onclick=()=>{ui=!ui;draw()};$('height').oninput=draw;
+document.addEventListener('keydown',e=>{if(e.target===$('seed'))return;if('123456'.includes(e.key))layer(presets[+e.key-1]);else if(e.key==='ArrowUp'||e.key==='ArrowDown'||e.key===' '){e.preventDefault();layer(e.key===' '?0:+$('height').value+(e.key==='ArrowUp'?1:-1))}});draw()
+</script></html>

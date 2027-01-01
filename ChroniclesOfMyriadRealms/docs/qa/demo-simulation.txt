@@ -1,0 +1,15 @@
+PASS Q1 seed replay
+  alive=10000 all=11363 deaths=1363 buried=1244
+PASS Q2 resident population and immutable histories
+  paired messages=12855 postponed=179 moves=3573
+PASS Q2 correspondence and postponed moves
+  10 years single observation: serial=25.3ms parallel=27.0ms
+PASS Q3 serial / parallel / save midway
+PASS Q4 combat / misses / saved partial damage
+PASS Q4 building and bridge
+PASS Q5/Q6 reverse diversion, no duplicates, replay seed=1701
+PASS Q5/Q6 reverse diversion, no duplicates, replay seed=1702
+PASS Q7 world continues after death
+  seed 1701 town 1=(259, 82)
+  seeds=67 nearest=25.00 seed=1683 sites 3=(364, 66), 21=(364, 91)
+PASS Q8 atlas generation

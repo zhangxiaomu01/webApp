@@ -1,0 +1,21 @@
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+
+PASS Q9 default seed and population
+PASS Q9 calendar paused on launch
+PASS Q9 resume and pause after one calendar day
+PASS Q9 day season year hotkeys
+PASS Q9 restore returns to saved state and pauses time
+PASS Q9 A walks west one tile
+PASS Q9 M opens atlas
+PASS Q9 town selection on atlas
+PASS Q9 lookup #42 returns from atlas
+PASS Q9 Tab selects #43
+PASS Q9 history scrolled
+PASS Q9 restored history starts at latest entry
+PASS Q9 seed reset and paused
+PASS Q10 right click walks and hits once
+PASS Q10 finish bandit with two more clicks
+PASS Q10 single breach
+PASS Q10 dual breach
+PASS Q10 F9 restores entire diverted world after switching seeds
+PASS scene complete

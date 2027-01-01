@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大千录 · 白芦津美术审阅</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1720px;padding:0 22px 18px;background:#141c1e;color:#efe7d7;font:15px/1.6 "Microsoft YaHei",sans-serif}
+header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:14px 0}
+h1{font:30px KaiTi,serif;letter-spacing:4px;margin:0}small,footer{font-size:13px;color:#aab7b1}
+button,a{font:inherit;color:inherit}button{cursor:pointer;padding:5px 14px;background:transparent;border:1px solid #52605d;border-radius:4px}
+button[aria-pressed=true],button:hover{background:#edcf95;color:#192527}
+a{color:#eace9c;text-underline-offset:4px}
+main{background:#0c1112;overflow:auto;height:min(78vh,55vw);display:grid;place-items:center}
+img{display:block;width:100%;height:100%;object-fit:contain;min-width:0;min-height:0;cursor:zoom-in}
+main:not(.full){grid-template-columns:100%;grid-template-rows:100%}
+main.full img{width:auto;height:auto;cursor:zoom-out}
+#note{color:#d4dcd5;font-size:15px}
+@media(max-width:740px){body{padding:0 9px}header{gap:8px}main{height:56vw}button{padding:4px 8px}nav{gap:6px}}
+</style></head>
+<body>
+<header><div class="row"><h1>大千录</h1><small>白芦津　/　美术研究 03</small></div>
+<nav aria-label="审阅画面"><button id="town">1　渡口全景</button><button id="shop">2　丹房近景</button><button id="zoom">原始尺寸</button><a id="open" href="figures/bailu-settlement.png" target="_blank">单独看图</a></nav></header>
+<main><img alt="白芦津" src="figures/bailu-settlement.png"></main>
+<footer><div><div id="note" aria-live="polite"></div>静态构图示意，两图独立绘制。按 1 / 2 切换，点击画面查看原始尺寸。</div>
+<div class="row"><a href="ferry-study.html">种子与高度测试</a> · <a href="https://store.steampowered.com/app/3080070/?l=schinese" target="_blank" rel="noopener">美术参考</a></div></footer>
+<script>
+const el=id=>document.getElementById(id),stage=document.querySelector('main'),picture=document.querySelector('img');
+function zoom(full){
+ stage.classList.toggle('full',full);
+ el('zoom').textContent=full?'适应窗口':'原始尺寸';
+ if(full){stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;stage.scrollTop=(stage.scrollHeight-stage.clientHeight)/2}
+}
+function select(shop){
+ zoom(false);
+ el('shop').setAttribute('aria-pressed',String(shop));
+ el('town').setAttribute('aria-pressed',String(!shop));
+ picture.src=el('open').href='figures/bailu-'+(shop?'alchemy':'settlement')+'.png';
+ picture.alt=el('note').textContent=shop?'丹房近景　·　看发髻、衣袖与佩剑，以及药案和炉火如何区分工作位置。':'渡口全景　·　沿桥看两岸。西岸是丹房与客舍，东岸是粮仓和练功房。';
+}
+picture.onclick=el('zoom').onclick=()=>zoom(!stage.classList.contains('full'));
+el('shop').onclick=()=>select(true);
+el('town').onclick=()=>select(false);
+document.addEventListener('keydown',e=>{if(e.key==='1'||e.key==='2')select(e.key==='2');if(e.key==='Escape')zoom(false)});
+select(false);
+</script></body></html>

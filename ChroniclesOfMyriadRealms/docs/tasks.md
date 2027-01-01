@@ -1,0 +1,47 @@
+# 《大千录》任务板
+
+**白芦津区域试玩 02 已完成内部复核。** [启动游戏](../Play.cmd) · [解压版](pm/week-01/output/play/Daqianlu-Bailu-02.zip) · [实机画面与结果](pm/week-01/region-review.md) · [D29–D32](pm/week-01/minutes.md#d29)。首版归档，两个版本的存档各自独立。
+
+| 编号 | 负责人 | 可写范围与交付 | 验证 | 状态 |
+| --- | --- | --- | --- | --- |
+| R01 | designer | docs/design/，职业、饮食、作息、断路 | 对照住处和岗位、上下工与休息 | [已对照](design/region.md) |
+| R02 | artist | assets/ 与 docs/art/，居民、地表、植被、河岸和山体，美术接收分区建筑图集 | 查看 D12 同视角实机，核对材质、光影与遮挡 | [已集成](art/region/) |
+| R03 | engineer | src/、工程配置、tests/unit/、docs/tech/，区域、时间、寻路、显示、存档和自测 | 通过 R01 和 R02 联调，兼顾万人和破坏功能 | [已通过](tech/region.md) |
+| R04 | qa | tests/e2e/、docs/qa/，独立复现完整日和受阻分支 | 真实输入、步进与跳时、读档与回归 | [已通过](qa/region.md) |
+| R05 | pm | docs/pm/ 与项目说明，分轮复核和交付 | 确认试玩包可启动，附实机证据和未覆盖项 | [已复核](pm/week-01/region-review.md) |
+
+| 分册 | 审阅 | 来源 |
+| --- | --- | --- |
+| 1 · 世界观与核心规则 | [PDF](pm/week-01/output/pdf/Daqianlu-06-world.pdf) | [可编辑稿](pm/week-01/world-v06.md) |
+| 2 · 门派与功法 | [PDF](pm/week-01/output/pdf/Daqianlu-06-schools.pdf) | [可编辑稿](pm/week-01/schools-v06.md) |
+| 3 · 白芦津初步验证方案 | [PDF](pm/week-01/output/pdf/Daqianlu-06-demo.pdf) | [可编辑稿](pm/week-01/demo-v06.md) |
+
+历史底稿
+
+[世界设定与游戏策划案 v0.5](pm/week-01/output/pdf/Daqianlu-05.pdf) · [可编辑稿](pm/week-01/proposal-v05.md) · [v0.4 批注底稿](pm/week-01/output/pdf/Daqianlu-04.pdf) · [D12 美术基准](pm/week-01/bailu-art.html) · [种子与高度测试](pm/week-01/ferry-study.html) · [v0.3](pm/week-01/output/pdf/Daqianlu-03.pdf) · [v0.2 批注底稿](pm/week-01/output/pdf/Daqianlu-02.pdf) · [初稿存档](pm/week-01/output/pdf/Daqianlu-01.pdf)
+
+[会议纪要](pm/week-01/minutes.md) · [技术栈评估](pm/week-01/technology.md) · [决策索引](decisions.md)
+
+| 编号 | 工作 | 负责人 | 前置条件 | 交付与完成条件 | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| P01 | 发出同一份立项简报 | pm | 制作人明确启动 | 四岗收到已定方向、开放问题及评审范围 | 已完成 |
+| P02 | 比较玩家选择 | designer | P01 | 从同一起点说明不同路线的代价与后果 | 已完成 |
+| P03 | 比较视觉方向 | artist | P01 | 说明场景可读性、选择反馈和资源成本 | 已完成 |
+| P04 | 评估技术路线 | engineer | P01 | 列出实现代价、关键风险和验证方法 | 已完成 |
+| P05 | 定义验收情境 | qa | P01 | 提出可复现的分支差异和卡关检查方法 | 已完成 |
+| P06 | 交叉评审并汇报 | pm | P02 至 P05 | 原岗位复核分歧，提交推荐方案和制作人待决事项 | 已完成 |
+| P07 | 响应初稿第 2–6 页批注 | pm | P06 | 渡口画面和规则试样、修订稿及纪要，双档理解待确认 | 已交审 |
+| P08 | 依 D11 校准实机美术目标 | pm | P07 | [白芦津全景与丹房近景](pm/week-01/bailu-art.html)，见 [D12](pm/week-01/minutes.md#d12) | 画风已锁定 |
+| P09 | 统一策划案与 D12 的美术基准 | pm | P08 | v0.3 第 2 页展示全景，第 9 页展示近景。旧交互试样只验证规则 | 已完成 |
+| P10 | 落实 D13 两类 NPC 规则 | pm | P09 | v0.4 补充劫粮事件、共用属性、生平记录和读档验收方案 | 已交审 |
+| P11 | 整合 v0.4 反馈与 D14–D25 | pm | P10 | v0.5 共 30 页，核对地图方位、灵脉对照、功法山门、转世与前期验证方案 | 已交审 |
+| P12 | 分册并更新三海 | pm | P11 | D26、D27，三册可独立审阅，旧版留档 | 已交审 |
+| G01 | 定义试玩分支 | designer | D28 | [同种子因果对照](design/demo.md) | 已提供 |
+| G02 | 白芦津场景资源 | artist | D12、D28 | 场景与角色可由程序读入 | 已完成 |
+| G03 | 本地试玩工程 | engineer | D28、G01 | 地图、人物、破坏与普攻，提供启动和自测 | 已完成 |
+| G04 | 独立验收 | qa | G03 | 重演与分支对照，问题回报与复核 | 已通过 |
+| G05 | 汇总版本 | pm | P12、G01–04 | 试玩入口、实际验证证据与边界 | 已交审 |
+
+[首版试玩工程包](pm/week-01/output/play/Daqianlu-Bailu-01.zip) · [场景与技术边界](tech/demo.md) · [独立 QA 记录](qa/demo.md)
+
+首版以近身相邻攻击为准，最初的两格攻击建议未采用。改河触发守仓人转移到镇内高地，不改变户籍。外地居民跨城迁居另按季结算。

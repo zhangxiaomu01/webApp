@@ -1,0 +1,20 @@
+  07:33 #1 at 32,56 target 82,44 phase 0
+PASS R1 region and work assignments
+  3 days: 64 work tiles reached; meals=576 shifts=384 sleeps=192
+PASS R2 physical attendance and reward boundaries
+  #1 arrives 08:18, paid 09:18
+PASS R3 approach, partial work and restore before payday
+PASS R4 break bridge west of river during crossing
+PASS R5 destroy underfoot and after crossing
+PASS R6 diversion in transit, 90 minute refuge and split save
+PASS R7 forced death at season rollover and replacement
+PASS R8 no repeat morning salary when returning from evacuation
+PASS R9 mid-shift demolition does not change a saved future
+PASS R10 same night interrupted after midnight
+PASS R11 representative seeds
+PASS R12 diverted and broken, streamed vs saved
+PASS R13 unbroken season serial and parallel schedule
+PASS R14 breached while in transit over future flood plain
+PASS R15 combat death during resident morning
+PASS R16 work, meal and rest labels
+16 passed; 0 failed

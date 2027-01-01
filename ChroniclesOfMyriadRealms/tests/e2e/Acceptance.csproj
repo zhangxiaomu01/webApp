@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NuGetAudit>false</NuGetAudit>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="region/Check.cs;../../src/Region.cs;../../src/Schedule.cs" Condition="Exists('../../src/Region.cs')" />
+    <Compile Include="Acceptance.cs" Condition="!Exists('../../src/Region.cs')" />
+    <Compile Include="../../src/World.cs" Link="World.cs" />
+    <Compile Include="../../src/Atlas.cs" Link="Atlas.cs" />
+  </ItemGroup>
+</Project>
