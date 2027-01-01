@@ -1,0 +1,5 @@
+# 大千录 · Spine 源工程
+
+按 [D39](../../docs/pm/week-01/minutes.md#d39) 约定，每个工程使用单独的子目录，原生 .spine 文件与其 images 贴图目录一起保留，预览放在 preview 下。移动时复制整个子目录。Godot 默认忽略这里的源工程。
+
+- [WhiteRobe · 首轮整身网格](WhiteRobe/README.md)

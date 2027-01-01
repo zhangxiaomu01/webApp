@@ -42,6 +42,7 @@
 | [D36](pm/week-01/minutes.md#d36) | 第三版人族表现退回。恢复区域版 02，继续按 D12 原画寻找人物制作方式。D34 目标待重评，尚未选定软件。[画面对照](pm/week-01/character-study.html) |
 | [D37](pm/week-01/minutes.md#d37) | 白衣行者试作五段连续动作，保留参考步频，增加中间帧。独立审阅，区域版 02 不变。[看视频](pm/week-01/white-sword/White-Sword.mp4) |
 | <a id="d38"></a>[D38](pm/week-01/minutes.md#d38) | 停止沿用 D37 的程序绘制人物方案。Mini Fantasy Characters 作为调研参考，未决定采购或选用 Spine。 |
+| <a id="d39"></a>[D39](pm/week-01/minutes.md#d39) | Spine 工程统一存放在 [assets/SpineProject](../assets/SpineProject/)，白衣行者先行试作。MCP 仅评估，未接入。 |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 
