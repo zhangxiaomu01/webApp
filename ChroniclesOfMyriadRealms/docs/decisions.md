@@ -40,6 +40,8 @@
 | [D34](pm/week-01/minutes.md#d34) | 先做人族捏人与可复用的完整 2D 骨骼。 |
 | [D35](pm/week-01/minutes.md#d35) | 调研可控的带骨骼 2D 人族资产和批量制作工具，采购及技术选型未定。[比选结果](pm/week-01/human-rig-research.md) |
 | [D36](pm/week-01/minutes.md#d36) | 第三版人族表现退回。恢复区域版 02，继续按 D12 原画寻找人物制作方式。D34 目标待重评，尚未选定软件。[画面对照](pm/week-01/character-study.html) |
+| [D37](pm/week-01/minutes.md#d37) | 白衣行者试作五段连续动作，保留参考步频，增加中间帧。独立审阅，区域版 02 不变。[看视频](pm/week-01/white-sword/White-Sword.mp4) |
+| <a id="d38"></a>[D38](pm/week-01/minutes.md#d38) | 停止沿用 D37 的程序绘制人物方案。Mini Fantasy Characters 作为调研参考，未决定采购或选用 Spine。 |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 

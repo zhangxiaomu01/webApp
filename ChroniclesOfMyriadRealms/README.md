@@ -2,6 +2,8 @@
 
 高自由度 2D 单人修仙 RPG。制作人定方向，PM 协调策划、美术、主程序与 QA。[任务板](docs/tasks.md)记录当前版本。
 
+另附[白衣行者动作视频](docs/pm/week-01/white-sword/White-Sword.mp4)和[独立播放器](docs/pm/week-01/white-sword/README.md)，可慢放查看站立、行走、拔剑、挥剑与收剑。
+
 ## 白芦津 · 区域试玩版 02
 
 依据 [D36](docs/pm/week-01/minutes.md#d36)，默认启动已恢复第二版，直接进入白芦津。第三版人族方案退回归档，原有第三版存档保留，当前版本只读写第二版存档。[人物画面对照](docs/pm/week-01/character-study.html) · [后续制作建议](docs/pm/week-01/character-direction.md)

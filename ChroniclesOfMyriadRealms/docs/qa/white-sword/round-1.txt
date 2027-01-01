@@ -1,0 +1,46 @@
+clip metadata {'name': 'Bailu', 'fps': 32, 'count': 264, 'width': 576, 'height': 448, 'cols': 6, 'rows': 4, 'origin': [244, 396], 'shadow': False, 'sections': [['idle', 0, 40], ['walk', 40, 136], ['draw', 136, 176], ['slash', 176, 212], ['return', 212, 264]]}
+11 pages, 264 readable frames, 264 distinct visible images
+Duplicate groups []
+Minimum clear margin L/T/R/B px [ 71  78 130  51] at [173 186 190   0]
+Touching borders []
+Clip 8.25s. Stats show min / median / p95 / max. Indices zero-based.
+Root step px -1.097 / 0.000 / 4.000 / 4.000 absolute peaks 52->53 4.000  53->54 4.000  54->55 4.000  55->56 4.000  56->57 4.000
+Shape delta 0.001 / 0.052 / 0.148 / 0.296 peaks 189->190 0.296  187->188 0.289  188->189 0.272  193->194 0.206  186->187 0.199
+Shape delta with root 0.001 / 0.095 / 0.163 / 0.302 peaks 187->188 0.302  189->190 0.285  188->189 0.275  193->194 0.217  186->187 0.208
+Colour delta 0.004 / 0.068 / 0.153 / 0.256 peaks 188->189 0.256  187->188 0.250  186->187 0.238  189->190 0.210  185->186 0.200
+Near-foot y minus 396 -1.000 / -1.000 / -1.000 / -1.000 largest jumps 0->1 0.000  1->2 0.000  2->3 0.000  3->4 0.000  4->5 0.000
+idle [0,40) 1.25s root 0.00 to 0.00 foot y offset -1.000 / -1.000 / -1.000 / -1.000 shape delta 0.001 / 0.005 / 0.025 / 0.028 peaks 31->32 0.028  30->31 0.026
+walk [40,136) 3s root 0.00 to 335.83 foot y offset -1.000 / -1.000 / -1.000 / -1.000 shape delta 0.038 / 0.064 / 0.087 / 0.093 peaks 72->73 0.093  103->104 0.091
+  Entry 39->40 shape 0.0292 colour 0.0398 root step 0.00px
+draw [136,176) 1.25s root 336.00 to 330.71 foot y offset -1.000 / -1.000 / -1.000 / -1.000 shape delta 0.010 / 0.031 / 0.096 / 0.112 peaks 168->169 0.112  167->168 0.105
+  Entry 135->136 shape 0.0394 colour 0.0539 root step 0.17px
+slash [176,212) 1.125s root 330.33 to 350.79 foot y offset -1.000 / -1.000 / -1.000 / -1.000 shape delta 0.042 / 0.128 / 0.277 / 0.296 peaks 189->190 0.296  187->188 0.289
+  Entry 175->176 shape 0.1004 colour 0.1126 root step -0.38px
+return [212,264) 1.625s root 349.79 to 336.00 foot y offset -1.000 / -1.000 / -1.000 / -1.000 shape delta 0.004 / 0.022 / 0.141 / 0.148 peaks 212->213 0.148  214->215 0.147
+  Entry 211->212 shape 0.1546 colour 0.1552 root step -1.00px
+Last to first shape 0.0151 root reset -336.00px
+Walk shape change at reference interval (125ms) 0.097 / 0.173 / 0.232 / 0.257
+Walk lags, smallest mean shape change [(24, 0.09915795464214723), (12, 0.10655515373546065), (25, 0.11633816349450359), (23, 0.12469380908528171)]
+Walk lag 24: 0.0992
+Foot reset at seam, local px [ 2.  0. -2.  0.]
+  Foot 1 grounded 0..40, world x -11.000 to -11.000, span 0.000
+  Foot 1 grounded 52..64, world x 48.000 to 48.000, span 0.000
+  Foot 1 grounded 76..88, world x 144.000 to 144.000, span 0.000
+  Foot 1 grounded 100..112, world x 240.000 to 240.000, span 0.000
+  Foot 1 grounded 124..263, world x 323.000 to 323.000, span 2.003
+  Foot 1 airborne [(41, 51), (65, 75), (89, 99), (113, 123)]
+  Foot 2 grounded 0..52, world x 11.000 to 11.000, span 0.003
+  Foot 2 grounded 64..76, world x 96.000 to 96.000, span 0.000
+  Foot 2 grounded 88..100, world x 192.000 to 192.000, span 0.000
+  Foot 2 grounded 112..124, world x 288.000 to 288.000, span 0.000
+  Foot 2 grounded 136..171, world x 349.000 to 349.000, span 0.005
+  Foot 2 grounded 186..215, world x 390.003 to 360.864, span 29.139
+  Foot 2 grounded 231..263, world x 348.998 to 349.000, span 0.007
+  Foot 2 airborne [(53, 63), (77, 87), (101, 111), (125, 135), (172, 185), (216, 230)]
+Frames with no grounded foot []
+Grip step px 188->189 25.284  187->188 24.268  189->190 22.779  220->221 22.599  186->187 21.784 rotation degrees 221->222 51.990  220->221 47.871  222->223 36.348  219->220 25.170  188->189 22.414
+slash local blade tip step px 188->189 63.218  187->188 61.720  186->187 53.997
+slash rotation deg 188->189 22.414  187->188 22.047  186->187 18.953
+return local blade tip step px 220->221 83.627  221->222 72.576  219->220 56.982
+return rotation deg 221->222 51.990  220->221 47.871  222->223 36.348
+Hilt socket without nearby opaque pixels []
