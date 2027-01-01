@@ -1,5 +1,9 @@
 # 《大千录》任务板
 
+**人物动作参考**　[D41](pm/week-01/minutes.md#d41) 允许用 Adjustable Mannequin 检查握持与全身重心。所有比例仍按 D12 原画校正。
+
+**白衣行者分层试作待审阅。** [D40](pm/week-01/minutes.md#d40) · [全身与手部同步回放](../assets/SpineProject/WhiteRobeLayers/Review.html) · [绑定与装备说明](../assets/SpineProject/WhiteRobeLayers/README.md)。两个 MCP 已注册并通过独立客户端实测。保留 [D39 整身网格版](../assets/SpineProject/WhiteRobe/README.md)供对比。
+
 **白衣行者试作归档。** [D38](pm/week-01/minutes.md#d38) 停止沿用程序绘制人物方案。仅调研 Mini Fantasy Characters 的制作方式。 [D37](pm/week-01/minutes.md#d37) · [视频](pm/week-01/white-sword/White-Sword.mp4) · [逐帧查看](pm/week-01/white-sword/godot/Play.cmd) · [工程包](pm/week-01/output/play/Daqianlu-White-Sword.zip) · [两轮复测](qa/white-sword/README.md)。
 
 **当前试玩为白芦津区域版 02。** 制作人退回第三版角色表现。[D36](pm/week-01/minutes.md#d36) · [启动游戏](../Play.cmd) · [第二版操作](../README.md) · [人物画面对照](pm/week-01/character-study.html) · [制作建议](pm/week-01/character-direction.md)。尚未决定后续制作工具。

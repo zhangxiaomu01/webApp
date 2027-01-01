@@ -43,6 +43,8 @@
 | [D37](pm/week-01/minutes.md#d37) | 白衣行者试作五段连续动作，保留参考步频，增加中间帧。独立审阅，区域版 02 不变。[看视频](pm/week-01/white-sword/White-Sword.mp4) |
 | <a id="d38"></a>[D38](pm/week-01/minutes.md#d38) | 停止沿用 D37 的程序绘制人物方案。Mini Fantasy Characters 作为调研参考，未决定采购或选用 Spine。 |
 | <a id="d39"></a>[D39](pm/week-01/minutes.md#d39) | Spine 工程统一存放在 [assets/SpineProject](../assets/SpineProject/)，白衣行者先行试作。MCP 仅评估，未接入。 |
+| <a id="d40"></a>[D40](pm/week-01/minutes.md#d40) | 配置两套 Spine MCP，白衣行者分层试作。武器、衣装、饰品分离，用三维手模验证不同握法。[同步审阅](../assets/SpineProject/WhiteRobeLayers/Review.html) |
+| <a id="d41"></a>[D41](pm/week-01/minutes.md#d41) | Adjustable Mannequin 仅作姿势和透视参考，角色体型与画风仍以 D12 定稿为准。 |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 
