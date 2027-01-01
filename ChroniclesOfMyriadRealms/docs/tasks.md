@@ -1,5 +1,7 @@
 # 《大千录》任务板
 
+**当前试玩为白芦津区域版 02。** 制作人退回第三版角色表现。[D36](pm/week-01/minutes.md#d36) · [启动游戏](../Play.cmd) · [第二版操作](../README.md) · [人物画面对照](pm/week-01/character-study.html) · [制作建议](pm/week-01/character-direction.md)。尚未决定后续制作工具。
+
 **第三版调研归档。** PM 按 [D35](pm/week-01/minutes.md#d35) 核查[带骨骼角色与制作工具](pm/week-01/human-rig-research.md)，附[样件与验收建议](pm/week-01/human-rig-sample.md)。未采购或切换工具，原建议待重新评估。
 
 **人族角色试玩 03 已退回。** 以下为历史任务。 [解压版](pm/week-01/output/play/Daqianlu-Bailu-03.zip) · [捏人说明与实机](pm/week-01/human-review.md) · [QA 结果](qa/creator.md) · [D33–D34](pm/week-01/minutes.md#d33)。

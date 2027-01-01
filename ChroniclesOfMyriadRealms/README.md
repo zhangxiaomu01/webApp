@@ -4,6 +4,8 @@
 
 ## 白芦津 · 区域试玩版 02
 
+依据 [D36](docs/pm/week-01/minutes.md#d36)，默认启动已恢复第二版，直接进入白芦津。第三版人族方案退回归档，原有第三版存档保留，当前版本只读写第二版存档。[人物画面对照](docs/pm/week-01/character-study.html) · [后续制作建议](docs/pm/week-01/character-direction.md)
+
 双击 [Play.cmd](Play.cmd) 启动本地游戏。也可以完整解压[区域试玩工程包](docs/pm/week-01/output/play/Daqianlu-Bailu-02.zip)后双击包内同名文件。首次运行会编译 C#。本机已有 Godot 4.8 .NET 和 .NET 10 SDK。默认引擎目录为 `D:\Software\Godot_v4.8-stable_mono_win64`，也可以设置 `GODOT_HOME` 指向另一台电脑上的引擎目录。
 
 [实机画面与试玩记录](docs/pm/week-01/region-review.md) · [居民日程](docs/design/region.md) · [会议决定](docs/pm/week-01/minutes.md#d29)

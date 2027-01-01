@@ -39,6 +39,7 @@
 | [D33](pm/week-01/minutes.md#d33) | 维持白芦津区域版的美术方向与信息密度。 |
 | [D34](pm/week-01/minutes.md#d34) | 先做人族捏人与可复用的完整 2D 骨骼。 |
 | [D35](pm/week-01/minutes.md#d35) | 调研可控的带骨骼 2D 人族资产和批量制作工具，采购及技术选型未定。[比选结果](pm/week-01/human-rig-research.md) |
+| [D36](pm/week-01/minutes.md#d36) | 第三版人族表现退回。恢复区域版 02，继续按 D12 原画寻找人物制作方式。D34 目标待重评，尚未选定软件。[画面对照](pm/week-01/character-study.html) |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 

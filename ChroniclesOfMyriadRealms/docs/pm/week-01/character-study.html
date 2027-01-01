@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白芦津 · 衣与形 | 大千录</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f0e5;color:#203d3a;font:16px/1.65 "Microsoft Yahei",sans-serif}
+main{width:min(1160px,94%);margin:0 auto 56px}
+header,.bar,.tools,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+header{border-bottom:1px solid #bdbaa9;padding:20px 0 15px}
+h1,h2,b{font-family:STSong,"Songti SC",SimSun,serif}
+h1{font-size:32px;letter-spacing:.08em;line-height:1.35;margin:3px 0}h2{font-size:22px;margin:0}
+small,.muted{color:#526762;font-size:14px}a{color:#235c54;text-underline-offset:4px}small{letter-spacing:.16em}
+button,.file{border:1px solid #a7afa3;color:#254741;padding:7px 15px;background:#fffcf3;font:inherit;font-size:14px;cursor:pointer;border-radius:3px}
+button:hover,.file:hover{border-color:#31665b;background:#e5ede3}button[aria-pressed=true]{background:#24574f;border-color:#24574f;color:white}
+.bar{margin:18px 0 14px}.tools{gap:5px}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+article{min-width:0;background:#fffcf4;border:1px solid #d4cebd}
+.row{justify-content:space-between;padding:10px 15px}
+b{font-size:20px}em{font-style:normal;font-size:12px;letter-spacing:.08em;color:#a1432a}
+.stage{height:296px;position:relative;overflow:hidden;background:#aca394;isolation:isolate}
+#second{background:radial-gradient(ellipse at 50% 30%,#dfd7c5,#a69d8d)}
+.stage img{position:absolute;max-width:none;pointer-events:none;user-select:none;}
+#piece{overflow:hidden;position:absolute}
+.guides .stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent 0,transparent var(--at),#ffedabba var(--at),#ffedabba calc(var(--at) + 1px),transparent calc(var(--at) + 1px),transparent var(--ground),#fff6cbbb var(--ground),#fff6cbbb calc(var(--ground) + 1px),transparent calc(var(--ground) + 1px))}
+p{margin:10px 15px 16px;font-size:14px}
+#local{margin:12px 0;display:flex;align-items:center;flex-wrap:wrap;gap:12px}input{accent-color:#215c54}#third.custom{cursor:grab;touch-action:none}
+aside{border-left:3px solid #9d4b33;background:#ebe5d9;padding:10px 18px;font-size:14px}
+[hidden]{display:none!important}
+#actions{margin:18px 0;border-top:1px solid #c7c6b7;padding-top:16px}
+#actions .tools{margin:8px 0}
+#actions p{margin-left:0}
+@media(max-width:770px){section{grid-template-columns:1fr}.stage{height:260px}h1{font-size:26px}.tools{gap:4px}button,.file{padding:7px 9px}}
+</style></head><body><main>
+<header><div><small>大千录　/　白芦津　　人物原画复核</small>
+<h1>白衣行者的身形与衣袍</h1></div>
+<div class="tools"><button id="closeUp" aria-pressed="true">近看衣袍</button><button id="bridge" aria-pressed="false">桥头实景</button></div></header>
+<div class="bar"><span id="notes">同高对照　·　从发髻到鞋底，等比显示</span><div class="tools"><button id="guide" aria-pressed="true">高度线</button><button id="normal" aria-pressed="false">56 像素</button><button id="medium" aria-pressed="false">145 像素</button><button id="large" aria-pressed="true">222 像素</button></div></div>
+<section class="guides" id="deck">
+<article><div class="row"><b>原画 · 丹房</b><em>美术基准</em></div><div class="stage" id="first"><img alt="白衣行者原画" id="ref"></div><p id="refText"></p></article>
+<article><div class="row"><b id="v2Title">第二版 · 整身帧</b><em>当前试玩</em></div><div class="stage" id="second"><div id="piece"><img alt="第二版白衣行者" id="v2"></div></div><p id="twoText"></p></article>
+<article><div class="row"><b id="v3Title">第三版 · 分件</b><em id="tag">已退回</em></div><div class="stage" id="third"><img alt="对比用图" id="v3"></div><p id="threeText"></p></article>
+</section>
+<div id="local">
+<button id="loadBtn">对比本地参考图</button><input id="loadFile" hidden type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+<span class="muted" id="prompt" role="status">也可将图片拖入此页。仅在本机显示，刷新后清除。</span>
+<label id="zoomControl" hidden>缩放 <input aria-label="参考图缩放" id="customZoom" type="range" min="0.4" max="20" step=".05" value="1"></label>
+<button hidden id="reset">恢复第三版</button></div>
+<aside id="why">先看交领到腰带的线，再看双手是否拢在袖中。对比同一个站姿，能分清造型差异和动作差异。</aside>
+<div id="actions"><h2>第二版已有动作</h2><div class="bar"><div class="tools" id="dirs"><button>正面</button><button>右侧</button><button>背面</button><button>左侧</button></div>
+<div class="tools" id="poses"><button>站定</button><button>迈步一</button><button>迈步二</button><button>出剑</button><button>循环走步</button></div></div>
+<p class="muted">这里只切换第二版图集中的已有姿势。走步沿用游戏的四拍顺序，出剑只有一帧，不能用来判断完整的挥剑过程。</p></div>
+<footer class="muted">原图　<a href="figures/bailu-alchemy.png">丹房</a>　<a href="figures/bailu-settlement.png">渡口</a>　<a href="../../../assets/region/hero_hd.png">第二版图集</a>　<a href="../../tech/v3-creator.png">第三版创建界面</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),say=(id,t)=>el(id).textContent=t;
+const px=n=>n+'px', active=(b,v)=>b.setAttribute('aria-pressed',String(v));
+let town=false,size=222,dir=0,pose=0,beat=0,timer=null,localURL='',drag,dx=0,dy=0;
+const poses=[0,1,0,2],ref=el('ref'),two=el('v2'),three=el('v3');
+const atlas='../../../assets/region/hero_hd.png',root='../../tech/';
+function source(img,url){if(img.getAttribute('src')!==url)img.src=url}
+function at(img,x,y,w){Object.assign(img.style,{left:px(x),top:px(y),width:px(w)})}
+function frame(img,x,y,h,foot,base){
+ if(!img.naturalWidth)return;
+ const s=h/base; at(img,img.parentNode.clientWidth/2-x*s,foot-y*s,img.naturalWidth*s)
+}
+function draw(){
+ const height=el('first').clientHeight,foot=(height+size)/2;
+ el('deck').style.setProperty('--ground',px(foot));
+ el('deck').style.setProperty('--at',px(foot-size));
+ const p=el('piece'),mid=el('second').clientWidth/2;
+ if(!town){
+  frame(ref,817,649,size,foot,145);
+  const k=pose===4?poses[beat]:pose, w=k===3?328:212, s=size/257;
+  const x=[91,377,660,884][k],y=[12,313,607,908][dir];
+  const axis=k===3?[170,171,164,159][dir]:106;
+  Object.assign(p.style,{left:px(mid-axis*s),top:px(foot-280*s),width:px(w*s),height:px(287*s)});
+  at(two,-x*s,-y*s,two.naturalWidth*s);
+  if(!localURL)frame(three,358,496,size,foot,319);
+ }else{
+  frame(ref,718,446,size,foot,62);
+  Object.assign(p.style,{left:'0px',top:'0px',width:'100%',height:'100%'});
+  frame(two,536,376,size,foot,44);
+  if(!localURL)frame(three,536,376,size,foot,49);
+ }
+ if(localURL && three.naturalWidth){
+  const w=el('third').clientWidth,s=Math.min(w/three.naturalWidth,height/three.naturalHeight)*Number(el('customZoom').value);
+  at(three,(w-three.naturalWidth*s)/2+dx,(height-three.naturalHeight*s)/2+dy,three.naturalWidth*s)
+ }
+}
+function group(id,n){[...el(id).children].forEach((b,i)=>active(b,i===n))}
+function refresh(){
+ source(ref,town?'figures/bailu-settlement.png':'figures/bailu-alchemy.png');
+ source(two,town?root+'v2-town.png':atlas);
+ source(three,localURL||(town?root+'v3-town.png':root+'v3-creator.png'));
+ el('first').parentNode.querySelector('b').textContent=town?'原画 · 渡口':'原画 · 丹房';
+ say('v2Title',town?'第二版 · 桥西':'第二版 · 整身帧');
+ say('v3Title',localURL?'本地参考':town?'第三版 · 桥西':'第三版 · 分件');
+ say('tag',localURL?'仅本机':'已退回');
+ say('refText',town?'白衣、背剑与红绶带共同标出主角。原画人物侧身，实机开局面向正面。':'原图截取视野。发髻高，交领收腰，双袖在身前相接，袍摆盖住脚面。');
+ say('twoText',town?'种子 1701 开局。对照桥栏和身边的镇民，看人物的大小与衣装层次。':'现有透明图集，底色为预览衬底。看袖筒和衣摆能否保持完整轮廓。');
+ say('threeText',localURL?'拖动图像调整位置，用下方滑条调到相同高度。':town?'同种子同机位。短衣和收紧的裤脚改变了远看时的人物剪影。':'取自创建界面。袖子在肘部分节，双手外露，下摆位置高，靴子占比大。');
+ say('notes',town?'按人物高度对齐　·　实机截图和渡口原画':'同高对照　·　从发髻到鞋底，等比显示');
+ say('why',town?'在桥头先认人。脸部细节缩小时，看背剑、发髻、衣摆和绶带能否保留。':'先看交领到腰带的线，再看双手是否拢在袖中。对比同一个站姿，能分清造型差异和动作差异。');
+ el('actions').hidden=town; active(el('closeUp'),!town);active(el('bridge'),town);
+ ['normal','medium','large'].forEach((id,i)=>active(el(id),size===[56,145,222][i]));
+ group('dirs',dir);group('poses',pose);draw()
+}
+function setPose(i){
+ clearInterval(timer);pose=i;beat=0;
+ if(pose===4)timer=setInterval(()=>{beat=(beat+1)%4;draw()},1000/13);
+ refresh()
+}
+el('bridge').onclick=()=>{town=true;size=56;setPose(0)};
+el('closeUp').onclick=()=>{town=false;size=222;dir=0;setPose(0)};
+el('guide').onclick=()=>active(el('guide'),el('deck').classList.toggle('guides'));
+['normal','medium','large'].forEach((id,i)=>el(id).onclick=()=>{size=[56,145,222][i];refresh()});
+[...el('dirs').children].forEach((b,i)=>b.onclick=()=>{dir=i;refresh()});
+[...el('poses').children].forEach((b,i)=>b.onclick=()=>setPose(i));
+function local(url){
+ if(localURL)URL.revokeObjectURL(localURL);
+ localURL=url;dx=dy=0;el('customZoom').value=1;
+ el('third').classList.toggle('custom',!!url);
+ el('reset').hidden=el('zoomControl').hidden=!url;
+ say('prompt',url?'拖动右图对齐肩线与脚底。':'可将图片拖入此页。仅在本机显示，刷新后清除。');
+ refresh()
+}
+function loadFile(f){
+ if(!f)return;
+ if(!/^image\/(png|webp|gif|jpeg)$/.test(f.type)){say('prompt','请选择 PNG、JPG、WebP 或 GIF 图片。');return}
+ const img=new Image(),url=URL.createObjectURL(f);
+ img.onload=()=>local(url);
+ img.onerror=()=>{URL.revokeObjectURL(url);say('prompt','无法读取这张图。')};img.src=url
+}
+el('reset').onclick=()=>local('');el('loadBtn').onclick=()=>el('loadFile').click();
+el('loadFile').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''};
+document.ondragover=e=>e.preventDefault();
+document.ondrop=e=>{e.preventDefault();loadFile(e.dataTransfer.files[0])};
+el('customZoom').oninput=draw;
+const box=el('third');
+box.onpointerdown=e=>{if(localURL){drag=[e.clientX-dx,e.clientY-dy];box.setPointerCapture(e.pointerId)}};
+box.onpointermove=e=>{if(drag){dx=e.clientX-drag[0];dy=e.clientY-drag[1];draw()}};
+box.onlostpointercapture=()=>drag=null;
+[ref,two,three].forEach(img=>img.onload=draw);window.addEventListener('resize',draw);refresh()
+</script></body></html>
