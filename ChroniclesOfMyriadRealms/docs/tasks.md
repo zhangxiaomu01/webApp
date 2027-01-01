@@ -1,5 +1,7 @@
 # 《大千录》任务板
 
+**VRM 扩展配置完成**　[D49](pm/week-01/minutes.md#d49) · [工具与复装说明](../thirdPartyTool/VRM-Addon-for-Blender/README.md)。临时人形的 VRM 1.0 回读通过，实际 VRoid 角色的动作与材质复核待试。
+
 **人族部件组合初试完成**　[D48](pm/week-01/minutes.md#d48) · [试衣间](pm/week-01/human-kit/Review.html) · [Blender 样件](pm/week-01/human-kit/Daqianlu-Human.blend)。两套衣服共用抬臂姿势，后续需补手部、战斗形变与实景验证。
 
 **人族角色制作路线评估完成，试制待审**　[D46](pm/week-01/minutes.md#d46) · [三维换装与二维呈现](pm/week-01/character-3d-evaluation.md)。建议先用白袍正背面和斜向刺击、横劈检查肩袖与画风，再评估换装复用与人群开销。
