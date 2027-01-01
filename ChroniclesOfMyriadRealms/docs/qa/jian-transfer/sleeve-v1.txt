@@ -1,0 +1,16 @@
+Rig .godot\testing\d45\v1\readback\WhiteRobeJian.json alpha>=128, 60 fps, 4 samples/frame
+sweep
+  near fitted min area ratio=0.769, flipped none, first/last vertex delta=0.0000px
+  near elbow: min 185/791 samples @11.5, zero none
+  near wrist: min 124/1162 samples @0, zero none
+  indigo near shoulder: min 314/791 samples @20.25, zero none
+  indigo shoulder socket uncovered: max 14.6% @0 >50% none, >95% none
+  indigo uncovered at f21=0.0%, f41=1.7%
+  ivory near shoulder: min 318/791 samples @17.5, zero none
+  ivory shoulder socket uncovered: max 8.7% @0 >50% none, >95% none
+  ivory uncovered at f21=0.0%, f41=0.0%
+  far elbow: min 201/791 samples @30.75, zero none
+  far wrist: min 142/669 samples @0, zero none
+  indigo far shoulder: min 443/791 samples @36.75, zero none
+  ivory far shoulder: min 460/791 samples @36.75, zero none
+PASS arm contacts and sweep socket coverage. Other attacks measured for comparison only.

@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "arm": 1,
+    "leg": 1,
+    "shoulders": 1
+  },
+  "short": {
+    "arm": 0.88,
+    "leg": 0.9,
+    "shoulders": 0.9
+  },
+  "tall": {
+    "arm": 1.12,
+    "leg": 1.1,
+    "shoulders": 1.15
+  }
+}

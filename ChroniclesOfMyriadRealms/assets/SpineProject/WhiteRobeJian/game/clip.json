@@ -1,0 +1,123 @@
+{
+  "fps": 60,
+  "bodyHeight": 256,
+  "stride": 96,
+  "clips": {
+    "cut": {
+      "idle": {
+        "image": "jian-idle.png",
+        "cols": 8,
+        "count": 144,
+        "w": 292,
+        "h": 276,
+        "ox": 111,
+        "oy": 257.15
+      },
+      "walk": {
+        "image": "jian-walk.png",
+        "cols": 8,
+        "count": 56,
+        "w": 304,
+        "h": 278,
+        "ox": 122.75,
+        "oy": 259.15
+      },
+      "attack": {
+        "image": "jian-cut.png",
+        "cols": 8,
+        "count": 72,
+        "w": 404,
+        "h": 368,
+        "ox": 161,
+        "oy": 349.65
+      }
+    },
+    "rise": {
+      "idle": {
+        "image": "jian-idle.png",
+        "cols": 8,
+        "count": 144,
+        "w": 292,
+        "h": 276,
+        "ox": 111,
+        "oy": 257.15
+      },
+      "walk": {
+        "image": "jian-walk.png",
+        "cols": 8,
+        "count": 56,
+        "w": 304,
+        "h": 278,
+        "ox": 122.75,
+        "oy": 259.15
+      },
+      "attack": {
+        "image": "jian-rise.png",
+        "cols": 8,
+        "count": 69,
+        "w": 346,
+        "h": 361,
+        "ox": 124,
+        "oy": 342.15
+      }
+    },
+    "thrust": {
+      "idle": {
+        "image": "jian-idle.png",
+        "cols": 8,
+        "count": 144,
+        "w": 292,
+        "h": 276,
+        "ox": 111,
+        "oy": 257.15
+      },
+      "walk": {
+        "image": "jian-walk.png",
+        "cols": 8,
+        "count": 56,
+        "w": 304,
+        "h": 278,
+        "ox": 122.75,
+        "oy": 259.15
+      },
+      "attack": {
+        "image": "jian-thrust.png",
+        "cols": 8,
+        "count": 60,
+        "w": 381,
+        "h": 275,
+        "ox": 127,
+        "oy": 256.15
+      }
+    },
+    "sweep": {
+      "idle": {
+        "image": "jian-idle.png",
+        "cols": 8,
+        "count": 144,
+        "w": 292,
+        "h": 276,
+        "ox": 111,
+        "oy": 257.15
+      },
+      "walk": {
+        "image": "jian-walk.png",
+        "cols": 8,
+        "count": 56,
+        "w": 304,
+        "h": 278,
+        "ox": 122.75,
+        "oy": 259.15
+      },
+      "attack": {
+        "image": "jian-sweep.png",
+        "cols": 8,
+        "count": 76,
+        "w": 473,
+        "h": 275,
+        "ox": 231.5,
+        "oy": 256.15
+      }
+    }
+  }
+}

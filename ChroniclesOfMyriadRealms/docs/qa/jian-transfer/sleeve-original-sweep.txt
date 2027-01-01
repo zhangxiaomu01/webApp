@@ -1,0 +1,15 @@
+Rig .godot\testing\d44\release\WhiteRobeJian.json alpha>=128, 60 fps, 4 samples/frame
+sweep
+  near elbow: min 186/791 samples @11.5, zero none
+  near wrist: min 124/1162 samples @0, zero none
+  indigo near shoulder: min 71/791 samples @20.5, zero none
+  indigo shoulder socket uncovered: max 100.0% @38.75 >50% 14.5..23.5, 31..59.75, >95% 36.25..51.5
+  indigo uncovered at f21=83.6%, f41=100.0%
+  ivory near shoulder: min 81/791 samples @20.25, zero none
+  ivory shoulder socket uncovered: max 93.9% @41.25 >50% 14.75..23.75, 33..58, >95% none
+  ivory uncovered at f21=81.5%, f41=93.7%
+  far elbow: min 201/791 samples @30.75, zero none
+  far wrist: min 130/669 samples @57.25, zero none
+  indigo far shoulder: min 412/791 samples @49.5, zero none
+  ivory far shoulder: min 436/791 samples @37.25, zero none
+Review arm contacts, mesh continuity and sweep socket coverage

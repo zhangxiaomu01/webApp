@@ -47,6 +47,8 @@
 | <a id="d41"></a>[D41](pm/week-01/minutes.md#d41) | Adjustable Mannequin 仅作姿势和透视参考，角色体型与画风仍以 D12 定稿为准。 |
 | <a id="d42"></a>[D42](pm/week-01/minutes.md#d42) | 白衣女修三种武器优先验证手指遮挡、行走和攻击的体型迁移。在独立白芦津演武模式审阅，暂不替换普通 NPC。 |
 | <a id="d43"></a>[D43](pm/week-01/minutes.md#d43) | 单手长剑先做挥砍、上挑、刺击、横劈四套独立 GIF 与关键姿势。待制作人确认动作后再迁移 Spine。[逐帧审阅](pm/week-01/jian-study/Review.html) |
+| <a id="d44"></a>[D44](pm/week-01/minutes.md#d44) | 制作人同意以 D43 参考 02 试迁白衣女修四式。使用独立 Spine 工程，在白芦津实景按同帧比较，保留 D42。[审阅](../assets/SpineProject/WhiteRobeJian/Review.html) |
+| <a id="d45"></a>[D45](pm/week-01/minutes.md#d45) | 横劈修订肩袖接缝。制作人指出俯视角要核对上下行走与出招。新增[八方向人偶预演](pm/week-01/jian-study/directions/Review.html)，正式角色方向方案待评审。 |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 

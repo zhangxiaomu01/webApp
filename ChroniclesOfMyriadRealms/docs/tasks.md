@@ -1,5 +1,9 @@
 # 《大千录》任务板
 
+**横劈已修，俯视朝向待审**　[D45](pm/week-01/minutes.md#d45) · [横劈前后对照](../assets/SpineProject/WhiteRobeJian/preview/Shoulder.png) · [八方向预演](pm/week-01/jian-study/directions/Review.html) · [向上、向右、向下同步对照](pm/week-01/jian-study/directions/Facing.gif)。白衣角色正背面分层、斜向与正式移动出招尚未接入。
+
+**白衣女修长剑四式待实景审阅**　[D44](pm/week-01/minutes.md#d44) · [启动](../Play-JianStudy.cmd) · [同步对照](../assets/SpineProject/WhiteRobeJian/Review.html) · [原速录像](../assets/SpineProject/WhiteRobeJian/preview/Bailu-Jian.mp4) · [QA](qa/jian-transfer/README.md)。已按 [D43 参考 02](pm/week-01/jian-study/Review.html) 试迁四招，D42 独立保留。
+
 **白芦津演武待制作人审阅**　[D42](pm/week-01/minutes.md#d42) · [启动](../Play-WeaponStudy.cmd) · [实景录像](../assets/SpineProject/WhiteRobeMotion/preview/Bailu.mp4) · [握持逐帧对照](../assets/SpineProject/WhiteRobeMotion/Review.html) · [体型迁移说明](../assets/SpineProject/WhiteRobeMotion/README.md) · [独立验收](qa/white-robe-motion/README.md)。三种武器各含待机、行走和攻击。先看双手剑回收和长枪送杆，再决定是否向其他角色推广。
 
 **人物动作参考**　[D41](pm/week-01/minutes.md#d41) 允许用 Adjustable Mannequin 检查握持与全身重心。所有比例仍按 D12 原画校正。

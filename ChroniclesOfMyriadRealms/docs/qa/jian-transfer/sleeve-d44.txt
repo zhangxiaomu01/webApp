@@ -1,0 +1,68 @@
+Rig .godot\testing\d44\release\WhiteRobeJian.json alpha>=128, 60 fps, 4 samples/frame
+idle
+  near elbow: min 246/791 samples @11.25, zero none
+  near wrist: min 124/1162 samples @0, zero none
+  indigo near shoulder: min 752/791 samples @93.25, zero none
+  indigo shoulder socket uncovered: max 16.8% @17.75 >50% none, >95% none
+  ivory near shoulder: min 743/791 samples @101.5, zero none
+  ivory shoulder socket uncovered: max 9.3% @8.5 >50% none, >95% none
+  far elbow: min 205/791 samples @90.25, zero none
+  far wrist: min 141/669 samples @9, zero none
+  indigo far shoulder: min 526/791 samples @98.5, zero none
+  ivory far shoulder: min 525/791 samples @97.75, zero none
+walk
+  near elbow: min 244/791 samples @34.25, zero none
+  near wrist: min 124/1162 samples @0, zero none
+  indigo near shoulder: min 713/791 samples @41, zero none
+  indigo shoulder socket uncovered: max 19.7% @11.5 >50% none, >95% none
+  ivory near shoulder: min 705/791 samples @41, zero none
+  ivory shoulder socket uncovered: max 10.9% @9.5 >50% none, >95% none
+  far elbow: min 205/791 samples @33, zero none
+  far wrist: min 136/669 samples @38, zero none
+  indigo far shoulder: min 477/791 samples @12.25, zero none
+  ivory far shoulder: min 479/791 samples @10.5, zero none
+cut
+  near elbow: min 231/791 samples @9.25, zero none
+  near wrist: min 124/1162 samples @0, zero none
+  indigo near shoulder: min 123/791 samples @19.25, zero none
+  indigo shoulder socket uncovered: max 89.3% @39.25 >50% 16.25..25.5, 28.75..53.75, >95% none
+  ivory near shoulder: min 161/791 samples @19.5, zero none
+  ivory shoulder socket uncovered: max 73.5% @37.25 >50% 16.75..23.5, 31..50.75, >95% none
+  far elbow: min 201/791 samples @27.5, zero none
+  far wrist: min 130/669 samples @50, zero none
+  indigo far shoulder: min 421/791 samples @31, zero none
+  ivory far shoulder: min 443/791 samples @44.75, zero none
+rise
+  near elbow: min 206/791 samples @15.25, zero none
+  near wrist: min 124/1162 samples @0, zero none
+  indigo near shoulder: min 140/791 samples @18.25, zero none
+  indigo shoulder socket uncovered: max 85.7% @36.5 >50% 16.75..21.5, 28.25..54.5, >95% none
+  ivory near shoulder: min 155/791 samples @18.75, zero none
+  ivory shoulder socket uncovered: max 70.9% @36.5 >50% 31.25..47.5, >95% none
+  far elbow: min 201/791 samples @25.75, zero none
+  far wrist: min 130/669 samples @49.5, zero none
+  indigo far shoulder: min 421/791 samples @39.75, zero none
+  ivory far shoulder: min 442/791 samples @43.5, zero none
+thrust
+  near elbow: min 239/791 samples @18.25, zero none
+  near wrist: min 124/1162 samples @0, zero none
+  indigo near shoulder: min 198/791 samples @16, zero none
+  indigo shoulder socket uncovered: max 75.5% @29.25 >50% 22.5..38.25, >95% none
+  ivory near shoulder: min 211/791 samples @16.25, zero none
+  ivory shoulder socket uncovered: max 60.4% @30 >50% 24.75..35.5, >95% none
+  far elbow: min 201/791 samples @41.25, zero none
+  far wrist: min 130/669 samples @25, zero none
+  indigo far shoulder: min 421/791 samples @34.25, zero none
+  ivory far shoulder: min 443/791 samples @34.75, zero none
+sweep
+  near elbow: min 186/791 samples @11.5, zero none
+  near wrist: min 124/1162 samples @0, zero none
+  indigo near shoulder: min 71/791 samples @20.5, zero none
+  indigo shoulder socket uncovered: max 100.0% @38.75 >50% 14.5..23.5, 31..59.75, >95% 36.25..51.5
+  ivory near shoulder: min 81/791 samples @20.25, zero none
+  ivory shoulder socket uncovered: max 93.9% @41.25 >50% 14.75..23.75, 33..58, >95% none
+  far elbow: min 201/791 samples @30.75, zero none
+  far wrist: min 130/669 samples @57.25, zero none
+  indigo far shoulder: min 412/791 samples @49.5, zero none
+  ivory far shoulder: min 436/791 samples @37.25, zero none
+All direct alpha contacts present. Review painted shoulder coverage separately.

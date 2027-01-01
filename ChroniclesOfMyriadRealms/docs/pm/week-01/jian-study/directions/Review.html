@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>大千录 · 八方向剑路</title>
+<style>
+*{box-sizing:border-box}body{background:#101e22;color:#eae8da;font:16px/1.65 'Microsoft Yahei',sans-serif;margin:0}main{width:min(1130px,96%);margin:3vh auto;padding:0 1vw}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}h1{font:normal 30px/1.65 SimSun,serif;letter-spacing:.09em;margin:0}small,.tag{font-size:14px;color:#9bc3b9}a{color:#edc58c;text-underline-offset:5px}article{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(306px,1fr);gap:26px;margin-top:18px}
+canvas{display:block;width:100%;background:#21373d;border-radius:4px}aside{padding:12px 0}button{cursor:pointer;background:#1c3237;color:#eef1e5;border:1px solid #40595b;border-radius:4px;padding:8px 14px;font:inherit}button:hover{border-color:#e5be85}button.on,#strike{background:#efcb93;color:#14262d;border-color:#efcb93}nav{display:grid;grid-template-columns:1fr 1fr;margin:10px 0 19px}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 18px}.pad button{font-size:21px;height:51px}.pad #strike{font-size:16px}input{accent-color:#e0b274;width:100%;margin:15px 0}p{font-size:14px;color:#abc6c2}output{color:#e7c489;font-variant-numeric:tabular-nums}.row{margin-top:6px}#frame{font-size:14px}footer{border-top:1px solid #35494a;padding-top:14px;font-size:14px;color:#92b2ae} @media(max-width:760px){article{grid-template-columns:1fr;gap:8px}h1{font-size:24px}button{padding:7px 9px}.row{gap:5px}nav{grid-template-columns:repeat(4,1fr)}}
+</style>
+<main><header><div><small>大千录　 /　 三维人偶预演</small><h1>单手长剑 · 八方向剑路</h1></div><a href="Facing.gif">向上、侧身、向下同步对照 ↗</a></header>
+<article><section><canvas id="world" width="800" height="692" aria-label="俯视视角的实时剑术预演"></canvas>
+<input type="range" id="time" min="0" max="72" value="0" aria-label="攻击帧"><div class="row"><button id="pause">暂停</button><button id="prev">← 上一帧</button><button id="next">下一帧 →</button><button id="rate">原速</button><output id="frame"></output></div></section>
+<aside><div class="tag">剑式　 /　 数字键 1 至 4</div><nav id="forms"></nav><div class="row"><span class="tag">面向　 /　 点击箭头原地转向</span><output id="heading"></output></div><div id="pad" class="pad"></div>
+<div class="row"><label class="tag" for="tilt">镜头俯角</label><output id="degrees">38°</output></div><input id="tilt" type="range" min="20" max="60" value="38">
+<div class="row"><button id="loop" class="on">循环出招</button><button id="trace">剑尖轨迹</button><button id="home">复位</button></div>
+<p>按住 W、A、S、D 行走，组合两键走斜向。按 J 按当前朝向出招。空格暂停，左右键逐帧。暂停后点不同方向，可以比较同一姿势的遮挡。</p>
+<p>观察向上出招时，手臂如何转到肩后。向下出招时，剑尖指向镜头，画面里的剑会变短。开启轨迹可辅助辨认。</p></aside></article>
+<footer>本页用三维人偶验证方向与遮挡。白衣女修的正式 Spine 动作目前只有侧面和镜像。　<a href="../Review.html">返回动作参考 02</a></footer></main>
+<script>
+"use strict";
+const moves={"cut":[[0,0,86,4,24,0,0,6,-10,-30,16,3,0,0],[6,-4,83,3,8,0,0,2,-10,-30,24,-3,-12,5],[13,-10,82,-4,-34,2,5,15,-19,-20,85,-8,-29,19],[19,-8,87,-7,-48,10,9,16,-19,19,135,-13,-38,22],[22,-3,85,-3,-41,17,7,18,-16,21,139,-12,-34,20],[25,7,79,7,-13,23,0,26,-12,14,116,-10,-19,14],[28,17,78,15,24,23,0,31,-7,1,61,-6,8,4],[30,22,76,19,44,23,0,31,-4,-7,9,1,18,2],[33,25,74,21,60,23,0,28,0,-15,-32,14,26,5],[37,25,74,21,66,23,0,25,4,-19,-43,24,27,5],[42,24,75,19,64,23,0,24,3,-20,-40,24,25,4],[50,16,79,12,47,21,4,16,-8,-27,-25,11,14,0],[60,2,86,4,22,3,3,4,-10,-30,13,1,-2,0],[65,0,86.7,3,21,0,0,7,-10,-30,19,2,-2,1],[72,0,86,4,24,0,0,6,-10,-30,16,3,0,0]],"rise":[[0,0,86,4,24,0,0,6,-10,-30,16,3,0,0],[7,-3,83,7,11,0,0,0,-11,-30,6,-12,-10,8],[14,-9,75,13,-20,1,3,-10,-13,-28,-14,-47,-26,18],[19,-7,70,15,-41,8,7,-14,-14,-25,-24,-78,-30,25],[22,-1,70,13,-35,14,3,-8,-14,-28,-26,-73,-26,21],[25,9,74,9,-4,19,0,3,-13,-29,-31,-47,-9,12],[28,16,78,3,27,19,0,23,-10,-20,-21,-19,11,4],[30,20,82,-1,43,19,0,31,-6,-4,6,-6,18,1],[33,21,85,-4,55,19,0,31,5,6,55,4,23,1],[37,19,83,-6,62,19,0,28,10,11,76,11,26,4],[42,17,82,-5,59,19,0,29,9,9,75,13,25,4],[51,11,83,0,38,15,6,26,-4,-17,51,4,13,1],[61,0,85,5,23,0,0,4,-11,-30,13,1,-1,-1],[69,0,86,4,24,0,0,6,-10,-30,16,3,0,0]],"thrust":[[0,0,86,4,24,0,0,6,-10,-30,16,3,0,0],[6,-3,84,5,14,0,0,0,-13,-29,14,4,-10,4],[14,-12,78,4,-25,0,1,-14,-18,-22,6,4,-25,15],[17,-11,78,4,-26,5,6,-14,-19,-22,5,4,-26,15],[20,-2,80,9,-5,21,6,4,-20,-25,3,3,-16,9],[23,15,76,16,32,32,0,26,-12,-14,2,2,5,5],[25,26,72,19,52,32,0,31,-5,-4,1,1,21,1],[28,29,69,20,59,32,0,32,-2,0,1,1,28,1],[32,28,70,19,58,32,0,32,-3,-1,1,1,27,1],[38,22,74,13,34,32,0,15,-17,-22,4,3,7,5],[46,6,82,7,10,15,8,-6,-17,-27,9,4,-9,6],[53,-1,86,3,21,0,0,6,-10,-30,18,4,0,1],[60,0,86,4,24,0,0,6,-10,-30,16,3,0,0]],"sweep":[[0,0,86,4,24,0,0,6,-10,-30,16,3,0,0],[7,-4,82,5,1,0,0,0,-12,-30,17,-12,-15,11],[15,-9,79,6,-48,2,3,-6,-22,-23,13,-85,-34,18],[21,-9,81,4,-69,9,6,9,-29,-9,7,-139,-39,19],[25,-1,80,7,-47,16,0,18,-26,-6,4,-126,-30,16],[29,10,80,10,0,16,0,29,-12,-6,2,-79,-12,10],[32,16,78,12,38,16,0,31,2,-8,1,-16,11,3],[34,19,77,12,59,16,0,30,9,-8,0,23,21,1],[37,21,77,11,82,16,0,25,18,-8,-1,72,26,1],[41,20,77,10,89,16,0,21,22,-9,-4,104,24,0],[46,19,78,9,87,16,0,23,20,-8,-6,101,23,0],[55,12,80,8,57,15,4,25,-4,-20,-7,54,12,1],[65,1,85,4,24,2,2,5,-11,-30,11,5,0,0],[70,0,86,3,22,0,0,7,-10,-30,19,3,-1,0],[76,0,86,4,24,0,0,6,-10,-30,16,3,0,0]]}
+const {sin,cos,PI,sqrt,hypot,min,max,abs,round}=Math,D=PI/180
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a],len=a=>hypot(...a),unit=a=>mul(a,1/(len(a)||1)),at=(a,d,k)=>add(a,mul(d,k)),mix=(a,b,k)=>at(a,sub(b,a),k)
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],vec=(az,el=0)=>[cos(az*D)*cos(el*D),sin(az*D)*cos(el*D),sin(el*D)]
+function joint(a,b,r,l,pole){
+ let d=sub(b,a),e=len(d),u=unit(d),v=unit(at(pole,u,-dot(u,pole))),x=(r*r-l*l+e*e)/2/e
+ return at(at(a,u,x),v,sqrt(max(0,r*r-x*x)))
+}
+function sample(K,t){
+ if(t<=0)return K[0].slice(1);if(t>=K.at(-1)[0])return K.at(-1).slice(1)
+ let i=K.findIndex(k=>k[0]>=t),a=K[i-1],b=K[i],dt=b[0]-a[0],f=(t-a[0])/dt
+ return a.slice(1).map((v,j)=>{
+ j++;let s=(x,y)=>(y[j]-x[j])/(y[0]-x[0]),m=(x,y)=>x*y<=0?0:2*x*y/(x+y)
+ let q=s(a,b),l=i>1?m(s(K[i-2],a),q):0,r=K[i+1]?m(q,s(b,K[i+1])):0
+ return v+(b[j]-v)*f*f*(3-2*f)+dt*f*(1-f)*(l*(1-f)-r*f)
+ })
+}
+function pose(n,t){
+ let [dx,h,lean,yaw,step,lift,ex,ey,ez,pitch,turn,left,up]=sample(moves[n],t)
+ let hips=[dx,0,h],neck=at(hips,vec(0,90-lean),48),side=vec(yaw+90),fwd=vec(yaw)
+ let R=at(neck,side,-17),L=at(neck,side,17)
+ // Drive the distal chain from the wrist, never aim a blade separately at the fist.
+ const elbow=at(R,unit([ex,ey,ez]),32)
+ if(n==='thrust'){
+   // Keep the tip on the attack line after the shoulder has committed.
+   let w=min(1,max(0,(t-6)/8),max(0,(46-t)/8))
+   pitch+=(Math.asin((118-elbow[2])/140)/D-pitch)*w*w*(3-2*w)
+ }
+ const wristAxis=vec(turn,pitch),wrist=at(elbow,wristAxis,33)
+ const hand=at(wrist,wristAxis,6),sword=unit(sub(hand,wrist))
+ let free=add(L,[14-left*1.95,16+left*.17,-31+up*1.63])
+ if(len(sub(free,L))>64)free=at(L,unit(sub(free,L)),64)
+ let elbowL=joint(L,free,32,36,[-.68,1.4,-.28])
+ let legside=vec(90+yaw*.30),rh=at(hips,legside,-9),lh=at(hips,legside,9)
+ let front=[28+step,-12,9+lift],back=[-25,12,9],heel=0
+ if(len(sub(lh,back))>85.5){heel=lh[2]-sqrt(max(0,85.5**2-(lh[0]+25)**2-(lh[1]-12)**2))-9;back[2]+=heel}
+ let rf=joint(rh,front,44,43,[1,-.28,0]),lf=joint(lh,back,44,43,[.55,1,0])
+ return {hips,neck,side,fwd,R,L,wrist,hand,sword,elbow,free,elbowL,rh,lh,front,back,heel,rf,lf,yaw,lean,turn,pitch,tip:at(hand,sword,101)}
+}
+const size=1,W=560*size,H=576*size,px=new Uint8Array(W*H*4),depth=new Float32Array(W*H),lit=unit([.35,-.6,.95])
+let project,scale
+const colors={}
+function rgb(h){return colors[h]??(colors[h]=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)))}
+function tri(a,b,c,color,shade=1){
+ let [x,y,z]=a,u=b[0]-x,v=b[1]-y,m=c[0]-x,n=c[1]-y,g=u*n-v*m
+ if(abs(g)<1e-6)return
+ let left=max(0,Math.ceil(min(x,b[0],c[0]))),right=min(W-1,max(x,b[0],c[0])),top=max(0,Math.ceil(min(y,b[1],c[1]))),bottom=min(H-1,max(y,b[1],c[1]))
+ let [r,s,t]=rgb(color).map(k=>min(255,round(k*shade)))
+ for(let j=top;j<=bottom;j++)for(let i=left;i<=right;i++){
+ let p=((i-x)*n-(j-y)*m)/g,q=(u*(j-y)-v*(i-x))/g
+ if(p<0||q<0||p+q>1)continue
+ let h=z+(b[2]-z)*p+(c[2]-z)*q,I=j*W+i
+ if(h<=depth[I])continue
+ depth[I]=h;px[I*4]=r;px[I*4+1]=s;px[I*4+2]=t;px[I*4+3]=255
+ }}
+const ivory='fff5da',cloth='d9d5c3',white='fffceb',boots='314048',pants='405766',ink='28242a',copper='d99646',gold='ffcc73',red='d84a33',jade='217675',skin='fac599',dark='292732'
+function tube(a,b,rows,col,rad=X,N=16){
+ const w=unit(sub(b,a)),u=unit(cross(cross(w,rad),w)),x=len(u)<.1?unit(cross(w,Y)):u,y=cross(w,x)
+ let pre
+ for(let [t,r,h,c] of rows){
+ let ring=[]
+ for(let i=0;i<N;i++){
+ let k=i*2*PI/N,dir=add(mul(x,cos(k)),mul(y,sin(k))),v=at(at(mix(a,b,t),x,r*cos(k)),y,(h??r)*sin(k))
+ ring.push([project(v),dir])}
+ if(pre)for(let i=0;i<N;i++){
+ let j=(i+1)%N,l=dot(lit,unit(add(ring[i][1],ring[j][1]))),s=.84+.20*l+(l>.35?.05:0)
+ let color=c||col;tri(pre[i][0],pre[j][0],ring[i][0],color,s);tri(pre[j][0],ring[j][0],ring[i][0],color,s)
+ }
+ pre=ring
+ }}
+function line(a,b,r,col,r2=r){tube(a,b,[[0,0],[0,r],[1,r2],[1,0]],col,X,10)}
+function ball(p,x,y,z,col,axis=Z,rad=X){
+ let a=at(p,axis,-z),b=at(p,axis,z)
+ tube(a,b,Array.from({length:13},(_,i)=>{let k=i*PI/12;return [(.5-.5*cos(k)),x*sin(k),y*sin(k)]}),col,rad)
+}
+// Two footfalls in 56 frames. Use the planted stride and launch pose of the sword study.
+function stepPose(n,t,phase,blend){
+ const q=pose(n,t)
+ if(!blend)return q
+ const angle=phase*Math.PI*2,c=sin(angle)*blend,rise=c*c*2.8
+ for(let k of ['hips','neck','L','R','lh','rh','elbow','free','elbowL','hand','tip','wrist'])q[k][2]+=rise
+ for(let [foot,hip,knee,off] of [['front','rh','rf',.5],['back','lh','lf',0]]){
+ let d=((phase+off)%1)*2,walkX=d<1?(-.25-.5*d+d*d*(3-2*d)):(.25-.5*(d-1))
+ const lift=d<1?sin(d*PI)**2*13:0
+ const goal=[106*walkX+(off?1.5:1.5),q[foot][1],9+lift]
+ q[foot]=mix(q[foot],goal,blend)
+ q[knee]=joint(q[hip],q[foot],44,43,off?[1,-.28,0]:[.74,1,0])
+ }
+ for(let k of ['elbow','hand','wrist','tip','free','elbowL']){
+ const held=!['free','elbowL'].includes(k)
+ q[k][0]+=held?c*3:-c*10
+ q[k][2]+=held?c*2.1:-c*2
+ }
+ return q
+}
+function render(name,t,direction=0,elevation=38,phase=0,walk=0){
+ let K=moves[name],P=stepPose(name,t,phase,walk)
+ let {hips,neck,side,fwd,R,L,wrist,hand,sword,elbow,free,elbowL,rh,lh,front,back,heel,rf,lf,yaw,lean,turn,pitch,tip}=P
+ let ca=direction,elev=elevation
+ scale=1.03
+ let right=vec(ca),cam=vec(ca-90,elev),up=cross(cam,right),origin=[280,375]
+ project=v=>[origin[0]*size+scale*dot(v,right),origin[1]*size-scale*dot(v,up),scale*dot(v,cam)]
+ depth.fill(-1e9);px.fill(0)
+ let weight=Math.min(1,(K.at(-1)[0]-t)/9); weight=weight*weight*(3-2*weight);let delay=(dt)=>sample(K,t-dt),drag=(dt)=>(delay(dt)[0]-hips[0])*weight,spin=(dt)=>(delay(dt)[3]-yaw)*weight
+ for(let [a,k,b,dir,hh] of [[lh,lf,back,vec(42),heel],[rh,rf,front,vec(-7),0]]){
+ tube(a,k,[[.12,0],[.28,7],[.48,8],[.83,8],[1.08,7.5],[1.13,0]],pants)
+ tube(k,b,[[-.1,0],[0,7.7],[.18,8],[.28,7.8,7.8,jade],[.31,7.8,7.8,gold],[.42,7.6],[.93,5.2],[1.12,6],[1.13,0]],boots)
+ let toe=at(b,dir,16);toe[2]=b[2]-4-hh
+ let heelpt=at(b,dir,-4);heelpt[2]-=3
+ let uv=unit(sub(toe,heelpt))
+ ball(mix(heelpt,toe,.46),5.6,5.7,14,boots,uv,Z)
+ ball(at(mix(heelpt,toe,.49),Z,-3.5),1.75,5.9,14,ink,uv,Z)
+ }
+ let waist=mix(hips,neck,.18),mid=mix(hips,neck,.65),bod=unit(sub(neck,hips))
+ // Separate skirt panels are carried by the two thighs.
+ for(let [a,k] of [[lh,lf],[rh,rf]]){
+ let hem=add(mix(a,k,.83),[drag(4)*.23,0,0])
+ tube(mix(hips,a,.60),hem,[[-.10,0,0],[0,11,10],[.44,13,12],[.88,15,13],[.91,15,13,copper],[1,15.5,13.5,cloth],[1.02,0,0,jade]],ivory,fwd)
+ }
+ tube(hips,neck,[[-.14,11,16],[-.03,13,16],[.22,10,12],[.65,11,17],[.87,11,18],[1,8,16],[1.07,0,0]],ivory,fwd,24)
+ tube(hips,neck,[[.07,12.5,15],[.10,12.5,15,gold],[.24,12,14,red],[.27,12,14,gold]],red,fwd)
+ for(let i of [-1,1]){
+ let a=at(at(neck,side,7*i),fwd,6),b=at(at(waist,side,-9*i),fwd,8)
+ let c=at(mix(a,b,.4),fwd,4)
+ line(a,c,2.35,jade);line(c,b,2.35,jade);line(at(a,fwd,1.8),at(c,fwd,1.8),.75,gold);line(at(c,fwd,1.8),at(b,fwd,1.8),.75,gold)
+ }
+ // Wrist and forearm guards leave the hand silhouette clear.
+ for(let [a,b,c] of [[L,elbowL,free],[R,elbow,hand]]){
+ ball(a,9,9,9,ivory)
+ tube(a,b,[[0,8.75],[.3,9.6],[.73,10],[1,9.3],[1.15,7],[1.16,0]],ivory)
+ tube(b,c,[[-.14,0],[-.08,8],[.22,9],[.4,9.7],[.45,9.9,9.9,gold],[.5,9.9,9.9,jade],[.5,6.8,6.8,jade],[.55,6.5,6.5,gold],[.82,4.5,4.5,boots],[.85,4.5,4.5,gold],[.94,3.4,3.4,dark],[.97,0]],cloth)
+ }
+ let finger=unit(sub(free,elbowL))
+ ball(free,4,3.4,6,skin,finger);line(free,at(free,finger,10),2,skin,1.4)
+ let face=vec(yaw*.18-9),hs=vec(yaw*.18+81),head=add(neck,[3+lean*.13,0,19])
+ line(neck,head,6.2,skin)
+ ball(head,11.3,11.8,14,skin,Z,face)
+ ball(at(at(head,face,-3),Z,4),12.6,13,14,ink,Z,face)
+ ball(at(at(head,face,-8),Z,17),7,7,7.6,dark)
+ line(at(at(head,face,-8),Z,13),at(at(head,face,-8),Z,15.4),7.2,copper)
+ line(at(at(at(head,face,-8),Z,15),hs,-12),at(at(at(head,face,-8),Z,17),hs,10),.9,gold)
+ for(let i of [-1,1]){
+ let ear=at(head,hs,11*i);ball(ear,2,2,3,skin)
+ let eye=at(at(head,face,10),hs,5*i);line(at(eye,Z,.8),at(at(eye,hs,i*3.6),Z,1.8),1.05,ink,.5)
+ ball(at(eye,Z,-.4),1.15,1.25,1.3,ink)
+ line(at(at(at(head,face,6),hs,i*7),Z,10),at(at(at(head,face,3),hs,i*10.5),Z,-7),3.5,dark,.7)
+ }
+ ball(at(at(head,face,10.5),Z,-3),1.65,1.7,1.6,skin)
+ let root=at(at(head,face,-12),Z,10),p=root
+ for(let j=1;j<=9;j++){
+ let u=j/9,end=add(root,[-u*26+drag(j)*.5*u,spin(j)*u*.22, -u*u*43+u*4+abs(drag(j))*.20*u])
+ line(p,end,6.6-4*u,dark,j===9?.25:6.3-4*u);p=end
+ }
+ for(let i of [0,1]){
+ let a=at(waist,side,-13)
+ for(let j=1;j<=10;j++){
+ let u=j/10,b=add(at(waist,side,-12),[-(37+i*12)*u+drag(j)*.59*u,(i*7-7)*u+spin(j)*.42*u,-(22+i*14)*u+(abs(drag(j))*.6+4*sin(u*6+i))*u])
+ line(a,b,2.9-u*1.8,i?red:'b0322a',j===10?.2:2.9-u*1.8);a=b
+ }}
+ let normal=name==='sweep'?vec(turn+90):vec(turn,pitch+90)
+ let center=d=>at(hand,sword,d),guard=center(9)
+ line(center(-14),guard,2.35,ink)
+ ball(center(-14),3.3,3.3,3.9,gold,sword)
+ for(let i=-11;i<=7;i+=4)line(center(i),center(i+.9),2.5,copper)
+ line(at(guard,normal,-10),at(guard,normal,10),2.3,copper)
+ ball(guard,4.6,5.2,3.5,gold,sword)
+ ball(hand,5,5.6,6,skin,sword,normal)
+ line(at(hand,normal,4),at(center(4),normal,3.8),2.2,skin)
+ let across=unit(cross(normal,sword))
+ let B=(u,v,h)=>project(at(at(center(u),normal,v),across,h))
+ for(let sign of [-1,1])for(let fl of [-1,1]){
+ let near=B(11,0,1.45*sign),far=B(91,0,.8*sign),a=B(11,3.1*fl,0),b=B(91,1.85*fl,0)
+ let hue=fl===1?'fffee9':'91c3ce'
+ tri(near,far,a,hue);tri(far,b,a,hue);tri(far,b,project(tip),hue)
+ }
+ let img=px
+ for(let i=W+1;i<depth.length-W-1;i++){
+ let z=depth[i],near=max(depth[i-1],depth[i+1],depth[i-W],depth[i+W])
+ if(near-z>scale*3.8){
+ img[i*4]=16;img[i*4+1]=24;img[i*4+2]=29;img[i*4+3]=228
+ }}
+ const uv=p=>project(p).slice(0,2).map(v=>round(v/size*10)/10)
+ return {img,points:{elbow:uv(elbow),wrist:uv(wrist),hand:uv(hand),tip:uv(tip),front:uv(front),rear:uv(back),hips:uv(hips),heel,orig:origin,scale:scale/size}}
+}
+
+const $=id=>document.getElementById(id),ctx=$('world').getContext('2d'),canvas=document.createElement('canvas')
+canvas.width=W;canvas.height=H;const painter=canvas.getContext('2d'),data=new ImageData(new Uint8ClampedArray(px.buffer),W,H)
+const kinds=['cut','rise','thrust','sweep'],titles=['挥砍','上挑','刺击','横劈'],names=['向右','右下','向下','左下','向左','左上','向上','右上']
+let angle=-90,elevation=38,index=3,time=0,speed=1,phase=0,move=0,gx=0,gy=0,paused=false,loop=true,active=true,trail=false,old=performance.now(),dirty=true
+const keys=new Set(),duration=()=>moves[kinds[index]].at(-1)[0],wrap=x=>((x%8)+8)%8
+function paint(){
+ const facing=wrap(angle/45)
+ $('heading').textContent=names[facing];$('degrees').textContent=elevation+'°'
+ for(let b of $('pad').querySelectorAll('[data-dir]'))b.classList.toggle('on',+b.dataset.dir===facing)
+ let n=kinds[index],f=min(duration(),time)
+ let {points:p}=render(n,f,angle,elevation,phase,move)
+ painter.putImageData(data,0,0)
+ const z=sin(elevation*D),x0=400,y0=432,k=1.19
+ ctx.fillStyle='#21373e';ctx.fillRect(0,0,800,692)
+ ctx.lineWidth=1;ctx.strokeStyle='#2c454b';ctx.beginPath()
+ for(let x=x0-gx%58-464;x<800;x+=58){ctx.moveTo(x,0);ctx.lineTo(x,692)}
+ for(let y=y0-(gy%58)*z-58*z*25;y<692;y+=58*z){ctx.moveTo(0,y);ctx.lineTo(800,y)}
+ ctx.stroke()
+ const ellipse=(rx,ry,col,fill)=>{ctx.beginPath();ctx.ellipse(x0,y0,rx,ry,0,0,2*PI);ctx.fillStyle=ctx.strokeStyle=col;fill?ctx.fill():ctx.stroke()}
+ ellipse(135,135*z,'#466468');ellipse(130,130*z,'#38565d');ellipse(45,18,'#101f2599',1)
+ const line=(x,y,X,Y,col,size=2)=>{ctx.strokeStyle=col;ctx.lineWidth=size;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()}
+ for(let i=0;i<8;i++){
+  const a=PI*i/4,activeDir=facing===i
+  line(x0+cos(a)*127,y0+sin(a)*127*z,x0+cos(a)*(activeDir?160:139),y0+sin(a)*(activeDir?160:139)*z,activeDir?'#ecc281':'#708e89',activeDir?4:1.5)
+ }
+ if(trail&&active){
+  ctx.beginPath();const right=vec(angle),up=cross(vec(angle-90,elevation),right)
+  for(let j=0;j<=f;j+=.5){let tip=pose(n,j).tip;ctx.lineTo(x0+dot(tip,right)*scale*k,y0-dot(tip,up)*scale*k)}
+  ctx.strokeStyle='#f5c475b0';ctx.lineWidth=2;ctx.stroke()
+ }
+ ctx.drawImage(canvas,x0-280*k,y0-375*k,W*k,H*k)
+ ctx.fillStyle='#eac488';ctx.font='22px Microsoft Yahei';ctx.fillText(names[facing]+'   /   '+(move>.05?'行走':active?titles[index]:'持剑'),25,42)
+ ctx.fillStyle='#aecac2';ctx.font='16px Microsoft Yahei';ctx.fillText(facing===6?'背面':facing===2?'正面':facing%2?'斜向':'侧面',25,69)
+ $('frame').textContent='F '+String(Math.floor(f)).padStart(2,'0')+' / '+duration();$('time').value=f;dirty=false
+}
+function stop(v){paused=v;$('pause').textContent=v?'继续':'暂停';dirty=true}
+function strike(){time=phase=move=0;active=true;stop(false)}
+function select(i){index=i;$('time').max=duration();[...$('forms').children].forEach((b,j)=>b.classList.toggle('on',i===j));strike()}
+function face(v){angle=v>4?v*45-360:v*45;dirty=true}
+function seek(v){time=min(duration(),max(0,v));active=true;move=phase=0;stop(true)}
+for(let i=0;i<4;i++){let b=document.createElement('button');b.textContent=titles[i];b.onclick=()=>select(i);$('forms').append(b)}
+;[5,6,7,4,-1,0,3,2,1].forEach(v=>{let b=document.createElement('button');if(v<0){b.id='strike';b.textContent='出招 J';b.onclick=strike}else{b.textContent='→↘↓↙←↖↑↗'[v];b.dataset.dir=v;b.setAttribute('aria-label',names[v]);b.onclick=()=>face(v)}$('pad').append(b)})
+$('tilt').oninput=()=>{elevation=+$('tilt').value;dirty=true}
+$('time').oninput=()=>seek(+$('time').value)
+$('pause').onclick=()=>stop(!paused)
+$('prev').onclick=()=>seek(Math.min(duration(),Math.floor(time))-1)
+$('next').onclick=()=>seek(time>=duration()?0:Math.floor(time)+1)
+$('loop').onclick=()=>{loop=!loop;$('loop').classList.toggle('on',loop);if(loop)strike()}
+$('trace').onclick=()=>{trail=!trail;$('trace').classList.toggle('on',trail);dirty=true}
+$('rate').onclick=()=>{speed=speed===1?.5:speed===.5?.25:1;$('rate').textContent=speed===1?'原速':speed===.5?'半速':'四分之一速'}
+$('home').onclick=()=>{elevation=38;$('tilt').value=38;face(6);gx=gy=0;select(3)}
+document.onkeydown=e=>{
+ const key=e.key.toLowerCase()
+ if(['w','a','s','d'].includes(key)){e.preventDefault();keys.add(key);if(!e.repeat){active=false;loop=false;$('loop').classList.remove('on');time=0;stop(false)}return}
+ if(/^[1-4]$/.test(key))select(+key-1)
+ let action={j:'strike',' ':'pause',arrowright:'next',arrowleft:'prev'}[key]
+ if(action){e.preventDefault();if(!e.repeat||key.startsWith('arrow'))$(action).click()}
+}
+document.onkeyup=e=>keys.delete(e.key.toLowerCase())
+window.onblur=()=>keys.clear()
+function tick(now){
+ const dt=Math.max(0,Math.min(80,now-old))*.06*speed;old=now
+ if(!paused){
+  const dx=Number(keys.has('d'))-Number(keys.has('a')),dy=Number(keys.has('s'))-Number(keys.has('w'))
+  if(active){
+   time+=dt;if(time>=duration()+(loop?21:0)){time=0;active=loop}
+   dirty=true
+  }else if(dx||dy){
+   face(wrap(round(Math.atan2(dy,dx)/D/45)));move=min(1,move+dt/7);phase=(phase+dt/56)%1
+   gx+=dt/56*106*scale*1.19*cos(angle*D);gy+=dt/56*106*scale*1.19*sin(angle*D)
+  }else if(move){move=max(0,move-dt/8);dirty=true}
+ }
+ if(dirty)paint()
+ requestAnimationFrame(tick)
+}
+select(3);requestAnimationFrame(tick)
+</script></html>

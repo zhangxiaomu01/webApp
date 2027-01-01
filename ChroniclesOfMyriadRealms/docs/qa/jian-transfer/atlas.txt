@@ -1,0 +1,7 @@
+idle n=144 distinct=144 min margin=2px foot offset=+0.85..+0.85px tip distance max=0.68px@138
+walk n=56 distinct=56 min margin=2px foot offset=+0.85..+0.85px tip distance max=0.89px@48
+cut n=72 distinct=72 min margin=3px foot offset=+0.35..+0.35px tip distance max=0.76px@45
+rise n=69 distinct=69 min margin=2px foot offset=+0.85..+0.85px tip distance max=0.95px@62
+thrust n=60 distinct=60 min margin=2px foot offset=+0.85..+0.85px tip distance max=0.95px@40
+sweep n=76 distinct=76 min margin=2px foot offset=+0.85..+0.85px tip distance max=0.78px@6
+Checked 477 frames in 6 unique clips, 4 moves sharing idle and walk.
