@@ -46,6 +46,7 @@
 | <a id="d40"></a>[D40](pm/week-01/minutes.md#d40) | 配置两套 Spine MCP，白衣行者分层试作。武器、衣装、饰品分离，用三维手模验证不同握法。[同步审阅](../assets/SpineProject/WhiteRobeLayers/Review.html) |
 | <a id="d41"></a>[D41](pm/week-01/minutes.md#d41) | Adjustable Mannequin 仅作姿势和透视参考，角色体型与画风仍以 D12 定稿为准。 |
 | <a id="d42"></a>[D42](pm/week-01/minutes.md#d42) | 白衣女修三种武器优先验证手指遮挡、行走和攻击的体型迁移。在独立白芦津演武模式审阅，暂不替换普通 NPC。 |
+| <a id="d43"></a>[D43](pm/week-01/minutes.md#d43) | 单手长剑先做挥砍、上挑、刺击、横劈四套独立 GIF 与关键姿势。待制作人确认动作后再迁移 Spine。[逐帧审阅](pm/week-01/jian-study/Review.html) |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 

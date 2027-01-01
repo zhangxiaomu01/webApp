@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大千录 · 单手长剑四式</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101e22;color:#ebe9df;font:16px/1.65 'Microsoft Yahei',sans-serif}main{max-width:1110px;margin:3vh auto;padding:0 22px}header,nav,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}small,.meta{color:#9ec4b8;letter-spacing:.07em;font-size:14px}h1{font:normal 30px/1.7 SimSun,serif;letter-spacing:.09em;margin:0}nav{margin:18px 0}a{color:#e7bf83;text-underline-offset:5px}button{cursor:pointer;color:inherit;background:#1c3137;border:1px solid #385254;padding:8px 16px;border-radius:4px;font:inherit}button:hover{border-color:#c9a46b}button[aria-pressed=true],#play{background:#f1ca8d;color:#1b2c31}article{display:grid;grid-template-columns:minmax(0,720px) 1fr;gap:24px}canvas{display:block;width:100%;background:#1b3038}aside{display:flex;flex-direction:column;gap:6px}aside button{display:flex;justify-content:space-between;padding:7px 14px}aside p{margin:8px 0;color:#cfdeda;font-size:15px}input{width:100%;accent-color:#f2cc8f;margin:14px 0}output{margin-left:auto;font-size:15px;font-variant-numeric:tabular-nums;color:#e9cb92}#gif{margin-left:auto}.keys{margin-top:20px;border-top:1px solid #334747;padding:15px 0;color:#aac4bb}.keys img{width:100%}summary{cursor:pointer}button:disabled{opacity:.5}#view[hidden]{display:none}@media(max-width:830px){article{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}aside p,.meta{grid-column:span 2}button{padding:5px 8px;font-size:14px}main{margin-top:12px;padding:0 10px}h1{font-size:25px}}
+</style>
+<main><header><div><small>大千录　 /　 动作参考　 02</small><h1>单手长剑 · 四式</h1></div><a href="keys.png?v=2">看四式关键姿势 ↗</a></header>
+<nav id="choose"><a id="gif" href="cut.gif">打开 GIF ↗</a></nav>
+<article><div><canvas id="screen" width="720" height="620"></canvas>
+<input id="time" aria-label="动作进度" type="range" min="0" value="0">
+<div class="bar"><button id="play">暂停</button><button id="prev">← 上一帧</button><button id="next">下一帧 →</button><button id="rate">原速</button><output id="frame"></output></div></div>
+<aside><div class="meta">跳到关键姿势</div><div id="stops" style="display:contents"></div><p id="what"></p><button id="view" hidden>切到同步俯视</button></aside></article>
+<details class="keys"><summary>所有关键姿势　·　空格暂停，左右键逐帧，数字 1 至 4 切招</summary><a href="keys.png?v=2"><img src="keys.png?v=2" loading="lazy" alt="四招各七个关键姿势"></a></details>
+</main>
+<script>
+const data=[["cut","挥砍","过顶下劈",[0,22,25,30,37,50,72],["持剑","举剑过顶","落步","劈过中线","低位止剑","收脚提剑","回位"]],["rise","上挑","沉身撩起",[0,19,25,30,37,51,69],["持剑","沉身引剑","蹬地","自下挑起","高位止剑","沉腕收步","回位"]],["thrust","刺击","收肘直送",[0,17,20,25,28,38,60],["持剑","对正剑尖","蹬步","直线伸臂","弓步定势","先收剑","回位"]],["sweep","横劈","转腰平扫",[0,21,25,32,41,55,76],["持剑","转肩引剑","踏稳","扫过身前","转腰止剑","屈肘还剑","回位"]]], $=x=>document.getElementById(x), ctx=$('screen').getContext('2d')
+const tips=['剑先过顶。前脚落地，身体带动持剑手下压，剑尖从身前劈到膝下。看它能否在低位刹住，再松肩提剑。','压低重心，把剑引向右侧。蹬地起身，带动剑尖从下方走向斜上。留意剑尖和手腕谁先到最高点。','先把剑尖对正，再送肩伸臂。剑尖沿直线向前，收剑先于撤步。对照挥砍，观察两招的末端轨迹。','前脚踏稳，腰肩转动，剑沿身前横扫。切到俯视能看到剑尖的弧线。两个视角共用同一时间。']
+let idx=0,topView=false,img=null,playing=true,cur=0,last=0,speed=1,nonce=0
+function N(){return data[idx][3].at(-1)}
+function update(){
+ if(!img)return
+ let i=Math.min(N(),Math.floor(cur))
+ ctx.drawImage(img,i%8*720,Math.floor(i/8)*620,720,620,0,0,720,620)
+ $('time').value=i;$('frame').value='F '+String(i).padStart(2,'0')+' / '+N()
+ let nodes=data[idx][3],j=nodes.findLastIndex(v=>i>=v)
+ for(let [k,b]of [...$('stops').children].entries())b.setAttribute('aria-pressed',k===j)
+}
+function pause(v){playing=!v;$('play').textContent=v?'继续':'暂停'}
+function go(f){cur=Math.max(0,Math.min(N(),f));pause(true);update()}
+async function choose(i,flip=false){
+ let tag=++nonce;img=null;idx=i;topView=flip?!topView:false;if(!flip)cur=0
+ let [key,title,caption,keys,labels]=data[i];if(topView)key='overhead'
+ $('gif').href=key+'.gif?v=2';$('time').max=N();$('what').textContent=tips[i]
+ $('view').hidden=i!==3;$('view').textContent=topView?'切回侧前方':'切到同步俯视'
+ for(let [k,b]of [...document.querySelectorAll('nav button')].entries())b.setAttribute('aria-pressed',k===i)
+ $('stops').replaceChildren(...keys.map((f,j)=>{let b=document.createElement('button');b.innerHTML='<span>'+labels[j]+'</span><span>'+ (f/60).toFixed(2)+' s</span>';b.onclick=()=>go(f);return b}))
+ let pic=new Image();pic.src=key+'.webp?v=2';await pic.decode()
+ if(tag===nonce){img=pic;last=performance.now();update()}
+}
+data.forEach((a,i)=>{let b=document.createElement('button');b.textContent='0'+(i+1)+'　'+a[1];b.onclick=()=>choose(i);$('choose').insertBefore(b,$('gif'))})
+$('view').onclick=()=>choose(3,true)
+$('time').oninput=()=>go(+$('time').value)
+$('play').onclick=()=>pause(playing)
+$('prev').onclick=()=>go(Math.min(N(),Math.floor(cur))-1)
+$('next').onclick=()=>go(cur>=N()?0:Math.floor(cur)+1)
+$('rate').onclick=()=>{speed=speed===1?.5:speed===.5?.25:1;$('rate').textContent=speed===1?'原速':speed===.5?'半速':'四分之一速'}
+document.onkeydown=e=>{if(['Space','ArrowRight','ArrowLeft'].includes(e.code)){e.preventDefault();$({Space:'play',ArrowRight:'next',ArrowLeft:'prev'}[e.code]).click()}if(/^[1234]$/.test(e.key))choose(+e.key-1)}
+function animate(t){if(playing&&img){cur=(cur+Math.max(0,Math.min(100,t-last))*.06*speed)%(N()+26.4);update()}last=t;requestAnimationFrame(animate)}
+choose(0);requestAnimationFrame(animate)
+</script></html>
+
