@@ -1,0 +1,319 @@
+Identical files 48 SHA256 d183cb6f3b0713b4b12bfb448a674f200df2d7b2c8cca39ce65ae2b9d3414295
+Running offline v1 upgrade
+Running offline inventory, saves, settings and battle
+PASS v1 to v2 offline, saved resident choice and combat roll, then resumed after retreat 159.0.8154.113 
+ PASS offline v1 upgrade
+Running offline campaign-residents.cjs
+2026-12-30T15:15:55.555Z 159.0.8154.113
+1280 0 16 人对话定位，记忆 8
+1366 0 16 人对话定位，记忆 8
+1366 1 16 人对话定位，记忆 8
+1280 1 16 人对话定位，记忆 8
+1280 2 16 人对话定位，记忆 8
+1366 2 16 人对话定位，记忆 8
+1280 PASS
+1366 PASS 
+ PASS offline campaign-residents.cjs
+Running offline campaign-walk.cjs
+159.0.8154.113 <test-root>
+PASS storage malformed
+PASS storage invalid
+PASS storage disabled
+PASS storage quota
+PASS storage legacy
+PASS input, inventory, combat, settings won 1280
+PASS input, inventory, combat, settings reduced 1366
+PASS input, inventory, combat, settings hook 1280
+PASS knockout and fumbled aid to ending
+PASS input, inventory, combat, settings down 1280 
+ PASS offline inventory, saves, settings and battle
+Running offline campaign.cjs
+2026-12-30T15:16:11.855Z 159.0.8154.113
+迟到二十三年  第一响、学校领用簿通过
+那根钉子  第一响、学校领用簿通过
+那根钉子 末响撤签 第一响、学校领用簿通过
+空床名单  第一响、学校领用簿通过
+那根钉子 末响撤签 PASS 当夜没有人失踪。
+桦镇凑齐了赎回学校的钱。
+钟讯登报，西蒙的父亲洗清了污名。
+玛塔主动出面作证。
+交班簿的页边，仍少一行批注。
+空床名单  PASS 随船失踪　皮普、艾达、艾达的女儿、埃文、格里
+伊莱在维岬港租下一间小铺。
+调度令留在家属手里。
+玛塔被带去问讯。
+交班簿的页边，仍少一行批注。
+房东的鞋还要再补一个月。
+那根钉子  战斗续玩、撤退、抄本及改点保留通过 成功
+D100　36 / 目标 65
+迟到二十三年  PASS 当夜没有人失踪。
+桦镇凑齐了赎回学校的钱。
+钟讯登报，西蒙的父亲洗清了污名。
+玛塔主动出面作证。
+交班簿的页边，仍少一行批注。
+那根钉子  PASS 当夜没有人失踪。
+桦镇凑齐了赎回学校的钱。
+钟讯登报，西蒙的父亲洗清了污名。
+玛塔主动出面作证。
+交班簿的页边，仍少一行批注。
+那根钉子 黛娅陪伴 第一响、学校领用簿通过
+那根钉子 黛娅陪伴 PASS 当夜没有人失踪。
+桦镇凑齐了赎回学校的钱。
+钟讯登报，西蒙的父亲洗清了污名。
+玛塔主动出面作证。
+交班簿的页边，仍少一行批注。 
+ PASS offline campaign.cjs
+Running offline crossing.cjs
+2026-12-30T15:16:26.856Z 159.0.8154.113
+explore.html
+manor a birch [ 1383, 508 ] [ 1339, 508 ]
+birch d manor [ 135, 551 ] [ 179, 551 ]
+manor w hall [ 670, 805 ] [ 670, 738 ]
+hall w tower [ 797, 823 ] [ 797, 756 ]
+tower a hall [ 800, 690 ] [ 733, 690 ]
+hall s manor [ 769, 418 ] [ 769, 462 ]
+birch ArrowUp school [ 803, 823 ] [ 803, 756 ]
+school ArrowLeft birch [ 768, 363 ] [ 724, 363 ]
+birch s shore [ 773, 823 ] [ 773, 850 ]
+shore a birch [ 594, 794 ] [ 547, 794 ]
+PASS explore.html
+play.html
+manor a birch [ 1383, 508 ] [ 1339, 508 ]
+birch d manor [ 135, 551 ] [ 179, 551 ]
+manor w hall [ 670, 801 ] [ 670, 734 ]
+hall w tower [ 797, 823 ] [ 797, 756 ]
+tower a hall [ 800, 690 ] [ 733, 690 ]
+hall s manor [ 769, 418 ] [ 769, 462 ]
+birch ArrowUp school [ 803, 823 ] [ 803, 756 ]
+school ArrowLeft birch [ 768, 363 ] [ 724, 363 ]
+birch s shore [ 773, 823 ] [ 773, 850 ]
+shore a birch [ 591, 794 ] [ 547, 794 ]
+PASS play.html 
+ PASS offline crossing.cjs
+Running unit
+ quota error
+  ---
+  duration_ms: 0.2786
+  type: 'test'
+  ...
+# Subtest: direct movement, animation, facing and a single arrival after publishing pose
+ok 43 - direct movement, animation, facing and a single arrival after publishing pose
+  ---
+  duration_ms: 1.4326
+  type: 'test'
+  ...
+# Subtest: click beyond a wall, detour through narrow corridor, never leave floor
+ok 44 - click beyond a wall, detour through narrow corridor, never leave floor
+  ---
+  duration_ms: 1.9558
+  type: 'test'
+  ...
+# Subtest: nearest reachable point, including clicks on disconnected islands
+ok 45 - nearest reachable point, including clicks on disconnected islands
+  ---
+  duration_ms: 0.3413
+  type: 'test'
+  ...
+# Subtest: manual input, stop, new clicks and reset discard pending callbacks
+ok 46 - manual input, stop, new clicks and reset discard pending callbacks
+  ---
+  duration_ms: 0.9135
+  type: 'test'
+  ...
+# Subtest: manual movement cannot tunnel through a wall and slides along it
+ok 47 - manual movement cannot tunnel through a wall and slides along it
+  ---
+  duration_ms: 0.8488
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 589.8532 
+ PASS unit
+Running branches.cjs
+OK 还差一节车厢
+OK 门后的陌生人
+OK 铁轨接上了 
+ PASS branches.cjs
+Running explore-v2.cjs
+2026-12-30T15:16:09.802Z 159.0.8154.113
+1 path manor → hall
+2 door hall → dining
+3 door dining → hall
+4 door hall → east
+5 door east → hall
+6 door hall → manor
+7 route manor → birch
+8 path birch → school
+9 door school → birch
+10 path birch → workshop
+11 door workshop → birch
+12 path birch → deyaHouse
+13 door deyaHouse → birch
+14 path birch → shore
+15 door shore → birch
+16 route birch → manor
+17 path manor → hall
+18 door hall → tower
+19 door tower → hall
+20 door hall → manor
+21 route manor → reed
+22 path reed → reeds
+23 door reeds → reed
+24 path reed → cart
+25 door cart → reed
+26 path reed → clinic
+27 door clinic → reed
+28 route reed → manor
+29 path manor → hall
+30 door hall → kitchen
+31 door kitchen → hall
+32 door hall → tower
+33 door tower → hall
+34 door hall → manor
+35 path manor → yard
+36 door yard → manor
+37 path manor → servants
+38 door servants → manor
+39 route manor → stone
+40 path stone → dorm
+41 door dorm → stone
+42 path stone → office
+43 door office → stone
+44 path stone → pier
+45 door pier → stone
+46 route stone → manor
+47 path manor → hall
+48 door hall → study
+49 door study → hall
+50 door hall → tower
+PASS 50 次步行切换 22 处到访 
+ PASS offline campaign-walk.cjs
+Running explore.cjs
+2026-12-30T15:18:10.592Z 159.0.8154.113
+厨房 门洞与返程通过 [ 174, 690 ]
+餐厅 门洞与返程通过 [ 495, 690 ]
+渡运钟楼 门洞与返程通过 [ 800, 690 ]
+书房 门洞与返程通过 [ 1107, 690 ]
+东翼 门洞与返程通过 [ 1428, 690 ]
+沙滩阻挡 591 830
+桦镇 湖岸 地图与现场入口往返通过 [ 594, 794 ]
+苇镇 苇场 地图与现场入口往返通过 [ 1040, 649 ]
+石堤镇 西浮桥 地图与现场入口往返通过 [ 390, 660 ] 
+ PASS explore-v2.cjs
+Running pier.cjs
+2026-12-30T15:18:56.114Z Chrome 159.0.8154.113
+talk “咱仨都停一步。” 10 / 10 60 / 60 借到长钩　·　木柄上烙着桦村木匠的名字
+hook 账袋回到了岸上 10 / 10 60 / 60 本次记录已保留　·　可重新选择
+again 第四双靴子 10 / 10 60 / 60 选择行动　·　点击或按数字键
+approach 桥下爬出一道影子 10 / 10 60 / 60 掷出 1 大成功，100 大失败　·　J 查看记录
+bat 挥动球棒 8 / 10 60 / 60 D100　51　／　目标 65　·　成功
+bandage 包扎伤口 10 / 10 55 / 60 掷出 1 大成功，100 大失败　·　J 查看记录
+letter 读一封家书 10 / 10 60 / 60 掷出 1 大成功，100 大失败　·　J 查看记录
+flee 退回值班房 10 / 10 60 / 60 本次记录已保留　·　可重新选择
+recap 退回值班房 10 / 10 60 / 60 本次记录已保留　·　可重新选择
+back 退回值班房 10 / 10 60 / 60 本次记录已保留　·　可重新选择
+again 第四双靴子 10 / 10 60 / 60 选择行动　·　点击或按数字键
+approach 桥下爬出一道影子 10 / 10 60 / 60 掷出 1 大成功，100 大失败　·　J 查看记录
+PASS 
+ PASS pier.cjs
+Running play.cjs
+2026-12-30T15:18:41.477Z 159.0.8154.113
+出生点、键盘移动、石泉阻挡、镜头随动、E 调查通过
+route birch [ 1386, 508 ]
+path school [ 803, 823 ]
+door birch [ 768, 363 ]
+route manor [ 135, 551 ]
+route stone [ 139, 471 ]
+route manor [ 1401, 551 ]
+route reed [ 751, 147 ]
+route manor [ 768, 811 ]
+path hall [ 670, 805 ]
+door study [ 786, 823 ]
+door hall [ 1107, 690 ]
+door manor [ 769, 415 ]
+三镇往返、学校回街、门厅与书房往返通过
+22 个地点快速前往及底图解码通过
+3 时段 48 次找人、记忆、笔记、重置及存档隔离通过
+tour { empty: '', existing: '原笔记' }
+explore { empty: '', existing: '原笔记' }
+旧试玩入口与两版 N 键复测通过 
+ PASS explore.cjs
+Running tour.cjs
+2026-12-30T15:19:23.235Z 159.0.8154.113
+16 人，48 份日程及台词，24 组行动与回应齐全
+地图 4 区 19 地点通过
+顺序巡游 57 组场景与居民一致
+时段 0 人物直达、对话及记忆通过
+时段 1 人物直达、对话及记忆通过
+时段 2 人物直达、对话及记忆通过
+重置清除进度，2 条笔记及跳转保留，仅写入巡游存档 
+ PASS tour.cjs
+2026-12-30T15:19:03.975Z Chrome 159.0.8154.113 file:///C:/Users/Zhang/AppData/Local/Packages/openai.codex_2p2nqsd0c76g0/AC/%23!sandbox.%7Bd5e5adc7-786f-44e1-a401-0ed651e0859d%7D/Temp/Grey-Manor-qxecy6v4/legacy/index.html
+点击移动及方向键中断通过
+调查 pip
+庄园东翼　 /　周五夜 在走廊里找一截粉笔
+调查 desk
+庄园东翼　 /　周五夜 把粉笔递给皮普
+调查 desk
+庄园东翼　 /　周五夜 把粉笔递给皮普
+调查 pip
+庄园东翼　 /　周五夜 沿山路去桦村学校
+调查 gate
+桦村湖岸　 /　周六早 找皮普的母亲核对画迹
+调查 deya
+桦村湖岸　 /　周六早 检查被封住的校门
+调查 wall
+桦村湖岸　 /　周六早 回庄园查旧渡口的钟架
+刷新续玩通过 [ '桦村湖岸　 /　周六早', '回庄园查旧渡口的钟架' ]
+调查 home
+渡运钟楼　 /　周六暮 翻阅旧调度簿
+调查 notes
+渡运钟楼　 /　周六暮 核对签条，决定怎样敲第二响
+调查 rack
+渡运钟楼　 /　周六暮 核对签条，决定怎样敲第二响
+结局 还差一节车厢
+第二声钟　 /　 试玩片段结束
+
+教室留在东翼。黛娅仍在学校门外等候。
+
+两位病人随诊所被带到了庄园。
+
+这是钟响后的即时结果。渡船的故事还未结束。
+回到敲钟前
+返回标题
+调查 phone
+渡运钟楼　 /　周六暮 核对签条，决定怎样敲第二响
+调查 rack
+渡运钟楼　 /　周六暮 核对签条，决定怎样敲第二响
+确认前 敲响第二声？
+
+一室　 /　退回桦村。皮普能从校门出去。
+
+二室　 /　诊所已疏散，只接收空房间。
+
+钟响后进入本段尾声。结束后可以重新选择。
+确认敲钟
+再看签条
+先离开
+结局 铁轨接上了
+第二声钟　 /　 试玩片段结束
+
+皮普随教室回到了桦村。黛娅牵住了他的手。
+
+苇村的两位病人已撤离。东翼多了一间空屋。
+
+这是钟响后的即时结果。渡船的故事还未结束。
+回到敲钟前
+返回标题
+调查 rack
+渡运钟楼　 /　周六暮 核对签条，决定怎样敲第二响
+主线、刷新和重试执行完毕 
+ PASS play.cjs
+ALL PASS

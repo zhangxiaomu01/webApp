@@ -1,0 +1,97 @@
+.still.battle{
+  width:796px;height:612px;flex:none;margin:25px 0 25px 25px;
+  background:#0a191f;outline-offset:4px;overflow:hidden;
+  font-variant-numeric:tabular-nums
+}
+.battle+.folio{width:655px;padding:32px 34px}
+.battle+.folio .choice{padding:12px 11px;grid-template-columns:31px 1fr}
+.battle+.folio .prose{font-size:22px;min-height:74px}
+.battle+.folio .caption{margin-bottom:12px}
+.battle+.folio .risk{font-size:19px}
+.battle .meters{
+  display:flex;justify-content:space-between;align-items:center;
+  height:114px;padding:10px 18px;border:0;
+  background:linear-gradient(105deg,#1c3438,#0f2126 50%,#132329);
+  border-bottom:1px solid var(--line)
+}
+.duel-stats{display:grid;grid-template-columns:auto 200px;gap:10px 14px;align-items:center}
+.duel-stats strong{grid-row:1/3;font:700 24px var(--serif);letter-spacing:.08em}
+.enemy-stats{grid-template-columns:150px auto}
+.enemy-stats strong{grid-column:2;color:#c0e4e8}
+.enemy-stats .gauge{grid-row:1/3}
+.battle .gauge{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;color:#f2e6cd;font-size:18px}
+.battle .gauge b{font:700 20px Georgia}
+.battle .track{width:100%;height:7px;margin-top:4px;background:#061317;outline:1px solid #52727866}
+.battle .track i{display:block;height:100%;background:#ef8863}
+.battle .san i{background:#70ced0}
+.battle .foe i{background:#afc6e0}
+.battle .supply,.skip-battle{position:absolute;left:53%;translate:-50% 0;font-size:17px}
+.battle .supply{top:46px;color:#f6dfb4}
+.battle .meters:has(.skip-battle:not([hidden])) .supply{top:20px}
+.skip-battle{top:55px;padding:5px 18px;border-color:#cfa66a;color:#ffe4b4}
+.battle .arena{
+  position:relative;height:422px;background:
+  linear-gradient(#061c2b99,transparent 36%,#0c1b2d33 74%,#08151c77),
+  url(../assets/demo/pier.png) center/cover no-repeat;isolation:isolate;overflow:hidden
+}
+.battle .fighter,.battle .ghost{bottom:36px;transform-origin:50% 90%;background-repeat:no-repeat}
+.battle .fighter{left:115px;filter:drop-shadow(0 3px 3px #180d08b0);z-index:1}
+.battle .ghost{left:541px}
+.battle .fighter:before,.battle .ghost:before{
+  content:"";position:absolute;bottom:-5px;left:0;width:100%;height:14px;
+  border-radius:50%;background:#0d0b10a3;filter:blur(4px);z-index:-1
+}
+.duel-signal{
+  position:absolute;top:15px;left:50%;translate:-50% 0;white-space:nowrap;
+  background:#0a191feb;border:1px solid #c7af75;padding:8px 22px;color:#fff1cd;font-size:20px
+}
+.duel-signal.incoming{color:#ffceb2;border-color:#e49664;background:#311f1ae8}
+.battle .dice{
+  position:absolute;top:83px;left:50%;translate:-50% 0;display:grid;
+  text-align:center;padding:9px 14px;gap:3px;background:#07171fef;
+  border:1px solid #cab184;font:18px Georgia,sans-serif;color:#ffe6b2
+}
+.battle .dice b{font:700 25px var(--serif);color:#a5edc8;letter-spacing:.1em}
+.battle .dice[data-grade$='失败'] b{color:#ffae89}
+.battle .dice[data-grade='大成功'] b:before{content:'✦ ';color:#ffe2a1}
+.battle .dice[data-grade='大失败'] b:before{content:'✖ ';color:#ff926f}
+.duel-summary{
+  display:grid;grid-template-columns:1fr 1fr;height:76px;align-items:center;
+  border-top:1px solid #887553;font-size:19px;line-height:1.45;background:#10242a
+}
+.duel-summary div{padding:0 15px;color:#ffe0a4}
+.duel-summary div+div{text-align:right;color:#bee2f5;border-left:1px solid #776749}
+.duel-fx{position:absolute;inset:0;pointer-events:none;z-index:2}
+.duel-fx>*,.battle .fighter span{opacity:0;position:absolute}
+.duel-pop{
+  top:76px;background:#36170eed;padding:5px 14px;color:#ffd5c1;
+  font-size:27px;border:1px solid #ed9962;text-shadow:0 2px 1px #000
+}
+.duel-pop.self{left:98px}
+.duel-pop.enemy{right:125px}
+.duel-pop.heal{color:#b8ffdc;background:#0e342e;border-color:#65bfa8}
+.duel-pop.missed{color:#d5e3ee;background:#162939;border-color:#7596b3}
+.battle .fighter span{left:53%;top:50%;transform-origin:0 50%;box-shadow:0 2px 4px #180c0a}
+.duel-bat{
+  width:135px;height:21px;background:linear-gradient(#fbe0aa,#b66d31 58%,#532710);
+  clip-path:polygon(0 25%,32% 25%,85% 0,100% 5%,100% 94%,84% 100%,32% 76%,0 76%)
+}
+.duel-gun{width:96px;height:37px;background:linear-gradient(#97a7aa 8%,#314348 14%,#121b24 43%,#7e4431 50%);clip-path:polygon(0 19%,30% 5%,91% 5%,91% 0,96% 0,96% 7%,100% 7%,100% 43%,47% 43%,27% 100%,4% 98%)}
+.duel-fist{width:78px;height:26px;background:linear-gradient(90deg,#2b2532 65%,#d79a66 65%);border:3px solid #1d151d;border-radius:10px}
+.duel-ray{top:278px;left:246px;width:345px;height:5px;transform-origin:left;background:linear-gradient(90deg,#fff,#fff5bc,#ffad40);box-shadow:0 0 12px 5px #ffcf4f}
+.duel-spark{
+  top:231px;width:105px;height:105px;background:#ffebbc;
+  clip-path:polygon(45% 39%,40% 0,56% 35%,90% 8%,62% 45%,100% 60%,60% 56%,69% 95%,48% 65%,8% 92%,33% 55%,0 35%)
+}
+.duel-spark.self{left:111px}
+.duel-spark.enemy{left:515px}
+.duel-chain,.duel-wave{width:405px;right:231px;top:266px;transform-origin:100% 50%}
+.duel-chain{
+  height:22px;filter:drop-shadow(0 3px 2px #000);
+  background:radial-gradient(ellipse 16px 9px at center,transparent 51%,#7c5032 58%,#ddb482 75%,#312823 85%,transparent 93%) center/27px 100% repeat-x
+}
+.duel-wave{height:62px;top:231px;background:repeating-radial-gradient(ellipse 35px 65px at 120% 50%,#8acff300 0 78%,#aadcf6 84%,transparent 93%);mask-image:linear-gradient(transparent,black 45%,transparent)}
+.arena[data-phase='pier'] .ghost{opacity:.51}
+.arena[data-phase='won'] .ghost,.arena[data-phase='escaped'] .fighter{visibility:hidden}
+.arena[data-phase='safe'] .ghost{opacity:.25}
+.arena[data-phase='down'] .fighter{transform:rotate(-75deg) translateX(2px);transform-origin:65% 68%;left:145px}

@@ -7,11 +7,22 @@
     { name: '收链', hp: 0, san: 0 }
   ]
   const limits = { hp: 10, san: 60 }
+  const defaults = { shoot: 35, dodge: 55, brawl: 50, insight: 45, observe: 50, aid: 65 }
+  const skillValue = n => Math.max(1, Math.min(100, Math.trunc(n)))
+  const count = (n, fallback) => Number.isFinite(n) ? Math.max(0, Math.trunc(n)) : fallback
 
-  function create() {
+  function create(options = {}) {
+    const skills = { ...defaults }
+    for (const key of Object.keys(skills)) {
+      const value = options.skills?.[key]
+      if (Number.isFinite(value)) skills[key] = skillValue(value)
+    }
+    const hp = Math.min(limits.hp, count(options.hp, limits.hp))
+    const san = Math.min(limits.san, count(options.san, limits.san))
     return {
-      phase: 'pier', hp: limits.hp, san: limits.san, foe: 5,
-      ammo: 2, bandage: 1, letter: 1, round: 1, bonus: 0,
+      phase: hp && san ? 'pier' : 'down', hp, san, skills, foe: 5,
+      ammo: count(options.ammo, 2), bandage: count(options.bandage, 1), letter: count(options.letter, 1),
+      hasBat: options.hasBat ?? true, hasHook: options.hasHook ?? false, round: 1, bonus: 0,
       tried: false, roll: null, log: ['浮桥上亮着三盏灯。你听见第四双靴子踩上木板。']
     }
   }
@@ -28,13 +39,20 @@
     return move.name + ' · 本轮停手'
   }
 
-  function check(s, name, target, value) {
-    if (value === undefined) value = 1 + Math.floor(Math.random() * 100)
+  function roll(target, value = 1 + Math.floor(Math.random() * 100)) {
+    if (!Number.isFinite(target)) throw new TypeError('D100 target must be a number')
+    if (!Number.isInteger(value) || value < 1 || value > 100) throw new RangeError('Invalid D100 roll')
+    target = skillValue(target)
     const grade = value === 1 ? '大成功' : value === 100 ? '大失败'
       : value <= target ? '成功' : '失败'
+    return { value, target, grade, success: grade === '成功' || grade === '大成功' }
+  }
+
+  function check(s, name, ability, dice) {
+    const { value, target, grade, success } = roll(ability, dice)
     s.roll = { value, target, grade }
     s.log.push(name + ' · D100 ' + value + ' / ' + target + ' · ' + grade)
-    return grade === '成功' || grade === '大成功'
+    return success
   }
 
   function harm(s, hp, san, source) {
@@ -71,7 +89,7 @@
       case 'insight':
         if (s.tried) return false
         s.tried = true
-        if (check(s, '灵感', 45, value)) {
+        if (check(s, '灵感', s.skills?.insight ?? defaults.insight, value)) {
           s.phase = 'safe'
           s.log.push('水下的船窗照出一排旧桥桩。你绕开铁链，取回账袋。')
         } else {
@@ -105,15 +123,20 @@
         const shooting = action === 'shoot'
         if (shooting && !s.ammo) return false
         if (shooting) s.ammo--
-        const target = (shooting ? 35 : 65) + s.bonus
+        // Older pier saves predate both character cards and the bat flag.
+        const bat = s.hasBat ?? true
+        const base = shooting ? (s.skills?.shoot ?? defaults.shoot) : (s.skills?.brawl ?? defaults.brawl)
+        const target = base + (!shooting && bat ? 15 : 0) + s.bonus
+        const name = shooting ? '射击' : bat ? '球棒斗殴' : '徒手斗殴'
+        const damage = shooting ? 4 : bat ? 2 : 1
         s.bonus = 0
-        if (check(s, shooting ? '射击' : '球棒斗殴', target, value)) {
-          hit(s, (shooting ? 4 : 2) * (s.roll.value === 1 ? 2 : 1))
+        if (check(s, name, target, value)) {
+          hit(s, damage * (s.roll.value === 1 ? 2 : 1))
         }
         break
       }
       case 'dodge':
-        dodged = check(s, '闪避', 55, value)
+        dodged = check(s, '闪避', s.skills?.dodge ?? defaults.dodge, value)
         if (dodged) {
           s.bonus = 20
           s.log.push('你绕到了渡工身侧，下次攻击 +20。')
@@ -156,7 +179,7 @@
     return resolve(next, action, roll) ? next : state
   }
 
-  const api = { create, act, intent }
+  const api = { create, act, intent, roll }
   if (typeof window !== 'undefined') window.Encounter = api
   if (typeof module !== 'undefined' && module.exports) module.exports = api
 })()

@@ -2,7 +2,7 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const vm = require('node:vm')
 const fs = require('node:fs')
-const { create, act, intent } = require('../../src/encounter.js')
+const { create, act, intent, roll } = require('../../src/encounter.js')
 
 const fight = () => act(create(), 'approach')
 const reload = s => JSON.parse(JSON.stringify(s))
@@ -19,6 +19,9 @@ test('browser global works offline, draws once per check and never on invalid ac
   assert.equal(api.act(failed, 'insight'), failed)
   assert.equal(api.act(failed, 'retreat').phase, 'escaped')
   assert.equal(draws, 1)
+  assert.equal(api.roll(100).success, false)
+  assert.equal(api.roll(1, 1).success, true)
+  assert.equal(draws, 2)
 })
 
 test('fresh sessions, immutable input and lost-action guards', () => {
@@ -134,4 +137,94 @@ test('escaping is unconditional and all terminal phases are final after reload',
       assert.equal(act(saved, action, 1), saved)
     }
   }
+})
+
+test('shared D100 rolls cover all 10,000 target/value pairs, with critical endpoints and clamped modifiers', () => {
+  for (let target = 1; target <= 100; target++) {
+    for (let value = 1; value <= 100; value++) {
+      const success = value <= target && value !== 100
+      const grade = value === 1 ? '大成功' : value === 100 ? '大失败' : success ? '成功' : '失败'
+      assert.deepEqual(roll(target, value), { target, value, grade, success })
+    }
+  }
+  assert.deepEqual(roll(135, 100), { target: 100, value: 100, grade: '大失败', success: false })
+  assert.deepEqual(roll(-10, 1), { target: 1, value: 1, grade: '大成功', success: true })
+  for (const bad of [0, 101, 1.2, null, '99', NaN]) assert.throws(() => roll(70, bad), RangeError)
+  assert.throws(() => roll(NaN, 20), TypeError)
+})
+
+test('custom character and supplies survive serialization, without changing the source card', () => {
+  const skills = { shoot: 70, dodge: 60, brawl: 55, insight: 35, observe: 45, aid: 35 }
+  const options = { skills, hp: 7, san: 44, ammo: 3, bandage: 2, letter: 0, hasBat: false, hasHook: true }
+  const s = create(options)
+  for (const key of Object.keys(options)) assert.deepEqual(s[key], options[key])
+  assert.notEqual(s.skills, skills)
+  skills.dodge = 1
+  const failed = act(s, 'insight', 36)
+  assert.deepEqual([failed.phase, failed.roll.target, failed.san], ['pier', 35, 42])
+  assert.equal(act(failed, 'hook').phase, 'safe')
+  const combat = act(reload(failed), 'approach')
+  assert.equal(act(combat, 'letter'), combat)
+  const dodge = act(combat, 'dodge', 60)
+  assert.deepEqual([dodge.hp, dodge.san, dodge.bonus, dodge.roll.target], [7, 42, 20, 60])
+  const shot = act(reload(dodge), 'shoot', 90)
+  assert.deepEqual([shot.foe, shot.ammo, shot.roll.target, shot.san, shot.bonus], [1, 2, 90, 37, 0])
+  const recovered = act(shot, 'bandage')
+  assert.deepEqual([recovered.hp, recovered.bandage], [10, 1])
+  assert.deepEqual(recovered.skills, s.skills)
+  assert.equal(act(recovered, 'shoot', 71).roll.grade, '失败')
+  assert.equal(act(s, 'insight', 35).phase, 'safe')
+})
+
+test('bat bonus affects only brawl, bare fists hit for one, and a critical doubles both', () => {
+  for (const hasBat of [false, true]) {
+    const s = act(create({ hasBat, skills: { brawl: 42 } }), 'approach')
+    const target = hasBat ? 57 : 42
+    const hit = act(s, 'bat', target)
+    assert.equal(hit.roll.target, target)
+    assert.equal(hit.foe, hasBat ? 3 : 4)
+    assert.ok(hit.log.some(entry => entry.includes(hasBat ? '球棒斗殴' : '徒手斗殴')))
+    assert.equal(act(s, 'bat', target + 1).foe, 5)
+    assert.equal(act(s, 'bat', 1).foe, hasBat ? 1 : 3)
+    assert.equal(act(s, 'shoot', 36).foe, 5)
+    const attack = act(act(s, 'dodge', 20), 'bat', target + 20)
+    assert.deepEqual([attack.roll.target, attack.bonus, attack.skills.brawl], [target + 20, 0, 42])
+    assert.equal(act(reload(attack), 'bat', target + 1).roll.grade, '失败')
+  }
+})
+
+test('equipment and dodge cannot override critical failure at target 100', () => {
+  const s = act(create({ skills: { brawl: 75, shoot: 95, insight: 100, dodge: 100 } }), 'approach')
+  const dodge = act(s, 'dodge', 99)
+  for (const action of ['bat', 'shoot']) {
+    const miss = act(dodge, action, 100)
+    assert.deepEqual(miss.roll, { target: 100, value: 100, grade: '大失败' })
+    assert.deepEqual([miss.foe, miss.hp, miss.san, miss.bonus], [5, 9, 55, 0])
+    assert.equal(act(dodge, action, 99).roll.grade, '成功')
+  }
+  assert.equal(act(s, 'dodge', 100).hp, 7)
+  assert.equal(act(create({ skills: s.skills }), 'insight', 100).san, 55)
+})
+
+test('zero resources never refill on entry and exhausted characters cannot act', () => {
+  const s = act(create({ hp: 2, san: 1, ammo: 0, bandage: 0, letter: 0 }), 'approach')
+  for (const action of ['shoot', 'bandage', 'letter']) assert.equal(act(s, action, 1), s)
+  for (const key of ['hp', 'san']) {
+    const down = create({ [key]: 0 })
+    assert.equal(down.phase, 'down')
+    assert.equal(act(down, 'insight', 1), down)
+  }
+})
+
+test('legacy saves without a skill card or equipment flag keep the original bat and targets', () => {
+  const s = create()
+  delete s.skills
+  delete s.hasBat
+  delete s.hasHook
+  assert.equal(act(s, 'insight', 45).phase, 'safe')
+  const combat = act(reload(s), 'approach')
+  assert.equal(act(combat, 'shoot', 35).roll.target, 35)
+  assert.equal(act(combat, 'dodge', 55).roll.target, 55)
+  const hit = act(combat, 'bat', 65)
+  assert.deepEqual([hit.foe, hit.roll.target], [3, 65])
 })

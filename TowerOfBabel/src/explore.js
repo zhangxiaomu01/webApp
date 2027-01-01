@@ -2,6 +2,7 @@
 'use strict'
 const $=id=>document.getElementById(id)
 const fields=window.Fields
+const game=window.ManorCampaign
 const areas=Object.keys(fields)
 const {sprite,scene:indoor}=window.tourPlaces
 const region=areas.map(id=>fields[id].name)
@@ -18,13 +19,13 @@ const people=window.tourCast.map(p=>({...p,places:p.places.map(id=>{
 })}))
 const cast=people
 const saveKey='babel.walkabout.1'
-const storage={
+const storage=game?.storage||{
   getItem:()=>localStorage.getItem(saveKey),
   setItem:(_,value)=>localStorage.setItem(saveKey,value)
 }
 const store=window.TourState.create(cast,ids,storage)
 function scene(id,t){
-  if(!fields[id])return indoor(id,t)
+  if(!fields[id])return game?game.scene(id,t,indoor):indoor(id,t)
   const f=fields[id]
   return {id,area:areaOf(id),name:f.name,h:f.size,spawn:f.start}
 }
@@ -32,7 +33,7 @@ const sound=window.manorSound,keys=new Set()
 const times=['周五傍晚','周六清晨','周六暮色']
 const phases=['第一响前','第一响后','第二响后']
 const mood=['帮助','欺骗','损害']
-const noteKey='babel.walkabout.notes.1'
+const noteKey=game?'babel.grey.notes.1':'babel.walkabout.notes.1'
 const notes=new Map()
 const doorNames={hall:'主宅门厅',yard:'温室后院',pier:'西浮桥',shore:'湖岸',reeds:'苇场'}
 // Door centre on the hall plate. Badge, clickable arch, threshold and return share X.
@@ -46,7 +47,7 @@ const symbols={
 }
 const signs={manor:{birch:'← 桦镇',reed:'↓ 苇镇',stone:'石堤镇 →'},birch:{manor:'庄园 →'},reed:{manor:'↑ 庄园'},stone:{manor:'← 庄园'}}
 let scale,now,room,actors=[],points=[],mode='',near,step=-1,clean=false,muted=false,prevFocus,noticeTimer
-let walker,field,camera={x:0,y:0},zoom=1,preferredZoom=1.68,route=null,swapTime=0,travelText='',lastHint='',targetPerson=null
+let walker,field,camera={x:0,y:0},zoom=1,preferredZoom=1.68,route=null,swapTime=0,travelText='',lastHint='',targetPerson=null,groundGoal=null
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 try{
   for(const [k,v] of Object.entries(JSON.parse(localStorage.getItem(noteKey)||'{}'))){
@@ -85,11 +86,12 @@ function nearby(p){
   let nearest=1
   near=null
   for(const obj of actors.concat(points)){
-    const ratio=distance(p,obj)/(obj.p?(field?70:161):(field?58:132))
+    const acrossDoor=room.plate==='east'&&obj.p?.id==='pip'
+    const ratio=distance(p,obj)/(acrossDoor?210:obj.p?(field?70:161):(field?58:132))
     if(ratio<nearest){near=obj;nearest=ratio}
   }
   for(const obj of actors.concat(points))obj.b.classList.toggle('near',near===obj)
-  const hint=travelText || (near?'E　'+(near.p?'与'+near.p.name+'交谈':near.label):(field?'WASD 移动　Shift 跑步　E 互动':'点击出口或走近按 E　·　M 查看路线'))
+  const hint=travelText || (near?'E　'+(near.p?'与'+near.p.name+'交谈':near.label):(field?'WASD 移动　Shift 跑步　E 互动':'走到门口自动通行　·　E 互动'))
   if(lastHint!==hint){lastHint=hint;$('hint').textContent=hint}
 }
 function percent(el,x,y){
@@ -125,6 +127,7 @@ function move(p){
 const road=FieldWalk.create({onMove:move})
 const floorWalk=window.createWalker({onMove:move})
 function cancel(){
+  groundGoal=null
   route=null;travelText='';targetPerson=null
   walker?.stop()
   if(walker)nearby(walker.pose())
@@ -136,7 +139,9 @@ function cleanView(value){
   else $('notice').hidden=true
 }
 function close(){
+  if(!mode)return
   $('modal').hidden=true
+  delete $('modal').dataset.lock
   $('body').replaceChildren()
   $('hud').inert=false
   $('world').inert=false
@@ -144,6 +149,7 @@ function close(){
   if(prevFocus?.isConnected)prevFocus.focus({preventScroll:true})
 }
 function open(kind){
+  delete $('modal').dataset.lock
   $('notice').hidden=true
   if(clean)cleanView(false)
   if(!mode)prevFocus=document.activeElement
@@ -160,7 +166,7 @@ function open(kind){
   $('close').focus({preventScroll:true})
   return $('body')
 }
-$('modal').onclick=e=>{if(e.target===$('modal'))close()}
+$('modal').onclick=e=>{if(e.target===$('modal')&&!$('modal').dataset.lock)close()}
 $('close').onclick=close
 function setPlate(name,target=$('picture')){
   const tile=name.match(/^([a-z]+)(\d)$/)
@@ -198,7 +204,9 @@ function addPoint(x,y,label,dest,description,displayX=x,displayY=y){
   if(dest)b.dataset.door=dest
   b.tabIndex=-1
   const left=field?Math.min(1492,Math.max(44,displayX)):displayX
-  const top=field?(isGate?Math.max(92,Math.min(934,y-15)):displayY-(description?6:44)):displayY
+  // Leave space for the ferryman's two-line nameplate above the first pier post.
+  const lift=description?6:({pier:85,workshop:57}[dest]||44)
+  const top=field?(isGate?Math.max(92,Math.min(934,y-15)):displayY-lift):displayY
   const obj={x,y,label,dest,description,b,anchorX:left,anchorY:top}
   points.push(obj)
   b.style.left=left+'px'
@@ -211,8 +219,11 @@ function addPoint(x,y,label,dest,description,displayX=x,displayY=y){
 }
 function enter(id,{from,t,spawn,face,focus}={}){
   if(mode)close()
-  keys.clear()
+  // A doorway changes the walking surface, not the state of held keys.
+  if(!from)keys.clear()
+  groundGoal=null
   walker?.stop()
+  if(game){game.schedule(cast);t=game.time()}
   if(t!==undefined)store.setTime(t)
   store.go(id)
   now=store.get()
@@ -240,7 +251,7 @@ function enter(id,{from,t,spawn,face,focus}={}){
     $('viewbox').style.height=900/zoom/10.24+'%'
   }else setPlate(room.plate)
   sound.outside(!!field||['yard','shore','deyaHouse','workshop','reeds','cart','pier'].includes(id))
-  Array.from($('times').children).forEach((b,i)=>{
+  if(!game)Array.from($('times').children).forEach((b,i)=>{
     b.classList.toggle('selected',i===now.time)
     b.setAttribute('aria-pressed',i===now.time)
   })
@@ -251,8 +262,18 @@ function enter(id,{from,t,spawn,face,focus}={}){
     addPoint(x,y,label,dest,undefined,dx,dy)
   }
   for(const [dx,dy,x,y,title,line] of field?.details||[])addPoint(x,y,title,null,line,dx,dy)
+  if(game&&!field){
+    const clue=game.marker(id)
+    if(clue){
+      const [dx,dy,x,y,label]=clue
+      addPoint(x,y,label,null,'investigate',dx,dy)
+      const marker=points.at(-1)
+      marker.b.classList.add('clue')
+      marker.inspect=true
+    }
+  }
   actors=store.here().map((p,i)=>{
-    const [x,y]=field?field.locals[p.id]:room.positions[i]
+    const [x,y]=field?field.locals[p.id]:room.plate==='east'&&p.id==='pip'?room.positions[1]:room.positions[i]
     const b=btn($('people'),'',()=>approach(actor),'actor npc')
     b.tabIndex=-1;b.dataset.npc=p.id
     b.setAttribute('aria-label',p.name+' · '+p.work[now.time])
@@ -265,10 +286,11 @@ function enter(id,{from,t,spawn,face,focus}={}){
   })
   const dest=field?.exits[from]
   const returning=id==='hall'&&arches[from]
-  const [x,y]=spawn||(dest?dest.slice(2,4):returning?[arches[from],690]:room.spawn)
+  const [x,y]=spawn||(dest?dest.slice(2,4):returning?[arches[from],690]:id==='hall'&&from==='manor'?[670,805]:room.spawn)
   const startFace=face||(dest?dest[4]||'down':returning?'down':'up')
   walker.reset(field?{...field,x,y,face:startFace,speed:165}:{x,y,face:startFace,rects:room.areas})
   swapTime=performance.now()
+  if(game)game.here(id)
   if(focus)talk(focus)
 }
 function changeTime(t){
@@ -280,7 +302,7 @@ function changeTime(t){
   else if(last==='gallery')gallery()
   else notice(phases[t]+(t===2?'　·　皮普已回家，诊所已疏散':''))
 }
-times.forEach((s,t)=>{
+if(!game)times.forEach((s,t)=>{
   const b=btn($('times'),s,()=>changeTime(t))
   b.dataset.time=t
   b.title=phases[t]+' (T 切换)'
@@ -314,7 +336,8 @@ function talk(p){
   }
   const nav=el(box,'div','spread')
   nav.style.marginTop='24px'
-  btn(nav,'查看行踪',roster)
+  if(game)game.inTalk(nav,p.id)
+  else btn(nav,'查看行踪',roster)
   btn(nav,'告辞',close,'active')
 }
 
@@ -326,6 +349,7 @@ function showDetail(obj){
 }
 function activate(obj){
   if(!obj)return
+  if(obj.inspect)return game.shortcut('q')
   if(obj.p)return talk(obj.p)
   if(obj.description)return showDetail(obj)
   const last=now.place
@@ -333,7 +357,7 @@ function activate(obj){
   cancel()
   enter(next,{from:last})
   sound.step()
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)
+  if(!reduced())
     $('terrain').animate([{opacity:.25},{opacity:1}],230)
 }
 function approach(obj){
@@ -357,10 +381,11 @@ function approach(obj){
 }
 function walkTo(x,y){
   cancel()
+  groundGoal={x,y}
   const end=field?road.nearest(x,y):{x,y}
   $('ping').style.left=end.x-12+'px'
   $('ping').style.top=end.y-5+'px'
-  $('ping').animate([{opacity:1,scale:.6},{opacity:0,scale:1.7}],550)
+  $('ping').animate(reduced()?[{opacity:1},{opacity:0}]:[{opacity:1,scale:.6},{opacity:0,scale:1.7}],550)
   walker.go(end.x,end.y)
 }
 function atlas(){
@@ -397,7 +422,8 @@ function gallery(){
   const box=open('gallery')
   const row=el(box,'div','row')
   el(row,'h2','','快速前往')
-  btn(row,times[now.time]+' ↻',()=>changeTime((now.time+1)%3),'period')
+  if(!game)btn(row,times[now.time]+' ↻',()=>changeTime((now.time+1)%3),'period')
+  else el(row,'small','',game.objective())
   el(row,'small','','户外地图与室内近景　·　点选直接抵达')
   const grid=el(box,'div','gallery')
   for(const [id,title,i] of spots){
@@ -405,15 +431,17 @@ function gallery(){
     b.dataset.preview=id
     if(fields[id])b.style.backgroundImage=imageOf(id)
     else setPlate(scene(id,now.time).plate,b)
-    el(b,'span','',fields[id]?'户外 · '+title:region[i]+' · '+title)
+    const goal=game?.target()===id
+    b.classList.toggle('objective',goal)
+    el(b,'span','',(goal?'◆ ':'')+(fields[id]?'户外 · '+title:region[i]+' · '+title))
   }
 }
 function roster(){
   const box=open('roster')
   el(box,'h2','','人物行踪')
   const summary=el(box,'div','row')
-  btn(summary,times[now.time]+' ↻',()=>changeTime((now.time+1)%3),'period')
-  el(summary,'small','','已交谈 '+now.met.length+' / 16　·　点击人物直达并交谈　·　T 切换时段')
+  if(!game)btn(summary,times[now.time]+' ↻',()=>changeTime((now.time+1)%3),'period')
+  el(summary,'small','','已交谈 '+now.met.length+' / 16　·　点击人物直达并交谈'+(game?'':'　·　T 切换时段'))
   const list=el(box,'div','directory')
   cast.forEach(p=>{
     const id=store.find(p.id)
@@ -434,6 +462,7 @@ function labelFor(key){
   return [region[spot.area],fields[id]?'户外':spot.name,times[t]].join(' · ')
 }
 function journal(){
+  if(game)return game.journal()
   const box=open('notes')
   const key=room.id+'-'+now.time
   el(box,'h2','','漫游笔记')
@@ -473,11 +502,12 @@ function journal(){
 }
 
 function options(){
+  if(game)return game.menu()
   const box=open('options')
   el(box,'h2','','三镇漫游')
   el(box,'small','',now.visited.length+' / '+spots.length+' 处已到访　·　'+now.met.length+' / 16 人已交谈')
   el(box,'p','','WASD 或方向键行走，按住 Shift 跑步。点击地面可自动寻路，方向键随时接管。')
-  el(box,'p','','走到路口自动换区。靠近人物、门或调查点按 E 或空格，也可直接点选。底部路标会带你走去镇上。')
+  el(box,'p','','走到路口、向上走进门洞或向下走进岸边标记即可换区。近景向左走出，门厅沿红毯向下返回。按住方向键可以继续移动。E 或空格互动。')
   el(box,'p','','滚轮或加减键缩放户外视野。M 当地路线　·　G 快速前往　·　R 人物　·　T 换时段　·　N 笔记　·　H 隐藏界面')
   el(box,'p','sub','独立保存地点、时段和居民记忆。第二响后按皮普平安、诊所疏散的路线展示。重置不清空笔记。')
   if(!now.persistent)el(box,'p','sub','存档不可用，本次进度仅在当前页面保留。')
@@ -529,6 +559,7 @@ $('world').addEventListener('wheel',e=>{
 addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return
   const k=e.key.toLowerCase()
+  if(game&&mode&&game.key(k,e))return
   if(k==='escape'){
     if(e.repeat)return
     if(mode)close()
@@ -539,8 +570,9 @@ addEventListener('keydown',e=>{
   }
   if(document.activeElement.tagName==='TEXTAREA')return
   if(mode && k==='tab'){
-    const buttons=Array.from($('sheet').querySelectorAll('button:not(:disabled), textarea'))
-    const dest=(buttons.indexOf(document.activeElement)+(e.shiftKey?-1:1)+buttons.length)%buttons.length
+    const buttons=Array.from($('sheet').querySelectorAll('button:not(:disabled), textarea')).filter(b=>b.getClientRects().length)
+    const index=buttons.indexOf(document.activeElement)
+    const dest=(index<0?(e.shiftKey?buttons.length-1:0):(index+(e.shiftKey?-1:1)+buttons.length)%buttons.length)
     e.preventDefault();buttons[dest]?.focus();return
   }
   if(!mode&&['arrowup','arrowleft','arrowdown','arrowright','w','a','s','d','shift'].includes(k)){
@@ -549,26 +581,44 @@ addEventListener('keydown',e=>{
     keys.add(k);return
   }
   if(e.repeat)return
-  if(k==='m')return mode==='map'?close():atlas()
+  if(k==='m')return mode===(field?'map':'gallery')?close():atlas()
   if(k==='g')return mode==='gallery'?close():gallery()
   if(k==='r')return mode==='roster'?close():roster()
   if(k==='n'){e.preventDefault();return mode==='notes'?close():journal()}
-  if(k==='t' && ['','map','gallery','roster'].includes(mode))return changeTime((now.time+1)%3)
+  if(!game&&k==='t' && ['','map','gallery','roster'].includes(mode))return changeTime((now.time+1)%3)
   if(mode)return
+  if(game&&['q','b','j'].includes(k))return game.shortcut(k)
   if(['+','=','-'].includes(k))setZoom(k==='-'?-.13:.13)
   if(k==='h')cleanView(!clean)
   if(k==='e'||k===' '){
     e.preventDefault()
     if(near)activate(near)
+    else if(game)game.shortcut('q')
     else notice('请走近人物或路标，也可以点击目标')
   }
 })
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()))
 addEventListener('blur',()=>keys.clear())
 const held=(a,b)=>Number(keys.has(a)||keys.has(b))
+const motionSetting=matchMedia('(prefers-reduced-motion: reduce)')
+const reduced=()=>$('stage').classList.contains('reduced')||motionSetting.matches
 // A boundary exit spans the full width of its road, including both verges.
-function crossing(gate,p){
-  if(!fields[gate.dest])return false
+function crossing(gate,p,dx,dy){
+  if(!gate.dest)return false
+  const ax=Math.abs(p.x-gate.x),ay=Math.abs(p.y-gate.y)
+  const clicked=groundGoal&&distance(groundGoal,gate)<(field?44:98)
+  if(!field){
+    if(room.id==='hall'){
+      if(gate.dest==='manor')return ax<92&&p.y>=837&&(dy>0||clicked)
+      return ax<97&&p.y<=651&&(dy<0||clicked)
+    }
+    return p.x<=gate.x+10 && ay<100 && (dx<0||clicked)
+  }
+  if(!fields[gate.dest]){
+    if(gate.dest==='shore'||gate.dest==='reeds')return ax<=35&&ay<=24&&(dy>0||clicked)
+    if(gate.dest==='pier')return ax<29&&p.y>=gate.y-6&&p.y<=gate.y+15&&(dy>0||clicked)
+    return ax<=(gate.dest==='hall'?46:29)&&ay<16&&(dy<0||clicked)
+  }
   if(gate.x<70)return p.x<=60 && Math.abs(p.y-gate.y)<44
   if(gate.x>1466)return p.x>=1476 && Math.abs(p.y-gate.y)<44
   if(gate.y<70)return p.y<=68 && Math.abs(p.x-gate.x)<44
@@ -592,19 +642,24 @@ function tick(t){
         const y=a.origin[1]+(a.end[1]-a.origin[1])*u
         if(a.x!==x||a.y!==y){
           a.x=x;a.y=y;position(a.b,x,y)
-          a.b.firstChild.style.translate='0 '+(u>0&&u<1?-Math.abs(Math.sin(a.clock*11))*1.5:0)+'px'
+          a.b.firstChild.style.translate='0 '+(!reduced()&&u>0&&u<1?-Math.abs(Math.sin(a.clock*11))*1.5:0)+'px'
         }
       }
       nearby(player)
-      if(!route && t-swapTime>500){
-        const gate=points.find(o=>crossing(o,player))
-        if(gate)activate(gate)
-      }
+    }
+    if(!mode&&!route && t-swapTime>170){
+      const gate=points.find(o=>crossing(o,player,dx,dy))
+      if(gate)activate(gate)
+      else if(!player.walking)groundGoal=null
     }
   }
   requestAnimationFrame(tick)
 }
+if(game)game.bind({enter,open,close,el,btn,notice,store,cast,gallery,roster,name,atlas,
+  refresh(){const p=walker.pose();enter(room.id,{spawn:[p.x,p.y],face:p.face})},
+  mute(){muted=!muted;sound.mute(muted);return muted},muted:()=>muted})
 enter(store.get().place)
+if(game)game.boot()
 if(!now.persistent)notice('浏览器无法保存进度，本次漫游仅在当前页面保留')
 requestAnimationFrame(tick)
 })()

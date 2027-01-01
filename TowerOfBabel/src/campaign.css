@@ -1,0 +1,90 @@
+#stage #times{background:linear-gradient(120deg,#122427f7,#233431f5);box-shadow:0 4px 16px #120f0c66}
+#times #task{color:#ffe4ae;font-size:21px;letter-spacing:.05em;padding:0 27px}
+#pack,#actHere{position:absolute;box-shadow:0 2px 9px #1119;font-size:20px;background:#0c1c20ef;color:#ffe6b1;height:52px}
+#pack{right:205px;bottom:16px}
+#actHere{left:28px;bottom:81px;max-width:470px}
+#stage:not(.outdoor) #actHere{left:410px;bottom:16px;max-width:390px}
+#stage[data-place=hall] #actHere{left:385px;max-width:314px}
+#stage:not(.outdoor) #hint{max-width:370px;font-size:17px}
+#actHere.mainAction,#actHere:hover,#pack:hover{color:#1a211f;background:#f3d69c;border-color:#fff2c5}
+#points .clue{width:36px;height:36px;font-size:24px;line-height:30px;color:#ffedbf;background:#1b302ded;box-shadow:0 0 0 4px #24160c80,0 0 17px #ffc453b3}
+#points .clue:hover,#points .clue.near{height:40px;line-height:27px;padding:4px 12px;width:auto}
+#points .clue span{margin-left:8px}
+#stage #roads{left:46%}
+#stage[data-bell="3"] #light{background:linear-gradient(#19255477,#1223464d 60%,#2b37496e)}
+#stage.rails #picture:after{content:"";position:absolute;left:48%;top:22%;height:57%;width:4%;background:repeating-linear-gradient(transparent 0 29px,#fff9 29px 34px);border-inline:5px solid #fff9;clip-path:polygon(0 0,100% 0,100% 79%,0 79%,0 83%,100% 83%,100% 100%,0 100%);opacity:.8}
+.folio.rack{padding-block:23px}
+#stage.reduced #dust{display:none}
+.folio:has(.records){padding-block:30px}
+.folio:has(.records) .actions{grid-template-columns:1fr 1fr}
+.folio:has(.records) .choice:first-child{grid-column:1/-1}
+.rack .choice{padding-block:8px}
+.rack .actions{gap:7px}
+.rack .manifest>div{padding-block:9px}
+#stage.volatile:after{content:"本次进度仅在页面保留";position:absolute;bottom:0;right:0;z-index:990;background:#392321}
+#modal[data-lock] #close{display:none}
+#modal[data-mode=home]{background:linear-gradient(90deg,#06151cf5,#06151caa 31%,transparent 70%),url(../assets/concepts/grey-manor/v01/01-valley.png) center/cover}
+#modal[data-mode=home] #sheet{border:0;outline:0;box-shadow:none;background:none;justify-self:start;margin-left:80px}
+.cover{padding:60px}
+.cover h1{font:bold 109px/1.4 var(--serif);letter-spacing:.13em;color:#ffedc9;text-shadow:0 4px 22px #100f0b}
+.cover p{margin:8px 0 65px;letter-spacing:.25em}
+.cover small{display:block;font-size:22px;letter-spacing:.3em}
+.cover button{display:block;background:#09191dd9;width:360px;font-size:24px;text-align:left;margin:15px 0;padding:17px 30px}
+.cover button:after{content:'➝';float:right}
+.cover button.primary{background:#e8c688;color:#1e231e}
+.cover button:hover{outline:2px solid #ffe3a9;outline-offset:4px}
+.cover .saveStatus{margin-top:53px;color:#ededdd;font-size:16px;letter-spacing:.08em}
+#modal[data-mode=story]{background:linear-gradient(90deg,#07182041,#05151a99);backdrop-filter:blur(2px)}
+#modal[data-mode=story] #sheet{max-width:1490px}
+#modal[data-mode=story] #body{display:flex;align-items:center;padding:0}
+.folio{width:810px;max-height:816px;overflow:auto;padding:43px 53px;scrollbar-color:#96825e #142326}
+.still+.folio{width:746px}
+.caption{display:block;margin:6px 0 21px;letter-spacing:.14em}
+.folio h2{font-size:40px;letter-spacing:.075em;color:#fff1cd}
+.prose{font:24px/1.68 var(--serif);white-space:pre-line;margin-bottom:15px}
+.folio .sub{white-space:pre-line}
+.still{width:720px;height:405px;position:relative;background-size:cover;background-position:center;margin-left:18px;outline:1px solid #b39a68;outline-offset:5px}
+.still:is(.opening,.train,.sun,.ferry){background-image:url(../assets/demo/frames.png);background-size:202% 202%}
+.still.opening{background-position:0 0}
+.still.train{background-position:100% 0}
+.still.ferry{background-position:0 100%}
+.still.sun{background-position:100% 100%}
+.still.feast{background-image:url(../assets/concepts/grey-manor/v02/05-dinner.png)}
+.still.chalk{background-image:url(../assets/concepts/grey-manor/v02/06-threshold.png)}
+.still.tower{background-image:url(../assets/demo/tower.png)}
+.still.return{background-image:url(../assets/demo/return.png)}
+.still.shore{background-image:url(../assets/demo/shore.png)}
+.still.pier,.still.battle{background-image:url(../assets/demo/pier.png)}
+.tabs,.actions,.skills,.records{display:grid;gap:11px;margin:18px 0 0}
+.tabs{grid-template-columns:repeat(3,1fr)}
+.skills,.records,.two{grid-template-columns:1fr 1fr}
+.stat{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 15px;background:#0b1b1f8c}
+.stat button{padding:3px 11px}
+.stat b{font:25px Georgia;color:var(--gold)}
+.balance{display:block;margin:13px 0 0}
+.actions{counter-reset:act}
+.choice{counter-increment:act;display:grid;grid-template-columns:36px 1fr;align-items:center;row-gap:3px;text-align:left;padding:12px 18px;min-height:56px}
+.choice:first-child{background:#314b47;border-color:#c5aa72}
+.choice:before{content:counter(act,decimal-leading-zero);font:17px Georgia;color:#deb978;grid-row:1/3}
+.choice small{grid-column:2;color:#cfcebb;font-size:17px}
+.choice:hover,.records button:hover{background:#455d50}
+button:disabled{opacity:.43;cursor:default}
+.records{max-height:231px;overflow:auto}
+.records button{text-align:left;font-size:18px}
+.records small{display:block;font-size:15px;margin-top:5px}
+.manifest>div{display:grid;grid-template-columns:1.3fr .65fr 1fr;padding:13px 0;border-bottom:1px solid #cbb3765e;font-size:19px}
+.safe{color:#93d6b3}.risk{color:#ffab86}
+.dryMark{display:block;position:absolute;right:77px;top:276px;width:13px;height:15px;transform:skew(-19deg);border-left:2px solid #dcc49747;border-top:2px solid #dcc49747}
+.dryMark:after{content:"";position:absolute;bottom:0;left:3px;width:7px;height:6px;border-left:2px solid #dcc49747;border-top:2px solid #dcc49747}
+.objective span{color:#ffe8ae}
+.gallery button.objective{outline:3px solid #f4c86c;outline-offset:-3px}
+.meters,.dice{color:var(--gold);border-left:3px solid #d6b46c;padding:7px 15px;background:#05111363}
+.fighter,.ghost,.impact{position:absolute;bottom:42px;left:17%}
+.ghost{left:65%;width:150px;height:255px;background:url(../assets/demo/dockhands.png) -286px 0/510px 255px;filter:drop-shadow(0 0 15px #68daeb99)}
+.impact{top:15px;left:18%;height:48px;padding:7px 14px;background:#351a15ed;color:#ffeece;font-weight:bold}
+.impact.strike{left:63%}
+.battle.strike .ghost,.battle.hit .fighter{animation:recoil .38s}
+.battle.evade .fighter{animation:sidestep .45s}
+@keyframes recoil{30%{translate:14px -6px;filter:brightness(2) drop-shadow(0 0 12px #ff674d)}}
+@keyframes sidestep{50%{translate:-36px -14px}}
+@media(prefers-reduced-motion:reduce){#stage .battle i{animation:none}}

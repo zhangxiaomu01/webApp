@@ -50,8 +50,42 @@ window.manorSound = (() => {
       strike(pitch * k, (small ? 1.2 : 6) / (1 + i * .31), .23 / (1 + i * .6)))
     strike(1700, .19, .16, 0, true)
   }
+  // Short one-shot cues share the existing mute bus. Only the view schedules
+  // the next animation beat, so skipping a turn cancels its pending sounds.
+  function battle(cue) {
+    if (!ctx || muted) return
+    const burst = (hz, seconds, volume, delay = 0) => strike(hz, seconds, volume, delay, true)
+    switch (cue) {
+      case 'shot':
+        burst(5900, .12, .60); burst(800, .47, .51); strike(85, .27, .32); break
+      case 'impact':
+        strike(110, .18, .30); burst(1040, .22, .64); break
+      case 'chain':
+      case 'reel':
+        for (const t of [0, .07, .17, .26]) {
+          burst(4800, .09, .13, t)
+          strike(1290, .18, .045, t)
+          strike(2334, .13, .025, t)
+        }
+        break
+      case 'evade':
+        burst(1200, .2, .25); burst(3500, .13, .17, .05); break
+      case 'miss': burst(490, .37, .28); break
+      case 'swing': burst(1900, .24, .26); break
+      case 'critical':
+        strike(1700, .34, .13); strike(2552, .35, .066); strike(4170, .47, .044); break
+      case 'fumble':
+        strike(69, .44, .3); strike(79, .41, .28); burst(330, .39, .38); break
+      case 'flee': burst(560, .17, .25); burst(580, .18, .25, .13); break
+      case 'hook': burst(2900, .12, .18); strike(890, .31, .11); break
+      case 'letter':
+      case 'bandage': burst(3400, .24, .12); burst(2100, .3, .12, .12); break
+      case 'insight':
+      case 'whisper': burst(680, .65, .34); burst(2500, .49, .12, .1); break
+    }
+  }
   return {
-    enable, bell,
+    enable, bell, battle,
     mute(flag) { muted = flag; if (master) master.gain.setTargetAtTime(flag ? 0 : .52, ctx.currentTime, .03) },
     outside(value) { outdoors = value; if (room) room.gain.setTargetAtTime(value ? .075 : .018,ctx.currentTime,.4) },
     step() { strike(outdoors ? 1050 : 340, .15, .13, 0, true) },
