@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大千录 · 人族试衣间</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ede8db;color:#233b38;font:15px/1.6 "Microsoft Yahei",sans-serif}
+main{max-width:1120px;margin:auto;padding:3vh 26px}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:2px solid #244840;padding:18px 0}h1,h2{font-family:"STSong","Songti SC",serif;margin:0}h1{font-size:28px;letter-spacing:.12em}
+small,.note,footer{font-size:13px;letter-spacing:.045em;color:#626a61}
+.seal{display:inline-block;background:#993f30;color:#fff6de;padding:2px 8px;margin-right:14px;border:3px double #eee2c9;font-size:18px;vertical-align:3px}
+section{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);border:1px solid #cfc9b8;background:#faf7ef}
+.left{background:radial-gradient(ellipse at 50% 32%,#eee8d9,#d3cebd);display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+nav{justify-content:center;gap:5px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #c9c6b5;padding:7px 14px;background:transparent;border-radius:3px}button:hover{border-color:#265854;background:#ffffff66}
+button[aria-pressed=true]{background:#18534b;color:#fffbee;border-color:#18534b}
+.stage{position:relative;display:grid;place-items:center;min-height:310px}
+.stage:before{content:"";position:absolute;width:63%;aspect-ratio:1;border-radius:100%;border:1px solid #faf6e488;outline:1px solid #faf6e455;outline-offset:10px}
+#hero{position:relative;width:min(100%,448px);height:auto;filter:drop-shadow(1px 3px 1px #35291c1a)}
+.scale{border-top:1px solid #bcb5a3;display:flex;justify-content:space-around;align-items:center;padding-top:10px}
+.scale>div{text-align:center;flex:1;font-size:12px}
+.scale img{display:block;margin:auto}.scale span{display:flex;height:116px;align-items:end}
+#mini{height:var(--mini,74px);margin:0 auto} #near{height:166px;margin:0 auto}
+#details{padding:24px 30px;display:flex;flex-direction:column;justify-content:center}
+#choices>div{display:grid;grid-template-columns:60px 1fr 1fr;gap:8px;align-items:center;margin:16px 0}
+#choices button{padding:8px 4px}
+#choices{margin:5px 0;border-bottom:1px solid #ddd5c3}
+#caption{min-height:68px;color:#705944;margin:12px 0;font-size:14px}
+#config{font:14px monospace;color:#976338}
+#compare{background:#993f30;border-color:#993f30;color:white}footer{padding-top:13px}a{color:inherit}
+@media(max-width:760px){main{padding:12px}section{grid-template-columns:1fr}.stage{min-height:200px}#hero{max-width:320px}button{padding:6px 8px}#details{padding:20px}h1{font-size:23px}}
+</style>
+<main>
+<header><h1><span class="seal">大千录</span>人族试衣间</h1><small>白芦津　/　人族女修　·　D48 造型试制</small></header>
+<section>
+<div class="left"><nav id="views" aria-label="展示角度"></nav>
+<div class="stage"><img id="hero" width="448" height="448" alt="角色造型"></div>
+<div class="scale"><div><span><img id="mini" alt="远景"></span>约 64 px · 远景</div><div><span style="height:166px"><img id="near" alt="近景"></span>约 144 px · 近景</div><div><small>同一张渲染图<br>按显示尺寸缩放<br>人物高度随姿势变化</small></div></div>
+</div>
+<div id="details">
+<div class="row"><h2>部件搭配</h2><span id="config"></span></div>
+<p class="note">共用一副骨架，五项可单独切换。换一件外袍，再看抬臂时袖根的变化。</p>
+<div id="choices"></div>
+<p id="caption" aria-live="polite"></p>
+<div class="row"><button id="reset">恢复白衣</button><button id="compare">换一套搭配</button></div>
+</div></section>
+<footer><span>Blender 正交渲染 · 静帧对照，未接入游戏</span><span><a href="../figures/bailu-alchemy.png">丹房基准</a>　<a href="../figures/bailu-settlement.png">渡口基准</a></span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const groups=[['发型','高髻长发','双髻簪花'],['眉形','弧眉','挑眉'],['眼睛','琥珀圆眼','青碧细眼'],['睫毛','平尾','上翘'],['外袍','白绢宽袖','青衣窄袖']];
+const views=[['front','正面','正面适合比较眼形、虹膜和眉尾。缩到远景时，先看发型和袍服能否区分人物。'],['turn','斜侧','斜侧观察刘海与眉眼的遮挡、交领方向和腰带的位置。'],['back','背面','背面共用相同的发型和外袍视图。眉眼被挡住，切换后回到正面查看。'],['reach','抬臂','两套衣服使用相同的肩部旋转。观察肩袖和腋下。手是占位造型，此处只测试空手前伸。']];
+let bits=[0,0,0,0,0],angle=0;
+function btn(parent,label,click){const b=document.createElement('button');b.textContent=label;b.onclick=click;parent.append(b);return b}
+let options=groups.map(([label,...items],i)=>{const r=document.createElement('div');$('choices').append(r);const title=document.createElement('span');title.textContent=label;r.append(title);return items.map((n,j)=>btn(r,n,()=>{bits[i]=j;update()}))});
+const tabs=views.map((v,i)=>btn($('views'),v[1],()=>{angle=i;update()}));
+function update(){
+ const [file,name,copy]=views[angle],key=bits.join(''),num=angle===2?bits[0]+'000'+bits[4]:key;
+ for(const id of ['hero','mini','near'])$(id).src='views/'+file+num+'.png';
+ $('config').textContent='款式 '+String(parseInt(key,2)+1).padStart(2,'0')+' / 32';
+ $('caption').textContent=copy;
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===angle));
+ options.forEach((row,i)=>row.forEach((b,j)=>b.setAttribute('aria-pressed',bits[i]===j)));
+}
+$('reset').onclick=()=>{bits.fill(0);update()};
+$('compare').onclick=()=>{bits=bits.map(x=>1-x);update()};update()
+</script>
+</html>
