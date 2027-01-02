@@ -1,0 +1,952 @@
+{
+  "failures": [],
+  "mesh": {
+    "Body": {
+      "n": 4194,
+      "faces": 3824,
+      "weights": {
+        "1": 3508,
+        "2": 620,
+        "3": 66
+      },
+      "bad": 0,
+      "groups": [
+        "chest",
+        "foot_L",
+        "foot_R",
+        "fore_L",
+        "fore_R",
+        "hand_L",
+        "hand_R",
+        "hips",
+        "index0_L",
+        "index0_R",
+        "index1_L",
+        "index1_R",
+        "index2_L",
+        "index2_R",
+        "little0_L",
+        "little0_R",
+        "little1_L",
+        "little1_R",
+        "little2_L",
+        "little2_R",
+        "middle0_L",
+        "middle0_R",
+        "middle1_L",
+        "middle1_R",
+        "middle2_L",
+        "middle2_R",
+        "neck",
+        "ring0_L",
+        "ring0_R",
+        "ring1_L",
+        "ring1_R",
+        "ring2_L",
+        "ring2_R",
+        "shin_L",
+        "shin_R",
+        "spine",
+        "thumb0_L",
+        "thumb0_R",
+        "thumb1_L",
+        "thumb1_R",
+        "upper_L",
+        "upper_R"
+      ],
+      "geometry": "e0ccd1130ece1004"
+    },
+    "FaceF": {
+      "n": 4274,
+      "faces": 4092,
+      "weights": {
+        "1": 4274
+      },
+      "bad": 0,
+      "groups": [
+        "head"
+      ],
+      "geometry": "d461c4e4b2608e89"
+    },
+    "FaceM": {
+      "n": 4406,
+      "faces": 4028,
+      "weights": {
+        "1": 3934,
+        "2": 472
+      },
+      "bad": 0,
+      "groups": [
+        "chest",
+        "head",
+        "neck",
+        "spine",
+        "upper_L",
+        "upper_R"
+      ],
+      "geometry": "1b23c54c4e43d89a"
+    },
+    "HairLong": {
+      "n": 13672,
+      "faces": 13320,
+      "weights": {
+        "1": 11692,
+        "2": 1438,
+        "3": 524,
+        "4": 18
+      },
+      "bad": 0,
+      "groups": [
+        "hair",
+        "hairTip_C",
+        "hairTip_L",
+        "hairTip_R",
+        "hair_C",
+        "hair_L",
+        "hair_R",
+        "head"
+      ],
+      "geometry": "4201ae69ec97f50e"
+    },
+    "HairPony": {
+      "n": 8629,
+      "faces": 8364,
+      "weights": {
+        "1": 7885,
+        "2": 520,
+        "3": 224
+      },
+      "bad": 0,
+      "groups": [
+        "hair",
+        "hairTip_C",
+        "hairTip_L",
+        "hairTip_R",
+        "hair_C",
+        "hair_L",
+        "hair_R",
+        "head"
+      ],
+      "geometry": "e54fec85f821c339"
+    },
+    "RobeWhite": {
+      "n": 8828,
+      "faces": 7560,
+      "weights": {
+        "1": 3927,
+        "2": 3466,
+        "3": 758,
+        "4": 677
+      },
+      "bad": 0,
+      "groups": [
+        "backHem_L",
+        "backHem_R",
+        "back_L",
+        "back_R",
+        "belt",
+        "beltTip",
+        "chest",
+        "fore_L",
+        "fore_R",
+        "frontHem_L",
+        "frontHem_R",
+        "front_L",
+        "front_R",
+        "hips",
+        "neck",
+        "sleeve_L",
+        "sleeve_R",
+        "spine",
+        "upper_L",
+        "upper_R"
+      ],
+      "geometry": "f1d4c556a18fc8d3"
+    },
+    "RobeJade": {
+      "n": 8012,
+      "faces": 7028,
+      "weights": {
+        "1": 3640,
+        "2": 3135,
+        "3": 669,
+        "4": 568
+      },
+      "bad": 0,
+      "groups": [
+        "backHem_L",
+        "backHem_R",
+        "back_L",
+        "back_R",
+        "belt",
+        "beltTip",
+        "chest",
+        "fore_L",
+        "fore_R",
+        "frontHem_L",
+        "frontHem_R",
+        "front_L",
+        "front_R",
+        "hips",
+        "neck",
+        "shin_L",
+        "shin_R",
+        "sleeve_L",
+        "sleeve_R",
+        "spine",
+        "thigh_L",
+        "thigh_R",
+        "upper_L",
+        "upper_R"
+      ],
+      "geometry": "903dea8f881a6da6"
+    },
+    "RobePlum": {
+      "n": 12812,
+      "faces": 11532,
+      "weights": {
+        "1": 4337,
+        "2": 6393,
+        "3": 982,
+        "4": 1100
+      },
+      "bad": 0,
+      "groups": [
+        "backHem_L",
+        "backHem_R",
+        "back_L",
+        "back_R",
+        "belt",
+        "beltTip",
+        "chest",
+        "fore_L",
+        "fore_R",
+        "frontHem_L",
+        "frontHem_R",
+        "front_L",
+        "front_R",
+        "hips",
+        "neck",
+        "sleeve_L",
+        "sleeve_R",
+        "spine",
+        "upper_L",
+        "upper_R"
+      ],
+      "geometry": "4ff983dbc353587a"
+    },
+    "Pendant": {
+      "n": 1366,
+      "faces": 1292,
+      "weights": {
+        "1": 1286,
+        "2": 80
+      },
+      "bad": 0,
+      "groups": [
+        "pendant",
+        "tassel"
+      ],
+      "geometry": "573acd60ecf225e9"
+    },
+    "Sachet": {
+      "n": 2358,
+      "faces": 2118,
+      "weights": {
+        "1": 2165,
+        "2": 193
+      },
+      "bad": 0,
+      "groups": [
+        "pendant",
+        "tassel"
+      ],
+      "geometry": "90fd01f0e69407ed"
+    },
+    "Sword": {
+      "n": 746,
+      "faces": 606,
+      "weights": {
+        "1": 746
+      },
+      "bad": 0,
+      "groups": [
+        "Sword_R"
+      ],
+      "geometry": "76fe2d53cecd344d"
+    },
+    "Scabbard": {
+      "n": 212,
+      "faces": 134,
+      "weights": {
+        "1": 212
+      },
+      "bad": 0,
+      "groups": [
+        "sheath",
+        "sheathCover"
+      ],
+      "geometry": "39116479d9421605"
+    },
+    "Portrait": {
+      "n": 5226,
+      "faces": 4740,
+      "weights": {
+        "1": 5226
+      },
+      "bad": 0,
+      "groups": [
+        "head"
+      ],
+      "geometry": "cab89f2726310b66"
+    },
+    "H02 · 中分直披": {
+      "n": 7004,
+      "faces": 6600,
+      "weights": {
+        "1": 6018,
+        "2": 986
+      },
+      "bad": 0,
+      "groups": [
+        "hair",
+        "hairTip_L",
+        "hair_L",
+        "head"
+      ],
+      "geometry": "50f9f76ba980b643"
+    },
+    "H03 · 侧分披肩": {
+      "n": 6644,
+      "faces": 6240,
+      "weights": {
+        "1": 4844,
+        "2": 1800
+      },
+      "bad": 0,
+      "groups": [
+        "hair",
+        "hairTip_L",
+        "hair_L",
+        "head"
+      ],
+      "geometry": "d0d16f7e86ba001a"
+    },
+    "H04 · 半束高髻": {
+      "n": 8776,
+      "faces": 8254,
+      "weights": {
+        "1": 7714,
+        "2": 1062
+      },
+      "bad": 0,
+      "groups": [
+        "hair",
+        "hairTip_L",
+        "hairTip_R",
+        "hair_L",
+        "hair_R",
+        "head"
+      ],
+      "geometry": "d69fc93de24bcfc7"
+    },
+    "H05 · 低束散发": {
+      "n": 7244,
+      "faces": 6786,
+      "weights": {
+        "1": 5647,
+        "2": 1597
+      },
+      "bad": 0,
+      "groups": [
+        "hair",
+        "hairTip_L",
+        "hair_L",
+        "head"
+      ],
+      "geometry": "4e6fb86866705192"
+    },
+    "H06 · 云鬓侧披": {
+      "n": 6896,
+      "faces": 6486,
+      "weights": {
+        "1": 6896
+      },
+      "bad": 0,
+      "groups": [
+        "head"
+      ],
+      "geometry": "772ffe7ae523d55b"
+    },
+    "H08 · 低马尾": {
+      "n": 5744,
+      "faces": 5382,
+      "weights": {
+        "1": 5445,
+        "2": 299
+      },
+      "bad": 0,
+      "groups": [
+        "hair",
+        "hairTip_L",
+        "hair_L",
+        "head"
+      ],
+      "geometry": "6c08e97ff9cc3a99"
+    },
+    "H09 · 短束冲天": {
+      "n": 6904,
+      "faces": 6430,
+      "weights": {
+        "1": 6904
+      },
+      "bad": 0,
+      "groups": [
+        "head"
+      ],
+      "geometry": "b6576765a024ac01"
+    },
+    "H10 · 双高束": {
+      "n": 7724,
+      "faces": 7212,
+      "weights": {
+        "1": 7378,
+        "2": 346
+      },
+      "bad": 0,
+      "groups": [
+        "hair",
+        "hair_L",
+        "hair_R",
+        "head"
+      ],
+      "geometry": "adbeb13a7b8c799b"
+    },
+    "H11 · 双低束": {
+      "n": 6724,
+      "faces": 6292,
+      "weights": {
+        "1": 5325,
+        "2": 1399
+      },
+      "bad": 0,
+      "groups": [
+        "hair",
+        "hairTip_L",
+        "hairTip_R",
+        "hair_L",
+        "hair_R",
+        "head"
+      ],
+      "geometry": "49b678b4d15b0bdd"
+    },
+    "H12 · 节束长尾": {
+      "n": 9318,
+      "faces": 8708,
+      "weights": {
+        "1": 8019,
+        "2": 1299
+      },
+      "bad": 0,
+      "groups": [
+        "hair",
+        "hairTip_L",
+        "hair_L",
+        "head"
+      ],
+      "geometry": "12bab618c067bcf4"
+    },
+    "H13 · 道髻": {
+      "n": 6512,
+      "faces": 6104,
+      "weights": {
+        "1": 6512
+      },
+      "bad": 0,
+      "groups": [
+        "head"
+      ],
+      "geometry": "fb1e6d853f944f14"
+    },
+    "H14 · 低盘髻": {
+      "n": 7216,
+      "faces": 6752,
+      "weights": {
+        "1": 7216
+      },
+      "bad": 0,
+      "groups": [
+        "head"
+      ],
+      "geometry": "3fcb7053c95ec515"
+    },
+    "H15 · 双环髻": {
+      "n": 8866,
+      "faces": 8344,
+      "weights": {
+        "1": 8866
+      },
+      "bad": 0,
+      "groups": [
+        "head"
+      ],
+      "geometry": "fa652b143a42b8f8"
+    },
+    "H16 · 飞天髻": {
+      "n": 6163,
+      "faces": 5794,
+      "weights": {
+        "1": 6163
+      },
+      "bad": 0,
+      "groups": [
+        "head"
+      ],
+      "geometry": "64af9c47c692417b"
+    },
+    "H17 · 偏云髻": {
+      "n": 6136,
+      "faces": 5758,
+      "weights": {
+        "1": 6136
+      },
+      "bad": 0,
+      "groups": [
+        "head"
+      ],
+      "geometry": "aa193e9ca61b771c"
+    },
+    "H18 · 螺髻": {
+      "n": 7318,
+      "faces": 6802,
+      "weights": {
+        "1": 7318
+      },
+      "bad": 0,
+      "groups": [
+        "head"
+      ],
+      "geometry": "ab848cdcdd3a653c"
+    },
+    "H19 · 单长辫": {
+      "n": 7504,
+      "faces": 7072,
+      "weights": {
+        "1": 6569,
+        "2": 935
+      },
+      "bad": 0,
+      "groups": [
+        "hair",
+        "hairTip_L",
+        "hair_L",
+        "head"
+      ],
+      "geometry": "8d4ac822b51d77ae"
+    },
+    "H20 · 双垂辫": {
+      "n": 10004,
+      "faces": 9432,
+      "weights": {
+        "1": 8007,
+        "2": 1997
+      },
+      "bad": 0,
+      "groups": [
+        "hair",
+        "hairTip_L",
+        "hairTip_R",
+        "hair_L",
+        "hair_R",
+        "head"
+      ],
+      "geometry": "7cd25b8afd005f2d"
+    },
+    "H21 · 贴头编束": {
+      "n": 8364,
+      "faces": 7862,
+      "weights": {
+        "1": 6251,
+        "2": 2113
+      },
+      "bad": 0,
+      "groups": [
+        "hair",
+        "hairTip_L",
+        "hair_L",
+        "hair_R",
+        "head"
+      ],
+      "geometry": "704788711c88466b"
+    },
+    "H22 · 短碎发": {
+      "n": 8444,
+      "faces": 7848,
+      "weights": {
+        "1": 8444
+      },
+      "bad": 0,
+      "groups": [
+        "head"
+      ],
+      "geometry": "7d0f6be870bbe6ee"
+    },
+    "H23 · 齐颌短发": {
+      "n": 8494,
+      "faces": 7954,
+      "weights": {
+        "1": 8494
+      },
+      "bad": 0,
+      "groups": [
+        "head"
+      ],
+      "geometry": "f73daa4ce4986a93"
+    },
+    "H24 · 短卷蓬发": {
+      "n": 19518,
+      "faces": 18320,
+      "weights": {
+        "1": 19518
+      },
+      "bad": 0,
+      "groups": [
+        "head"
+      ],
+      "geometry": "f8ecbf659409f5da"
+    }
+  },
+  "clips": {
+    "Idle": {
+      "sampled": 53,
+      "end": 52,
+      "max_change": 0.011240825057029724
+    },
+    "Walk": {
+      "sampled": 53,
+      "end": 52,
+      "max_change": 0.09002292156219482
+    },
+    "Run": {
+      "sampled": 37,
+      "end": 36,
+      "max_change": 0.2620588541030884
+    },
+    "Draw": {
+      "sampled": 22,
+      "end": 21,
+      "max_change": 1.5602777004241943
+    },
+    "Cut": {
+      "sampled": 73,
+      "end": 72,
+      "max_change": 0.541785478591919
+    },
+    "Rise": {
+      "sampled": 70,
+      "end": 69,
+      "max_change": 0.3953291177749634
+    },
+    "Thrust": {
+      "sampled": 61,
+      "end": 60,
+      "max_change": 0.5970149040222168
+    },
+    "Sweep": {
+      "sampled": 77,
+      "end": 76,
+      "max_change": 0.4445096254348755
+    },
+    "Return": {
+      "sampled": 31,
+      "end": 30,
+      "max_change": 1.1620690822601318
+    }
+  },
+  "unique": {
+    "FaceType": 6,
+    "Eyes": 12,
+    "Brows": 8,
+    "Nose": 4,
+    "Mouth": 4,
+    "Ears": 4,
+    "Hair+none": 25,
+    "Height": {
+      "92": [
+        "fb4f741bbd390a61",
+        "38a2ae38a68ae85b"
+      ],
+      "100": [
+        "782aed224ad876d7",
+        "8c7ffdf28044fecd"
+      ],
+      "108": [
+        "924739534e2d9c5b",
+        "133ad8da0775d5b2"
+      ]
+    },
+    "Build": {
+      "1": [
+        "c901bdbfb99eddda",
+        "8724ae31fb14948b"
+      ],
+      "2": [
+        "782aed224ad876d7",
+        "8c7ffdf28044fecd"
+      ],
+      "3": [
+        "4523a60db424c961",
+        "c9e348b0bc38d6fe"
+      ],
+      "4": [
+        "5f7f61bcbd3933f5",
+        "6a1cf05e4c4b485a"
+      ],
+      "5": [
+        "82d74303aca5e9a2",
+        "04f1bc1d6544eba0"
+      ]
+    },
+    "Shoulders": {
+      "-1": [
+        "02809d18b798c6da",
+        "0ff9b19b624d073e"
+      ],
+      "0": [
+        "782aed224ad876d7",
+        "8c7ffdf28044fecd"
+      ],
+      "1": [
+        "a6ad85cf3a6d0cf7",
+        "2a271ea3e222079f"
+      ]
+    },
+    "Chest": {
+      "-1": [
+        "748fcd498509f2d1",
+        "77b221fdc6d155d9"
+      ],
+      "0": [
+        "782aed224ad876d7",
+        "8c7ffdf28044fecd"
+      ],
+      "1": [
+        "66c7d4653cf00969",
+        "c97b041d9ea431d2"
+      ]
+    },
+    "Waist": {
+      "-1": [
+        "68d79e7096c744db",
+        "38bae93f65d28948"
+      ],
+      "0": [
+        "782aed224ad876d7",
+        "8c7ffdf28044fecd"
+      ],
+      "1": [
+        "fed163db4ca41ee4",
+        "e93091a0fa856cc8"
+      ]
+    },
+    "Hips": {
+      "-1": [
+        "e370438b5bf44492",
+        "0ea916b586fe30ff"
+      ],
+      "0": [
+        "782aed224ad876d7",
+        "8c7ffdf28044fecd"
+      ],
+      "1": [
+        "ed393740fc7c0117",
+        "b065d0d1de853eaa"
+      ]
+    },
+    "Arms": {
+      "-1": [
+        "baf39424b22ef19c",
+        "2b63cf37742da4ed"
+      ],
+      "0": [
+        "782aed224ad876d7",
+        "8c7ffdf28044fecd"
+      ],
+      "1": [
+        "72d788986d675d14",
+        "2be6cf26bfd8ab82"
+      ]
+    },
+    "Legs": {
+      "-1": [
+        "a83ea49786ab5cac",
+        "f4d5291b599b3e28"
+      ],
+      "0": [
+        "782aed224ad876d7",
+        "8c7ffdf28044fecd"
+      ],
+      "1": [
+        "763fc2c9a41d7996",
+        "197118c5b7748842"
+      ]
+    }
+  },
+  "file": "figure0.blend",
+  "sha256": "3021afed026fea5d6a4d48f43bcda776c5216cac1487818354e1f208c7f809b1",
+  "version": "5.3.0",
+  "expected": [
+    "RobeWhite",
+    "RobeJade",
+    "RobePlum"
+  ],
+  "rig_bones": 74,
+  "base_controls": {
+    "Face": 0,
+    "Hair": 1,
+    "Costume": 0,
+    "Trinket": 1,
+    "Sword": true,
+    "Scabbard": true,
+    "FaceType": 0,
+    "Eyes": 1,
+    "Brows": 2,
+    "Nose": 1,
+    "Mouth": 1,
+    "Ears": 1,
+    "FaceLength": 0.0,
+    "BrowWidth": 0.0,
+    "CheekWidth": 0.0,
+    "CheekFull": 0.0,
+    "JawWidth": 0.0,
+    "JawAngle": 0.0,
+    "ChinLength": 0.0,
+    "ChinRound": 0.0,
+    "ChinDepth": 0.0,
+    "EyeSpacing": 0.0,
+    "EyeHeight": 0.0,
+    "EyeLength": 0.0,
+    "EyeOpen": 0.0,
+    "EyeTilt": 0.0,
+    "LowerLid": 0.0,
+    "IrisSize": 0.0,
+    "BrowHeight": 0.0,
+    "BrowWeight": 0.0,
+    "BrowArch": 0.0,
+    "BrowSpacing": 0.0,
+    "Bridge": 0.0,
+    "NoseWing": 0.0,
+    "NoseTip": 0.0,
+    "MouthWidth": 0.0,
+    "LipWeight": 0.0,
+    "MouthCorner": 0.0,
+    "MouthHeight": 0.0,
+    "EarSize": 0.0,
+    "EarHeight": 0.0,
+    "EarFlare": 0.0,
+    "Lobe": 0.0,
+    "Build": 2,
+    "Height": 100.0,
+    "Shoulders": 0.0,
+    "Chest": 0.0,
+    "Waist": 0.0,
+    "Hips": 0.0,
+    "Arms": 0.0,
+    "Legs": 0.0
+  },
+  "missing": [
+    "RobeWind",
+    "RobeNight",
+    "RobePine",
+    "RobeHerb",
+    "RobeRain",
+    "RobeGuard",
+    "RobeFerry"
+  ],
+  "switches": 66,
+  "sliders": {
+    "FaceLength": 3,
+    "BrowWidth": 3,
+    "CheekWidth": 3,
+    "CheekFull": 3,
+    "JawWidth": 3,
+    "JawAngle": 3,
+    "ChinLength": 3,
+    "ChinRound": 3,
+    "ChinDepth": 3,
+    "EyeSpacing": 3,
+    "EyeHeight": 3,
+    "EyeLength": 3,
+    "EyeOpen": 3,
+    "EyeTilt": 3,
+    "LowerLid": 3,
+    "IrisSize": 3,
+    "BrowHeight": 3,
+    "BrowWeight": 3,
+    "BrowArch": 3,
+    "BrowSpacing": 3,
+    "Bridge": 3,
+    "NoseWing": 3,
+    "NoseTip": 3,
+    "MouthWidth": 3,
+    "LipWeight": 3,
+    "MouthCorner": 3,
+    "MouthHeight": 3,
+    "EarSize": 3,
+    "EarHeight": 3,
+    "EarFlare": 3,
+    "Lobe": 3
+  },
+  "max_attachment": {
+    "sheath": [
+      1.1175870895385742e-06,
+      "Run",
+      36
+    ],
+    "hand_R": [
+      7.711350917816162e-07,
+      "Rise",
+      50
+    ]
+  },
+  "joins": {
+    "Idle-Idle": 0.0,
+    "Run-Run": 0.0,
+    "Walk-Walk": 1.1511679851817761e-17,
+    "Idle-Draw": 0.0,
+    "Return-Idle": 0.0,
+    "Draw-Cut": 0.0,
+    "Draw-Rise": 0.0,
+    "Draw-Thrust": 0.0,
+    "Draw-Sweep": 0.0,
+    "Cut-Return": 0.0,
+    "Rise-Return": 0.0,
+    "Thrust-Return": 0.0,
+    "Sweep-Return": 0.0
+  },
+  "bad_drivers": [],
+  "reopen": {
+    "settings": {
+      "Face": 1,
+      "Costume": 2,
+      "Sword": false,
+      "Scabbard": true,
+      "Trinket": 2,
+      "FaceType": 6,
+      "Hair": 24,
+      "Eyes": 12,
+      "EyeHeight": -0.5,
+      "Height": 92,
+      "Build": 5
+    },
+    "visible": {
+      "Body": "073f5bf9540ff379",
+      "H24 · 短卷蓬发": "0d970c30329f3d9d",
+      "Portrait": "0cb23b54e05a6d42",
+      "RobePlum": "fc78d9158e6123c3",
+      "Sachet": "4682786d7fa493da",
+      "Scabbard": "1a8aa474a8e91df0"
+    }
+  },
+  "seconds": 1.61
+}

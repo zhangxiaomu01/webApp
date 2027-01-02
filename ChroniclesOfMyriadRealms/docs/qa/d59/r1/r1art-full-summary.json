@@ -1,0 +1,113 @@
+{
+  "raw": "r1art-full.csv",
+  "sha256": "9e0eac745736ee85899c115b43bc9dc7909d6a9b82f44cffff0006a7ba946f4e",
+  "rows": 2390,
+  "source": [
+    "5d9acde68ef4decb1fcab5173c83cc54c733c4de9a2057a459a291940e369719"
+  ],
+  "unique": 2390,
+  "breakdown": {
+    "action": {
+      "Fit": 5,
+      "Idle": 265,
+      "Walk": 265,
+      "Run": 185,
+      "Draw": 110,
+      "Cut": 365,
+      "Rise": 350,
+      "Thrust": 305,
+      "Sweep": 385,
+      "Return": 155
+    },
+    "size": {
+      "standard": 2390
+    }
+  },
+  "positive_rows": {
+    "torsoHits": 2390,
+    "armHits": 1135,
+    "shinHits": 1434,
+    "neckHits": 2390,
+    "otherHits": 2390,
+    "torsoExposed": 0,
+    "armExposed": 2,
+    "swordHits": 1293,
+    "bladeHits": 94,
+    "bladeBody": 0
+  },
+  "idle_walk_run_positive": {
+    "torsoHits": 715,
+    "armHits": 286,
+    "shinHits": 429,
+    "neckHits": 715,
+    "otherHits": 715,
+    "armExposed": 0,
+    "swordHits": 107,
+    "bladeHits": 74
+  },
+  "peak_columns": [
+    "value",
+    "size",
+    "robe",
+    "action",
+    "frame"
+  ],
+  "peak_rows": {
+    "torsoHits": [
+      916.0,
+      "standard",
+      "RobePine",
+      "Run",
+      "6"
+    ],
+    "neckHits": [
+      177.0,
+      "standard",
+      "RobePine",
+      "Cut",
+      "37"
+    ],
+    "otherHits": [
+      2289.0,
+      "standard",
+      "RobePine",
+      "Sweep",
+      "57"
+    ],
+    "swordHits": [
+      372.0,
+      "standard",
+      "RobeNight",
+      "Return",
+      "10"
+    ],
+    "bladeHits": [
+      168.0,
+      "standard",
+      "RobePine",
+      "Fit",
+      "0"
+    ],
+    "armHits": [
+      152.0,
+      "standard",
+      "RobePine",
+      "Draw",
+      "7"
+    ],
+    "armExposed": [
+      1.0,
+      "standard",
+      "RobeWhite",
+      "Return",
+      "16"
+    ],
+    "shinHits": [
+      185.0,
+      "standard",
+      "RobeJade",
+      "Fit",
+      "0"
+    ]
+  }
+}

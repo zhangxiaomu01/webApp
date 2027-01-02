@@ -1,0 +1,126 @@
+{
+  "raw": "r1eng.csv",
+  "sha256": "1a86f677632f20bcc574e1ee32a07a4bfea11d6fb1d64a061381e2d825eee902",
+  "rows": 750,
+  "source": [
+    "ae899b6c25b8f3b3fa8da688ae7255ba153a3a2e9a7945733b9774e1c0147263"
+  ],
+  "unique": 750,
+  "breakdown": {
+    "action": {
+      "Fit": 30,
+      "Idle": 30,
+      "Walk": 60,
+      "Run": 90,
+      "Draw": 90,
+      "Cut": 90,
+      "Rise": 90,
+      "Thrust": 120,
+      "Sweep": 90,
+      "Return": 60
+    },
+    "size": {
+      "short": 125,
+      "tall": 125,
+      "short_m": 125,
+      "tall_f": 125,
+      "wide": 125,
+      "thin": 125
+    }
+  },
+  "positive_rows": {
+    "torsoHits": 750,
+    "armHits": 430,
+    "shinHits": 450,
+    "neckHits": 750,
+    "otherHits": 746,
+    "torsoExposed": 2,
+    "armExposed": 3,
+    "swordHits": 497,
+    "bladeHits": 77,
+    "bladeBody": 0
+  },
+  "idle_walk_run_positive": {
+    "torsoHits": 180,
+    "armHits": 72,
+    "shinHits": 108,
+    "neckHits": 180,
+    "otherHits": 180,
+    "torsoExposed": 0,
+    "armExposed": 0,
+    "swordHits": 61,
+    "bladeHits": 35
+  },
+  "peak_columns": [
+    "value",
+    "size",
+    "robe",
+    "action",
+    "frame"
+  ],
+  "peak_rows": {
+    "torsoHits": [
+      924.0,
+      "wide",
+      "RobePine",
+      "Run",
+      "7"
+    ],
+    "neckHits": [
+      178.0,
+      "wide",
+      "RobePine",
+      "Thrust",
+      "27"
+    ],
+    "otherHits": [
+      1973.0,
+      "wide",
+      "RobePine",
+      "Draw",
+      "7"
+    ],
+    "swordHits": [
+      425.0,
+      "wide",
+      "RobePine",
+      "Fit",
+      "0"
+    ],
+    "bladeHits": [
+      376.0,
+      "wide",
+      "RobePine",
+      "Fit",
+      "0"
+    ],
+    "armHits": [
+      135.0,
+      "short",
+      "RobePine",
+      "Draw",
+      "7"
+    ],
+    "shinHits": [
+      185.0,
+      "short",
+      "RobeJade",
+      "Fit",
+      "0"
+    ],
+    "torsoExposed": [
+      1.0,
+      "thin",
+      "RobeWhite",
+      "Rise",
+      "37"
+    ],
+    "armExposed": [
+      2.0,
+      "thin",
+      "RobeWhite",
+      "Sweep",
+      "39"
+    ]
+  }
+}

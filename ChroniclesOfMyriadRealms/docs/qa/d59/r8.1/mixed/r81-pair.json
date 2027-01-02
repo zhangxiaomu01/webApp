@@ -1,0 +1,73 @@
+{
+ "sha256": "79b8eeb52e89f2dbdf571640afaa1894fe13e804808f9b6e45ab6da56af53f96",
+ "cases": [
+  {
+   "seed": "119105",
+   "base": {
+    "Face": 1,
+    "FaceType": 2,
+    "Eyes": 6,
+    "Brows": 1,
+    "Nose": 1,
+    "Ears": 4,
+    "Mouth": 1,
+    "Hair": 21,
+    "Build": 5,
+    "Trinket": 1,
+    "Costume": 8
+   },
+   "geometry": "14142a7deb9dd193f981661fd40bf0cfa53fe8886b31360400a679dca405bcda"
+  },
+  {
+   "seed": "119605",
+   "base": {
+    "Face": 1,
+    "FaceType": 2,
+    "Eyes": 6,
+    "Brows": 1,
+    "Nose": 1,
+    "Ears": 4,
+    "Mouth": 1,
+    "Hair": 21,
+    "Build": 5,
+    "Trinket": 1,
+    "Costume": 8
+   },
+   "geometry": "14142a7deb9dd193f981661fd40bf0cfa53fe8886b31360400a679dca405bcda"
+  },
+  {
+   "seed": "119605",
+   "base": {
+    "Face": 1,
+    "FaceType": 2,
+    "Eyes": 6,
+    "Brows": 1,
+    "Nose": 1,
+    "Ears": 4,
+    "Mouth": 1,
+    "Hair": 21,
+    "Build": 5,
+    "Trinket": 1,
+    "Costume": 8
+   },
+   "geometry": "14142a7deb9dd193f981661fd40bf0cfa53fe8886b31360400a679dca405bcda"
+  },
+  {
+   "seed": "119105",
+   "base": {
+    "Face": 1,
+    "FaceType": 2,
+    "Eyes": 6,
+    "Brows": 1,
+    "Nose": 1,
+    "Ears": 4,
+    "Mouth": 1,
+    "Hair": 21,
+    "Build": 5,
+    "Trinket": 1,
+    "Costume": 8
+   },
+   "geometry": "14142a7deb9dd193f981661fd40bf0cfa53fe8886b31360400a679dca405bcda"
+  }
+ ]
+}

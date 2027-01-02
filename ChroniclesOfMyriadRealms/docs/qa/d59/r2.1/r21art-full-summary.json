@@ -1,0 +1,121 @@
+{
+  "raw": "r21art-full.csv",
+  "sha256": "ed52b127af11e064b4da0bc00a9b08fe15182f02f00f86c20be8e9b3e3d27da6",
+  "rows": 4780,
+  "source": [
+    "f8bc5df8df2b5996586099df665a2e1a591367385c2c4335292cc79081b985dc"
+  ],
+  "unique": 4780,
+  "breakdown": {
+    "action": {
+      "Fit": 10,
+      "Idle": 530,
+      "Walk": 530,
+      "Run": 370,
+      "Draw": 220,
+      "Cut": 730,
+      "Rise": 700,
+      "Thrust": 610,
+      "Sweep": 770,
+      "Return": 310
+    },
+    "size": {
+      "standard": 4780
+    }
+  },
+  "positive_rows": {
+    "torsoHits": 4780,
+    "armHits": 3525,
+    "shinHits": 3824,
+    "neckHits": 4780,
+    "otherHits": 4780,
+    "torsoExposed": 276,
+    "armExposed": 5,
+    "swordHits": 3280,
+    "bladeHits": 428,
+    "bladeBody": 0
+  },
+  "idle_walk_run_positive": {
+    "torsoHits": 1430,
+    "armHits": 1001,
+    "shinHits": 1144,
+    "neckHits": 1430,
+    "otherHits": 1430,
+    "torsoExposed": 20,
+    "armExposed": 0,
+    "swordHits": 479,
+    "bladeHits": 359
+  },
+  "peak_columns": [
+    "value",
+    "size",
+    "robe",
+    "action",
+    "frame"
+  ],
+  "peak_rows": {
+    "torsoHits": [
+      916.0,
+      "standard",
+      "RobePine",
+      "Run",
+      "6"
+    ],
+    "neckHits": [
+      235.0,
+      "standard",
+      "RobeWind",
+      "Cut",
+      "37"
+    ],
+    "otherHits": [
+      3245.0,
+      "standard",
+      "RobeFerry",
+      "Return",
+      "10"
+    ],
+    "swordHits": [
+      491.0,
+      "standard",
+      "RobeGuard",
+      "Draw",
+      "13"
+    ],
+    "bladeHits": [
+      158.0,
+      "standard",
+      "RobeFerry",
+      "Walk",
+      "1"
+    ],
+    "armHits": [
+      154.0,
+      "standard",
+      "RobeHerb",
+      "Draw",
+      "7"
+    ],
+    "armExposed": [
+      1.0,
+      "standard",
+      "RobeWhite",
+      "Return",
+      "16"
+    ],
+    "shinHits": [
+      185.0,
+      "standard",
+      "RobeJade",
+      "Fit",
+      "0"
+    ],
+    "torsoExposed": [
+      5.0,
+      "standard",
+      "RobeFerry",
+      "Cut",
+      "19"
+    ]
+  }
+}

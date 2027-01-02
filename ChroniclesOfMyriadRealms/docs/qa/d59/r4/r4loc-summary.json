@@ -1,0 +1,106 @@
+{
+  "raw": "r4loc.csv",
+  "sha256": "e96baf4be14c17300118d2a40e2469d30285d991a57f63b70be1ebfb106d81d1",
+  "rows": 8,
+  "source": [
+    "43b3705066dd3ac96737ed313e766af2284d9d1da65ba75f9f4005abf47b02db"
+  ],
+  "unique": 8,
+  "breakdown": {
+    "action": {
+      "Rise": 4,
+      "Return": 4
+    },
+    "size": {
+      "short": 4,
+      "wide": 4
+    }
+  },
+  "positive_rows": {
+    "torsoHits": 8,
+    "armHits": 4,
+    "shinHits": 0,
+    "neckHits": 8,
+    "otherHits": 8,
+    "torsoExposed": 2,
+    "armExposed": 2,
+    "swordHits": 6,
+    "bladeHits": 1,
+    "bladeBody": 0
+  },
+  "idle_walk_run_positive": {
+    "torsoHits": 0,
+    "armHits": 0,
+    "neckHits": 0,
+    "otherHits": 0,
+    "torsoExposed": 0,
+    "armExposed": 0,
+    "swordHits": 0,
+    "bladeHits": 0
+  },
+  "peak_columns": [
+    "value",
+    "size",
+    "robe",
+    "action",
+    "frame"
+  ],
+  "peak_rows": {
+    "torsoHits": [
+      674.0,
+      "wide",
+      "RobePlum",
+      "Return",
+      "24"
+    ],
+    "neckHits": [
+      110.0,
+      "short",
+      "RobeWhite",
+      "Rise",
+      "41"
+    ],
+    "otherHits": [
+      310.0,
+      "short",
+      "RobePlum",
+      "Return",
+      "24"
+    ],
+    "torsoExposed": [
+      3.0,
+      "short",
+      "RobeWhite",
+      "Rise",
+      "41"
+    ],
+    "swordHits": [
+      87.0,
+      "wide",
+      "RobePlum",
+      "Return",
+      "24"
+    ],
+    "armHits": [
+      20.0,
+      "wide",
+      "RobePlum",
+      "Return",
+      "24"
+    ],
+    "armExposed": [
+      2.0,
+      "wide",
+      "RobeWhite",
+      "Return",
+      "24"
+    ],
+    "bladeHits": [
+      23.0,
+      "wide",
+      "RobePlum",
+      "Return",
+      "24"
+    ]
+  }
+}

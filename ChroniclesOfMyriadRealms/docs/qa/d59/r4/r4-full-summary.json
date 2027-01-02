@@ -1,0 +1,126 @@
+{
+  "raw": "r4-full.csv",
+  "sha256": "2daf140990206b5883a4db2663dd1bf5db203de319b7ea8394626d4ffaf00d8a",
+  "rows": 28680,
+  "source": [
+    "43b3705066dd3ac96737ed313e766af2284d9d1da65ba75f9f4005abf47b02db"
+  ],
+  "unique": 28680,
+  "breakdown": {
+    "action": {
+      "Fit": 60,
+      "Idle": 3180,
+      "Walk": 3180,
+      "Run": 2220,
+      "Draw": 1320,
+      "Cut": 4380,
+      "Rise": 4200,
+      "Thrust": 3660,
+      "Sweep": 4620,
+      "Return": 1860
+    },
+    "size": {
+      "standard": 4780,
+      "male": 4780,
+      "short": 4780,
+      "tall": 4780,
+      "wide": 4780,
+      "thin": 4780
+    }
+  },
+  "positive_rows": {
+    "torsoHits": 28680,
+    "armHits": 21185,
+    "shinHits": 22952,
+    "neckHits": 28680,
+    "otherHits": 28624,
+    "torsoExposed": 55,
+    "armExposed": 87,
+    "swordHits": 20318,
+    "bladeHits": 3096,
+    "bladeBody": 0
+  },
+  "idle_walk_run_positive": {
+    "torsoHits": 8580,
+    "armHits": 6006,
+    "shinHits": 6872,
+    "neckHits": 8580,
+    "otherHits": 8576,
+    "torsoExposed": 0,
+    "armExposed": 26,
+    "swordHits": 3325,
+    "bladeHits": 2632
+  },
+  "peak_columns": [
+    "value",
+    "size",
+    "robe",
+    "action",
+    "frame"
+  ],
+  "peak_rows": {
+    "torsoHits": [
+      917.0,
+      "wide",
+      "RobePine",
+      "Run",
+      "7"
+    ],
+    "neckHits": [
+      240.0,
+      "thin",
+      "RobePine",
+      "Sweep",
+      "41"
+    ],
+    "otherHits": [
+      3099.0,
+      "thin",
+      "RobeHerb",
+      "Draw",
+      "14"
+    ],
+    "swordHits": [
+      696.0,
+      "wide",
+      "RobeGuard",
+      "Return",
+      "18"
+    ],
+    "bladeHits": [
+      291.0,
+      "wide",
+      "RobeHerb",
+      "Walk",
+      "20"
+    ],
+    "armHits": [
+      161.0,
+      "short",
+      "RobeRain",
+      "Draw",
+      "7"
+    ],
+    "armExposed": [
+      2.0,
+      "wide",
+      "RobeWhite",
+      "Return",
+      "24"
+    ],
+    "shinHits": [
+      185.0,
+      "standard",
+      "RobeJade",
+      "Fit",
+      "0"
+    ],
+    "torsoExposed": [
+      3.0,
+      "short",
+      "RobeWhite",
+      "Rise",
+      "41"
+    ]
+  }
+}

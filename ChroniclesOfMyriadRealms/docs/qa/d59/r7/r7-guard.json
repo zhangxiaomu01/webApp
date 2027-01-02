@@ -1,0 +1,320 @@
+{
+  "source": "787c3ed24c703d54ba6fb1d5a51c2c5d9a89e7fed3916b3b578f45c4610ec7b6",
+  "regions": {
+    "Llower": 176,
+    "Lupper": 176,
+    "Lseam": 132,
+    "Lsleeve": 160,
+    "Rlower": 176,
+    "Rupper": 176,
+    "Rseam": 132,
+    "Rsleeve": 160
+  },
+  "poses": 2868,
+  "groups": {
+    "standard": {
+      "poses": 478,
+      "hit_poses": 0,
+      "actions": {},
+      "counts": {},
+      "peak": {},
+      "samples": {
+        "Idle0": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Run26": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Cut19": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Sweep39": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        }
+      }
+    },
+    "male": {
+      "poses": 478,
+      "hit_poses": 0,
+      "actions": {},
+      "counts": {},
+      "peak": {},
+      "samples": {
+        "Idle0": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Run26": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Cut19": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Sweep39": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        }
+      }
+    },
+    "short": {
+      "poses": 478,
+      "hit_poses": 0,
+      "actions": {},
+      "counts": {},
+      "peak": {},
+      "samples": {
+        "Idle0": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Run26": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Cut19": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Sweep39": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        }
+      }
+    },
+    "tall": {
+      "poses": 478,
+      "hit_poses": 0,
+      "actions": {},
+      "counts": {},
+      "peak": {},
+      "samples": {
+        "Idle0": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Run26": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Cut19": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Sweep39": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        }
+      }
+    },
+    "wide": {
+      "poses": 478,
+      "hit_poses": 1,
+      "actions": {
+        "Sweep": 1
+      },
+      "counts": {
+        "Rlower-sleeve": 1
+      },
+      "peak": {
+        "Rlower-sleeve": [
+          2,
+          "Sweep",
+          22
+        ]
+      },
+      "samples": {
+        "Idle0": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Run26": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Cut19": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Sweep39": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        }
+      }
+    },
+    "thin": {
+      "poses": 478,
+      "hit_poses": 0,
+      "actions": {},
+      "counts": {},
+      "peak": {},
+      "samples": {
+        "Idle0": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Run26": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Cut19": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Sweep39": {
+          "Llower-sleeve": 0,
+          "Llower-seam": 0,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 0,
+          "Rlower-seam": 0,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        }
+      }
+    }
+  }
+}

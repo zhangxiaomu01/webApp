@@ -1,0 +1,86 @@
+{
+ "sha256": "787c3ed24c703d54ba6fb1d5a51c2c5d9a89e7fed3916b3b578f45c4610ec7b6",
+ "errors": [],
+ "combinations": 450,
+ "per_style": {
+  "4": 9,
+  "13": 9,
+  "15": 9
+ },
+ "restore": [
+  [
+   0,
+   true,
+   [
+    "Hat"
+   ]
+  ],
+  [
+   22,
+   false,
+   [
+    "H22 · 短碎发"
+   ]
+  ],
+  [
+   15,
+   false,
+   [
+    "H15 · 双环髻",
+    "HairDetail · H15 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  ],
+  [
+   15,
+   true,
+   [
+    "H08 · 低马尾",
+    "Hat"
+   ]
+  ],
+  [
+   4,
+   false,
+   [
+    "H04 · 半束高髻",
+    "HairDetail · H04 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  ],
+  [
+   13,
+   false,
+   [
+    "H13 · 道髻",
+    "HairDetail · H13 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  ]
+ ],
+ "tint": {
+  "4": {
+   "base": 6,
+   "Fringe": 6,
+   "Hairpin": 1
+  },
+  "13": {
+   "base": 6,
+   "Fringe": 6,
+   "Hairpin": 1
+  },
+  "15": {
+   "base": 6,
+   "Fringe": 6,
+   "Hairpin": 1
+  }
+ },
+ "operators": 64,
+ "styles": [
+  4,
+  13,
+  15
+ ],
+ "restored_at_save": true,
+ "restored_on_load": true
+}

@@ -1,0 +1,128 @@
+{
+  "suite": "faces",
+  "source": "43b3705066dd3ac96737ed313e766af2284d9d1da65ba75f9f4005abf47b02db",
+  "rows": 252,
+  "seconds": 1.09,
+  "sha256": "9535b35f9a948a4a5619ac622e746e13036298bd5ab02a874ae94a718d308af6",
+  "sizes": {
+    "standard": [
+      0,
+      100,
+      2,
+      0
+    ],
+    "male": [
+      1,
+      100,
+      2,
+      0
+    ],
+    "short": [
+      0,
+      92,
+      4,
+      0
+    ],
+    "tall": [
+      1,
+      108,
+      1,
+      0
+    ],
+    "wide": [
+      1,
+      92,
+      5,
+      1
+    ],
+    "thin": [
+      0,
+      108,
+      1,
+      -1
+    ]
+  },
+  "axes": [
+    "Shoulders",
+    "Chest",
+    "Waist",
+    "Hips",
+    "Arms",
+    "Legs"
+  ],
+  "cosmetics": [
+    "CheekFull",
+    "CheekWidth",
+    "JawWidth",
+    "JawAngle",
+    "ChinLength",
+    "ChinDepth",
+    "ChinRound"
+  ],
+  "critical": [
+    [
+      "Idle",
+      0
+    ],
+    [
+      "Walk",
+      13
+    ],
+    [
+      "Run",
+      7
+    ],
+    [
+      "Run",
+      26
+    ],
+    [
+      "Draw",
+      10
+    ],
+    [
+      "Draw",
+      15
+    ],
+    [
+      "Cut",
+      13
+    ],
+    [
+      "Cut",
+      19
+    ],
+    [
+      "Cut",
+      27
+    ],
+    [
+      "Rise",
+      37
+    ],
+    [
+      "Rise",
+      48
+    ],
+    [
+      "Thrust",
+      5
+    ],
+    [
+      "Thrust",
+      27
+    ],
+    [
+      "Sweep",
+      26
+    ],
+    [
+      "Sweep",
+      39
+    ],
+    [
+      "Return",
+      10
+    ]
+  ]
+}

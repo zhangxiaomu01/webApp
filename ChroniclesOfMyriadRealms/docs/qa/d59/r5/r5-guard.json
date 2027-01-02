@@ -1,0 +1,598 @@
+{
+  "source": "8652738ac654b3a79d9572d7c2b506d64b73f7adcba13ee4d488701c1b983262",
+  "regions": {
+    "Llower": 176,
+    "Lupper": 176,
+    "Lseam": 132,
+    "Lsleeve": 160,
+    "Rlower": 176,
+    "Rupper": 176,
+    "Rseam": 132,
+    "Rsleeve": 160
+  },
+  "poses": 2868,
+  "groups": {
+    "standard": {
+      "poses": 478,
+      "hit_poses": 478,
+      "actions": {
+        "Fit": 1,
+        "Idle": 53,
+        "Walk": 53,
+        "Run": 37,
+        "Draw": 22,
+        "Cut": 73,
+        "Rise": 70,
+        "Thrust": 61,
+        "Sweep": 77,
+        "Return": 31
+      },
+      "counts": {
+        "Llower-sleeve": 478,
+        "Llower-seam": 478,
+        "Rlower-sleeve": 478,
+        "Rlower-seam": 478,
+        "Rupper-sleeve": 20,
+        "Rupper-seam": 3,
+        "Lupper-sleeve": 10
+      },
+      "peak": {
+        "Llower-sleeve": [
+          58,
+          "Sweep",
+          43
+        ],
+        "Llower-seam": [
+          48,
+          "Sweep",
+          40
+        ],
+        "Rlower-sleeve": [
+          57,
+          "Cut",
+          19
+        ],
+        "Rlower-seam": [
+          65,
+          "Cut",
+          19
+        ],
+        "Rupper-sleeve": [
+          26,
+          "Cut",
+          20
+        ],
+        "Rupper-seam": [
+          6,
+          "Cut",
+          19
+        ],
+        "Lupper-sleeve": [
+          6,
+          "Sweep",
+          47
+        ]
+      },
+      "samples": {
+        "Idle0": {
+          "Llower-sleeve": 29,
+          "Llower-seam": 39,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 29,
+          "Rlower-seam": 39,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Run26": {
+          "Llower-sleeve": 29,
+          "Llower-seam": 39,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 28,
+          "Rlower-seam": 37,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Cut19": {
+          "Llower-sleeve": 35,
+          "Llower-seam": 37,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 57,
+          "Rlower-seam": 65,
+          "Rupper-sleeve": 25,
+          "Rupper-seam": 6
+        },
+        "Sweep39": {
+          "Llower-sleeve": 54,
+          "Llower-seam": 40,
+          "Lupper-sleeve": 4,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 53,
+          "Rlower-seam": 40,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        }
+      }
+    },
+    "male": {
+      "poses": 478,
+      "hit_poses": 478,
+      "actions": {
+        "Fit": 1,
+        "Idle": 53,
+        "Walk": 53,
+        "Run": 37,
+        "Draw": 22,
+        "Cut": 73,
+        "Rise": 70,
+        "Thrust": 61,
+        "Sweep": 77,
+        "Return": 31
+      },
+      "counts": {
+        "Llower-sleeve": 478,
+        "Llower-seam": 478,
+        "Rlower-sleeve": 478,
+        "Rlower-seam": 478,
+        "Rupper-sleeve": 20,
+        "Rupper-seam": 3,
+        "Lupper-sleeve": 10
+      },
+      "peak": {
+        "Llower-sleeve": [
+          58,
+          "Sweep",
+          43
+        ],
+        "Llower-seam": [
+          48,
+          "Sweep",
+          40
+        ],
+        "Rlower-sleeve": [
+          57,
+          "Cut",
+          19
+        ],
+        "Rlower-seam": [
+          65,
+          "Cut",
+          19
+        ],
+        "Rupper-sleeve": [
+          26,
+          "Cut",
+          20
+        ],
+        "Rupper-seam": [
+          6,
+          "Cut",
+          19
+        ],
+        "Lupper-sleeve": [
+          6,
+          "Sweep",
+          47
+        ]
+      },
+      "samples": {
+        "Idle0": {
+          "Llower-sleeve": 29,
+          "Llower-seam": 39,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 29,
+          "Rlower-seam": 39,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Run26": {
+          "Llower-sleeve": 29,
+          "Llower-seam": 39,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 28,
+          "Rlower-seam": 37,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Cut19": {
+          "Llower-sleeve": 35,
+          "Llower-seam": 37,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 57,
+          "Rlower-seam": 65,
+          "Rupper-sleeve": 25,
+          "Rupper-seam": 6
+        },
+        "Sweep39": {
+          "Llower-sleeve": 54,
+          "Llower-seam": 40,
+          "Lupper-sleeve": 4,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 53,
+          "Rlower-seam": 40,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        }
+      }
+    },
+    "short": {
+      "poses": 478,
+      "hit_poses": 478,
+      "actions": {
+        "Fit": 1,
+        "Idle": 53,
+        "Walk": 53,
+        "Run": 37,
+        "Draw": 22,
+        "Cut": 73,
+        "Rise": 70,
+        "Thrust": 61,
+        "Sweep": 77,
+        "Return": 31
+      },
+      "counts": {
+        "Llower-sleeve": 478,
+        "Llower-seam": 478,
+        "Rlower-sleeve": 478,
+        "Rlower-seam": 478,
+        "Rupper-sleeve": 27,
+        "Lupper-sleeve": 16
+      },
+      "peak": {
+        "Llower-sleeve": [
+          55,
+          "Sweep",
+          49
+        ],
+        "Llower-seam": [
+          42,
+          "Sweep",
+          37
+        ],
+        "Rlower-sleeve": [
+          58,
+          "Cut",
+          28
+        ],
+        "Rlower-seam": [
+          50,
+          "Sweep",
+          20
+        ],
+        "Rupper-sleeve": [
+          25,
+          "Cut",
+          20
+        ],
+        "Lupper-sleeve": [
+          11,
+          "Sweep",
+          40
+        ]
+      },
+      "samples": {
+        "Idle0": {
+          "Llower-sleeve": 31,
+          "Llower-seam": 39,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 31,
+          "Rlower-seam": 39,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Run26": {
+          "Llower-sleeve": 29,
+          "Llower-seam": 39,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 30,
+          "Rlower-seam": 37,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Cut19": {
+          "Llower-sleeve": 38,
+          "Llower-seam": 39,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 50,
+          "Rlower-seam": 47,
+          "Rupper-sleeve": 23,
+          "Rupper-seam": 0
+        },
+        "Sweep39": {
+          "Llower-sleeve": 46,
+          "Llower-seam": 42,
+          "Lupper-sleeve": 9,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 54,
+          "Rlower-seam": 41,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        }
+      }
+    },
+    "tall": {
+      "poses": 478,
+      "hit_poses": 478,
+      "actions": {
+        "Fit": 1,
+        "Idle": 53,
+        "Walk": 53,
+        "Run": 37,
+        "Draw": 22,
+        "Cut": 73,
+        "Rise": 70,
+        "Thrust": 61,
+        "Sweep": 77,
+        "Return": 31
+      },
+      "counts": {
+        "Llower-sleeve": 478,
+        "Llower-seam": 478,
+        "Rlower-sleeve": 478,
+        "Rlower-seam": 478,
+        "Rupper-sleeve": 15
+      },
+      "peak": {
+        "Llower-sleeve": [
+          54,
+          "Sweep",
+          47
+        ],
+        "Llower-seam": [
+          55,
+          "Sweep",
+          40
+        ],
+        "Rlower-sleeve": [
+          67,
+          "Cut",
+          23
+        ],
+        "Rlower-seam": [
+          73,
+          "Cut",
+          19
+        ],
+        "Rupper-sleeve": [
+          21,
+          "Cut",
+          22
+        ]
+      },
+      "samples": {
+        "Idle0": {
+          "Llower-sleeve": 31,
+          "Llower-seam": 39,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 31,
+          "Rlower-seam": 39,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Run26": {
+          "Llower-sleeve": 31,
+          "Llower-seam": 39,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 31,
+          "Rlower-seam": 37,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Cut19": {
+          "Llower-sleeve": 31,
+          "Llower-seam": 37,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 63,
+          "Rlower-seam": 73,
+          "Rupper-sleeve": 18,
+          "Rupper-seam": 0
+        },
+        "Sweep39": {
+          "Llower-sleeve": 51,
+          "Llower-seam": 51,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 47,
+          "Rlower-seam": 40,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        }
+      }
+    },
+    "wide": {
+      "poses": 478,
+      "hit_poses": 478,
+      "actions": {
+        "Fit": 1,
+        "Idle": 53,
+        "Walk": 53,
+        "Run": 37,
+        "Draw": 22,
+        "Cut": 73,
+        "Rise": 70,
+        "Thrust": 61,
+        "Sweep": 77,
+        "Return": 31
+      },
+      "counts": {
+        "Llower-sleeve": 478,
+        "Llower-seam": 478,
+        "Rlower-sleeve": 478,
+        "Rlower-seam": 478,
+        "Rupper-sleeve": 30,
+        "Lupper-sleeve": 16
+      },
+      "peak": {
+        "Llower-sleeve": [
+          55,
+          "Sweep",
+          50
+        ],
+        "Llower-seam": [
+          46,
+          "Sweep",
+          41
+        ],
+        "Rlower-sleeve": [
+          60,
+          "Cut",
+          29
+        ],
+        "Rlower-seam": [
+          52,
+          "Sweep",
+          21
+        ],
+        "Rupper-sleeve": [
+          27,
+          "Cut",
+          20
+        ],
+        "Lupper-sleeve": [
+          11,
+          "Sweep",
+          40
+        ]
+      },
+      "samples": {
+        "Idle0": {
+          "Llower-sleeve": 31,
+          "Llower-seam": 39,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 33,
+          "Rlower-seam": 39,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Run26": {
+          "Llower-sleeve": 31,
+          "Llower-seam": 39,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 30,
+          "Rlower-seam": 37,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Cut19": {
+          "Llower-sleeve": 38,
+          "Llower-seam": 39,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 49,
+          "Rlower-seam": 49,
+          "Rupper-sleeve": 25,
+          "Rupper-seam": 0
+        },
+        "Sweep39": {
+          "Llower-sleeve": 45,
+          "Llower-seam": 42,
+          "Lupper-sleeve": 9,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 54,
+          "Rlower-seam": 41,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        }
+      }
+    },
+    "thin": {
+      "poses": 478,
+      "hit_poses": 478,
+      "actions": {
+        "Fit": 1,
+        "Idle": 53,
+        "Walk": 53,
+        "Run": 37,
+        "Draw": 22,
+        "Cut": 73,
+        "Rise": 70,
+        "Thrust": 61,
+        "Sweep": 77,
+        "Return": 31
+      },
+      "counts": {
+        "Llower-sleeve": 478,
+        "Llower-seam": 478,
+        "Rlower-sleeve": 478,
+        "Rlower-seam": 478
+      },
+      "peak": {
+        "Llower-sleeve": [
+          46,
+          "Rise",
+          13
+        ],
+        "Llower-seam": [
+          55,
+          "Sweep",
+          40
+        ],
+        "Rlower-sleeve": [
+          62,
+          "Cut",
+          19
+        ],
+        "Rlower-seam": [
+          75,
+          "Cut",
+          20
+        ]
+      },
+      "samples": {
+        "Idle0": {
+          "Llower-sleeve": 31,
+          "Llower-seam": 39,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 31,
+          "Rlower-seam": 39,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Run26": {
+          "Llower-sleeve": 31,
+          "Llower-seam": 39,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 31,
+          "Rlower-seam": 39,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Cut19": {
+          "Llower-sleeve": 29,
+          "Llower-seam": 39,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 62,
+          "Rlower-seam": 73,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        },
+        "Sweep39": {
+          "Llower-sleeve": 36,
+          "Llower-seam": 51,
+          "Lupper-sleeve": 0,
+          "Lupper-seam": 0,
+          "Rlower-sleeve": 47,
+          "Rlower-seam": 40,
+          "Rupper-sleeve": 0,
+          "Rupper-seam": 0
+        }
+      }
+    }
+  }
+}

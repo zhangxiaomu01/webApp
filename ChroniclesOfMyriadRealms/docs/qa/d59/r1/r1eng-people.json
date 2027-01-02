@@ -1,0 +1,363 @@
+{
+  "file": "r1eng.blend",
+  "sha256": "ae899b6c25b8f3b3fa8da688ae7255ba153a3a2e9a7945733b9774e1c0147263",
+  "blender": "5.3.0",
+  "poses": {
+    "F1": {
+      "controls": {
+        "Costume": 0,
+        "Trinket": 1,
+        "Sword": true,
+        "Scabbard": true,
+        "Face": 0,
+        "Hair": 1
+      },
+      "vertices": 33292,
+      "size": [
+        1.498874,
+        1.493498,
+        3.974997
+      ],
+      "parts": {
+        "Body": [
+          4194,
+          "1e33395774dc6e97"
+        ],
+        "FaceF": [
+          4274,
+          "d461c4e4b2608e89"
+        ],
+        "HairLong": [
+          13672,
+          "cc8f04c6b09ff5bb"
+        ],
+        "Pendant": [
+          1366,
+          "f6e033dcaafafe5c"
+        ],
+        "RobeWhite": [
+          8828,
+          "00f5d80ecef4e350"
+        ],
+        "Scabbard": [
+          212,
+          "e790dad25689c415"
+        ],
+        "Sword": [
+          746,
+          "6cbc4a820a0c9ee2"
+        ]
+      },
+      "same_bones": true,
+      "max_bone_matrix_delta": 0.0,
+      "old_to_new": [
+        0,
+        0.0,
+        0.0
+      ],
+      "new_to_old": [
+        0,
+        0.0,
+        0.0
+      ]
+    },
+    "F2": {
+      "controls": {
+        "Costume": 1,
+        "Trinket": 1,
+        "Sword": true,
+        "Scabbard": true,
+        "Face": 0,
+        "Hair": 1
+      },
+      "vertices": 32476,
+      "size": [
+        1.409488,
+        1.377727,
+        3.974997
+      ],
+      "parts": {
+        "Body": [
+          4194,
+          "1e33395774dc6e97"
+        ],
+        "FaceF": [
+          4274,
+          "d461c4e4b2608e89"
+        ],
+        "HairLong": [
+          13672,
+          "cc8f04c6b09ff5bb"
+        ],
+        "Pendant": [
+          1366,
+          "f6e033dcaafafe5c"
+        ],
+        "RobeJade": [
+          8012,
+          "0234cf088023622d"
+        ],
+        "Scabbard": [
+          212,
+          "e790dad25689c415"
+        ],
+        "Sword": [
+          746,
+          "6cbc4a820a0c9ee2"
+        ]
+      },
+      "same_bones": true,
+      "max_bone_matrix_delta": 0.0,
+      "old_to_new": [
+        0,
+        0.0,
+        0.0
+      ],
+      "new_to_old": [
+        0,
+        0.0,
+        0.0
+      ]
+    },
+    "F3": {
+      "controls": {
+        "Costume": 2,
+        "Trinket": 1,
+        "Sword": true,
+        "Scabbard": true,
+        "Face": 0,
+        "Hair": 1
+      },
+      "vertices": 37276,
+      "size": [
+        1.498874,
+        1.462305,
+        3.974997
+      ],
+      "parts": {
+        "Body": [
+          4194,
+          "1e33395774dc6e97"
+        ],
+        "FaceF": [
+          4274,
+          "d461c4e4b2608e89"
+        ],
+        "HairLong": [
+          13672,
+          "cc8f04c6b09ff5bb"
+        ],
+        "Pendant": [
+          1366,
+          "f6e033dcaafafe5c"
+        ],
+        "RobePlum": [
+          12812,
+          "c9af4b6ec640ffa6"
+        ],
+        "Scabbard": [
+          212,
+          "e790dad25689c415"
+        ],
+        "Sword": [
+          746,
+          "6cbc4a820a0c9ee2"
+        ]
+      },
+      "same_bones": true,
+      "max_bone_matrix_delta": 0.0,
+      "old_to_new": [
+        0,
+        0.0,
+        0.0
+      ],
+      "new_to_old": [
+        0,
+        0.0,
+        0.0
+      ]
+    },
+    "M1": {
+      "controls": {
+        "Costume": 0,
+        "Trinket": 1,
+        "Sword": true,
+        "Scabbard": true,
+        "Face": 1,
+        "Hair": 7
+      },
+      "vertices": 28381,
+      "size": [
+        1.498874,
+        1.529995,
+        3.858998
+      ],
+      "parts": {
+        "Body": [
+          4194,
+          "1e33395774dc6e97"
+        ],
+        "FaceM": [
+          3478,
+          "12c3685282107dcb"
+        ],
+        "HairPony": [
+          8629,
+          "4271a13ecc0b233f"
+        ],
+        "MaleBinding": [
+          928,
+          "28b9980d9b4f2dd8"
+        ],
+        "Pendant": [
+          1366,
+          "f6e033dcaafafe5c"
+        ],
+        "RobeWhite": [
+          8828,
+          "00f5d80ecef4e350"
+        ],
+        "Scabbard": [
+          212,
+          "e790dad25689c415"
+        ],
+        "Sword": [
+          746,
+          "6cbc4a820a0c9ee2"
+        ]
+      },
+      "same_bones": true,
+      "max_bone_matrix_delta": 0.0,
+      "old_to_new": [
+        0,
+        0.0,
+        0.0
+      ],
+      "new_to_old": [
+        0,
+        0.0,
+        0.0
+      ]
+    },
+    "M2": {
+      "controls": {
+        "Costume": 1,
+        "Trinket": 0,
+        "Sword": true,
+        "Scabbard": true,
+        "Face": 1,
+        "Hair": 7
+      },
+      "vertices": 26199,
+      "size": [
+        1.409488,
+        1.414224,
+        3.858998
+      ],
+      "parts": {
+        "Body": [
+          4194,
+          "1e33395774dc6e97"
+        ],
+        "FaceM": [
+          3478,
+          "12c3685282107dcb"
+        ],
+        "HairPony": [
+          8629,
+          "4271a13ecc0b233f"
+        ],
+        "MaleBinding": [
+          928,
+          "28b9980d9b4f2dd8"
+        ],
+        "RobeJade": [
+          8012,
+          "0234cf088023622d"
+        ],
+        "Scabbard": [
+          212,
+          "e790dad25689c415"
+        ],
+        "Sword": [
+          746,
+          "6cbc4a820a0c9ee2"
+        ]
+      },
+      "same_bones": true,
+      "max_bone_matrix_delta": 0.0,
+      "old_to_new": [
+        0,
+        0.0,
+        0.0
+      ],
+      "new_to_old": [
+        0,
+        0.0,
+        0.0
+      ]
+    },
+    "M3": {
+      "controls": {
+        "Costume": 2,
+        "Trinket": 2,
+        "Sword": true,
+        "Scabbard": true,
+        "Face": 1,
+        "Hair": 7
+      },
+      "vertices": 33357,
+      "size": [
+        1.498874,
+        1.498802,
+        3.858998
+      ],
+      "parts": {
+        "Body": [
+          4194,
+          "1e33395774dc6e97"
+        ],
+        "FaceM": [
+          3478,
+          "12c3685282107dcb"
+        ],
+        "HairPony": [
+          8629,
+          "4271a13ecc0b233f"
+        ],
+        "MaleBinding": [
+          928,
+          "28b9980d9b4f2dd8"
+        ],
+        "RobePlum": [
+          12812,
+          "c9af4b6ec640ffa6"
+        ],
+        "Sachet": [
+          2358,
+          "b65a28c4e3dd810c"
+        ],
+        "Scabbard": [
+          212,
+          "e790dad25689c415"
+        ],
+        "Sword": [
+          746,
+          "6cbc4a820a0c9ee2"
+        ]
+      },
+      "same_bones": true,
+      "max_bone_matrix_delta": 0.0,
+      "old_to_new": [
+        0,
+        0.0,
+        0.0
+      ],
+      "new_to_old": [
+        0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

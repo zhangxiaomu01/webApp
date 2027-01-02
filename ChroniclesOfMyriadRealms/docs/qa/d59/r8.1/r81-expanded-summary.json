@@ -1,0 +1,561 @@
+{
+ "source": "79b8eeb52e89f2dbdf571640afaa1894fe13e804808f9b6e45ab6da56af53f96",
+ "suite": "expanded",
+ "peak_columns": [
+  "value",
+  "size",
+  "hair",
+  "robe",
+  "gaze",
+  "mode",
+  "action",
+  "frame"
+ ],
+ "samples": 183168,
+ "positive": {
+  "ArrowHair": 0,
+  "BladeArm": 0,
+  "BladeHand": 0,
+  "HairArm": 640,
+  "HairBlade": 480,
+  "HairHand": 2405,
+  "HairScabbard": 4984,
+  "HairSword": 1996,
+  "QuiverArm": 1680,
+  "QuiverHair": 259,
+  "ScabbardArm": 528
+ },
+ "daily": {
+  "HairArm": 468,
+  "HairBlade": 328,
+  "HairHand": 848,
+  "HairScabbard": 1248,
+  "HairSword": 1116,
+  "QuiverArm": 1680,
+  "ScabbardArm": 528
+ },
+ "focus": {
+  "HairSword:H10": 4
+ },
+ "runs": [
+  {
+   "csv": "r81-exp-standard.csv",
+   "sha256": "2b68795c91dbb2ced217020f8657b434591799cdd6ff9f3682c9981f54ba5c73",
+   "rows": 45792,
+   "unique": 45792,
+   "start": "2027-01-02T12:00:17.6875251+08:00",
+   "end": "2027-01-02T12:10:40.9050434+08:00",
+   "elapsed": 623.22,
+   "profiles": [
+    "standard"
+   ],
+   "positive": {
+    "HairSword": 499,
+    "HairBlade": 120,
+    "HairScabbard": 1246,
+    "ArrowHair": 0,
+    "QuiverHair": 24,
+    "QuiverArm": 480,
+    "ScabbardArm": 240,
+    "BladeHand": 0,
+    "BladeArm": 0,
+    "HairArm": 150,
+    "HairHand": 611
+   },
+   "daily": {
+    "HairSword": 279,
+    "ScabbardArm": 240,
+    "QuiverArm": 480,
+    "HairBlade": 82,
+    "HairScabbard": 312,
+    "HairHand": 212,
+    "HairArm": 106
+   },
+   "peaks": {
+    "HairSword": [
+     364,
+     "standard",
+     "20",
+     "6",
+     "1",
+     "sword",
+     "Cut",
+     "23"
+    ],
+    "ScabbardArm": [
+     8,
+     "standard",
+     "1",
+     "6",
+     "0",
+     "sword",
+     "Run",
+     "32"
+    ],
+    "HairScabbard": [
+     633,
+     "standard",
+     "2",
+     "6",
+     "0",
+     "sword",
+     "Sweep",
+     "22"
+    ],
+    "QuiverArm": [
+     47,
+     "standard",
+     "1",
+     "6",
+     "0",
+     "quiver",
+     "Run",
+     "31"
+    ],
+    "HairHand": [
+     484,
+     "standard",
+     "20",
+     "6",
+     "0",
+     "sword",
+     "Cut",
+     "20"
+    ],
+    "HairBlade": [
+     14,
+     "standard",
+     "11",
+     "6",
+     "0",
+     "sword",
+     "Walk",
+     "47"
+    ],
+    "QuiverHair": [
+     74,
+     "standard",
+     "2",
+     "6",
+     "1",
+     "quiver",
+     "Sweep",
+     "17"
+    ],
+    "HairArm": [
+     26,
+     "standard",
+     "20",
+     "6",
+     "0",
+     "sword",
+     "Sweep",
+     "22"
+    ]
+   },
+   "focus": {
+    "HairSword:H10": 1
+   },
+   "attack": {
+    "HairBlade": {
+     "H02-Cut": 2,
+     "H04-Cut": 2,
+     "H05-Cut": 4,
+     "H08-Cut": 2,
+     "H09-Cut": 2,
+     "H11-Cut": 4,
+     "H12-Cut": 2,
+     "H13-Cut": 2,
+     "H14-Cut": 2,
+     "H16-Cut": 2,
+     "H18-Cut": 2,
+     "H20-Cut": 2
+    }
+   }
+  },
+  {
+   "csv": "r81-exp-male.csv",
+   "sha256": "c3812e19619903b8ed8200b2122d42c9b0fdcfcd87fc81826e2f77776ea76e1f",
+   "rows": 45792,
+   "unique": 45792,
+   "start": "2027-01-02T12:26:42.8057608+08:00",
+   "end": "2027-01-02T12:34:08.3144027+08:00",
+   "elapsed": 445.51,
+   "profiles": [
+    "male"
+   ],
+   "positive": {
+    "HairSword": 499,
+    "HairBlade": 120,
+    "HairScabbard": 1246,
+    "ArrowHair": 0,
+    "QuiverHair": 24,
+    "QuiverArm": 480,
+    "ScabbardArm": 240,
+    "BladeHand": 0,
+    "BladeArm": 0,
+    "HairArm": 150,
+    "HairHand": 611
+   },
+   "daily": {
+    "HairSword": 279,
+    "ScabbardArm": 240,
+    "QuiverArm": 480,
+    "HairBlade": 82,
+    "HairScabbard": 312,
+    "HairHand": 212,
+    "HairArm": 106
+   },
+   "peaks": {
+    "HairSword": [
+     364,
+     "male",
+     "20",
+     "6",
+     "1",
+     "sword",
+     "Cut",
+     "23"
+    ],
+    "ScabbardArm": [
+     8,
+     "male",
+     "1",
+     "6",
+     "0",
+     "sword",
+     "Run",
+     "32"
+    ],
+    "HairScabbard": [
+     633,
+     "male",
+     "2",
+     "6",
+     "0",
+     "sword",
+     "Sweep",
+     "22"
+    ],
+    "QuiverArm": [
+     47,
+     "male",
+     "1",
+     "6",
+     "0",
+     "quiver",
+     "Run",
+     "31"
+    ],
+    "HairHand": [
+     484,
+     "male",
+     "20",
+     "6",
+     "0",
+     "sword",
+     "Cut",
+     "20"
+    ],
+    "HairBlade": [
+     14,
+     "male",
+     "11",
+     "6",
+     "0",
+     "sword",
+     "Walk",
+     "47"
+    ],
+    "QuiverHair": [
+     74,
+     "male",
+     "2",
+     "6",
+     "1",
+     "quiver",
+     "Sweep",
+     "17"
+    ],
+    "HairArm": [
+     26,
+     "male",
+     "20",
+     "6",
+     "0",
+     "sword",
+     "Sweep",
+     "22"
+    ]
+   },
+   "focus": {
+    "HairSword:H10": 1
+   },
+   "attack": {
+    "HairBlade": {
+     "H02-Cut": 2,
+     "H04-Cut": 2,
+     "H05-Cut": 4,
+     "H08-Cut": 2,
+     "H09-Cut": 2,
+     "H11-Cut": 4,
+     "H12-Cut": 2,
+     "H13-Cut": 2,
+     "H14-Cut": 2,
+     "H16-Cut": 2,
+     "H18-Cut": 2,
+     "H20-Cut": 2
+    }
+   }
+  },
+  {
+   "csv": "r81-exp-thin.csv",
+   "sha256": "35a24dc5b309d3a789ff052add0d7e216f1d027c96ec2f3d9369ea3095a0147a",
+   "rows": 45792,
+   "unique": 45792,
+   "start": "2027-01-02T12:19:09.7233403+08:00",
+   "end": "2027-01-02T12:26:42.7990598+08:00",
+   "elapsed": 453.08,
+   "profiles": [
+    "thin"
+   ],
+   "positive": {
+    "HairSword": 499,
+    "HairBlade": 120,
+    "HairScabbard": 1246,
+    "ArrowHair": 0,
+    "QuiverHair": 0,
+    "QuiverArm": 576,
+    "ScabbardArm": 0,
+    "BladeHand": 0,
+    "BladeArm": 0,
+    "HairArm": 148,
+    "HairHand": 603
+   },
+   "daily": {
+    "HairSword": 279,
+    "QuiverArm": 576,
+    "HairBlade": 82,
+    "HairScabbard": 312,
+    "HairHand": 212,
+    "HairArm": 106
+   },
+   "peaks": {
+    "HairSword": [
+     364,
+     "thin",
+     "20",
+     "6",
+     "1",
+     "sword",
+     "Cut",
+     "23"
+    ],
+    "HairScabbard": [
+     633,
+     "thin",
+     "2",
+     "6",
+     "0",
+     "sword",
+     "Sweep",
+     "22"
+    ],
+    "QuiverArm": [
+     80,
+     "thin",
+     "1",
+     "6",
+     "0",
+     "quiver",
+     "Run",
+     "30"
+    ],
+    "HairHand": [
+     512,
+     "thin",
+     "20",
+     "6",
+     "0",
+     "sword",
+     "Cut",
+     "22"
+    ],
+    "HairBlade": [
+     14,
+     "thin",
+     "11",
+     "6",
+     "0",
+     "sword",
+     "Walk",
+     "47"
+    ],
+    "HairArm": [
+     30,
+     "thin",
+     "20",
+     "6",
+     "1",
+     "sword",
+     "Sweep",
+     "23"
+    ]
+   },
+   "focus": {
+    "HairSword:H10": 1
+   },
+   "attack": {
+    "HairBlade": {
+     "H02-Cut": 2,
+     "H04-Cut": 2,
+     "H05-Cut": 4,
+     "H08-Cut": 2,
+     "H09-Cut": 2,
+     "H11-Cut": 4,
+     "H12-Cut": 2,
+     "H13-Cut": 2,
+     "H14-Cut": 2,
+     "H16-Cut": 2,
+     "H18-Cut": 2,
+     "H20-Cut": 2
+    }
+   }
+  },
+  {
+   "csv": "r81-exp-wide.csv",
+   "sha256": "b7832364f4899e00821aa3e8866d2f28d6def13cf1d117ae656a36d4b563a8e2",
+   "rows": 45792,
+   "unique": 45792,
+   "start": "2027-01-02T12:10:40.9118169+08:00",
+   "end": "2027-01-02T12:19:09.7197714+08:00",
+   "elapsed": 508.81,
+   "profiles": [
+    "wide"
+   ],
+   "positive": {
+    "HairSword": 499,
+    "HairBlade": 120,
+    "HairScabbard": 1246,
+    "ArrowHair": 0,
+    "QuiverHair": 211,
+    "QuiverArm": 144,
+    "ScabbardArm": 48,
+    "BladeHand": 0,
+    "BladeArm": 0,
+    "HairArm": 192,
+    "HairHand": 580
+   },
+   "daily": {
+    "HairSword": 279,
+    "ScabbardArm": 48,
+    "QuiverArm": 144,
+    "HairBlade": 82,
+    "HairScabbard": 312,
+    "HairHand": 212,
+    "HairArm": 150
+   },
+   "peaks": {
+    "HairSword": [
+     364,
+     "wide",
+     "20",
+     "6",
+     "1",
+     "sword",
+     "Cut",
+     "23"
+    ],
+    "ScabbardArm": [
+     9,
+     "wide",
+     "1",
+     "6",
+     "0",
+     "sword",
+     "Run",
+     "33"
+    ],
+    "HairScabbard": [
+     633,
+     "wide",
+     "2",
+     "6",
+     "0",
+     "sword",
+     "Sweep",
+     "22"
+    ],
+    "QuiverArm": [
+     16,
+     "wide",
+     "1",
+     "6",
+     "0",
+     "quiver",
+     "Run",
+     "33"
+    ],
+    "QuiverHair": [
+     288,
+     "wide",
+     "5",
+     "6",
+     "0",
+     "quiver",
+     "Sweep",
+     "18"
+    ],
+    "HairHand": [
+     467,
+     "wide",
+     "20",
+     "6",
+     "0",
+     "sword",
+     "Cut",
+     "20"
+    ],
+    "HairBlade": [
+     14,
+     "wide",
+     "11",
+     "6",
+     "0",
+     "sword",
+     "Walk",
+     "47"
+    ],
+    "HairArm": [
+     54,
+     "wide",
+     "20",
+     "6",
+     "1",
+     "sword",
+     "Sweep",
+     "22"
+    ]
+   },
+   "focus": {
+    "HairSword:H10": 1
+   },
+   "attack": {
+    "HairBlade": {
+     "H02-Cut": 2,
+     "H04-Cut": 2,
+     "H05-Cut": 4,
+     "H08-Cut": 2,
+     "H09-Cut": 2,
+     "H11-Cut": 4,
+     "H12-Cut": 2,
+     "H13-Cut": 2,
+     "H14-Cut": 2,
+     "H16-Cut": 2,
+     "H18-Cut": 2,
+     "H20-Cut": 2
+    }
+   }
+  }
+ ]
+}

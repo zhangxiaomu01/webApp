@@ -1,5 +1,9 @@
 # 《大千录》任务板
 
+**D60 三维参考已复拍**　[六人基准](pm/week-01/realtime/people.png) · [执行范围](pm/week-01/minutes.md#d60)。指定六人同机位静帧逐像素一致。新增七套按同角度对照，八向动作单独核验。
+
+**D59 人族和衣装已交验，待制作人审阅**　[决策](pm/week-01/minutes.md#d59) · [十套定稿单文件](pm/week-01/costumes-01/Review.html) · [三维工程](../assets/HumanWardrobe/Human.blend) · [白芦津对照](pm/week-01/wardrobe/Review.html) · [逐轮记录](pm/week-01/wardrobe/iterations.md) · [独立 QA](qa/d59/r8.1/README.md)。北京时间 2027-01-02 14 时交验。R8.1 母版摘要前八位为 79B8EEB5。男女十套、发饰搭配、极端体型、背挂与动作复测已完成，剩余接触问题见独立 QA。保留 D57 R9 试玩。
+
 **D58 人族外观目录方向已确认**　[选型页](pm/week-01/character-options/Review.html) · [完整方案](pm/week-01/character-options/README.md) · [会议纪要](pm/week-01/minutes.md#d58)。后续试制见 D59。
 
 **D57 两项长程任务已交验，待制作人审阅**　[本机试玩](../Play-Realtime.cmd) · [实机审阅页](pm/week-01/realtime/Review.html) · [操作与源工程](pm/week-01/realtime/README.md) · [制作人决定](pm/week-01/minutes.md#d57) · [逐轮记录](pm/week-01/realtime/iterations.md) · [最终质检](qa/d57/r9/README.md)。R9 将实时白衣女修接入 2D 白芦津，同一副 74 骨人族母版支持 36 种搭配、九段动作和三组独立随动。普通游戏及旧版试玩入口保留。

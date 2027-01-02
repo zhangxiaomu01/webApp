@@ -1,0 +1,103 @@
+{
+ "source": "79b8eeb52e89f2dbdf571640afaa1894fe13e804808f9b6e45ab6da56af53f96",
+ "suite": "full",
+ "peak_columns": [
+  "value",
+  "size",
+  "hair",
+  "robe",
+  "gaze",
+  "mode",
+  "action",
+  "frame"
+ ],
+ "samples": 28680,
+ "positive": {
+  "armExposed": 83,
+  "bladeBody": 0,
+  "bladeHits": 3105,
+  "swordHits": 20257,
+  "torsoExposed": 55
+ },
+ "daily": {
+  "armExposed": 26,
+  "bladeHits": 2636,
+  "swordHits": 3270
+ },
+ "focus": {},
+ "runs": [
+  {
+   "csv": "r81-full.csv",
+   "sha256": "284dcd2e60f04347a6ebb28e9846bfe7bba3177291b3a704225280627498f05c",
+   "rows": 28680,
+   "unique": 28680,
+   "start": "2027-01-02T12:21:41.6129438+08:00",
+   "end": "2027-01-02T12:29:40.5865089+08:00",
+   "elapsed": 478.97,
+   "profiles": [
+    "standard",
+    "male",
+    "short",
+    "tall",
+    "wide",
+    "thin"
+   ],
+   "positive": {
+    "torsoExposed": 55,
+    "armExposed": 83,
+    "bladeBody": 0,
+    "bladeHits": 3105,
+    "swordHits": 20257
+   },
+   "daily": {
+    "bladeHits": 2636,
+    "swordHits": 3270,
+    "armExposed": 26
+   },
+   "peaks": {
+    "bladeHits": [
+     291,
+     "wide",
+     "",
+     "RobeHerb",
+     "",
+     "",
+     "Walk",
+     "20"
+    ],
+    "swordHits": [
+     751,
+     "wide",
+     "",
+     "RobeGuard",
+     "",
+     "",
+     "Draw",
+     "7"
+    ],
+    "armExposed": [
+     2,
+     "wide",
+     "",
+     "RobeWhite",
+     "",
+     "",
+     "Return",
+     "24"
+    ],
+    "torsoExposed": [
+     3,
+     "short",
+     "",
+     "RobeWhite",
+     "",
+     "",
+     "Rise",
+     "41"
+    ]
+   },
+   "focus": {},
+   "attack": {}
+  }
+ ]
+}

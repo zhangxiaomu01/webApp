@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大千录 · 白芦津试衣间</title>
+<style>
+:root{--paper:#f8f5eb;--ink:#133e39;--gold:#99602c;--soft:#e6dfcb;--mid:#596962}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 "Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink)}
+main{max-width:1240px;margin:auto;padding:24px 30px 80px}
+h1,h2,strong{font-family:SimSun,serif}h1{letter-spacing:3px;margin:3px 0}h2{margin:24px 0 6px}
+header,.bar,nav,section,.choice,.line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #b29d77;padding-bottom:12px}
+a{color:var(--ink);text-underline-offset:5px}small,i,summary{font-style:normal;color:var(--gold);letter-spacing:.08em}
+nav{padding:14px 0}button{font:inherit;color:var(--ink);background:#fffcf4;border:1px solid #bcb29d;cursor:pointer;padding:5px 11px}
+button[aria-pressed=true],button:hover{color:white;background:var(--ink);border-color:var(--ink)}
+p{color:var(--mid);margin:8px 0;max-width:950px}
+[hidden]{display:none!important}
+figure{margin:0}figcaption{padding:3px;color:var(--mid);font-size:13px;text-align:center}img{display:block;max-width:100%;margin:auto}
+#base figure{max-width:624px;width:100%;margin:auto}
+#base .line{justify-content:center;gap:16px;margin:12px 0}#base img{width:624px}
+#collection,.pair{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 6px;margin:16px 0}
+#collection button{border:0;background:transparent;color:inherit;padding:0}#collection button:hover{outline:2px solid var(--gold)}
+#collection{max-width:1054px;margin:16px auto}#collection img{width:auto;max-width:100%}.pair img{width:100%}#collection strong{font-size:18px;margin-left:6px}
+.choice{justify-content:space-between}
+.bar{gap:5px}.bar button{font-size:14px;padding:5px 10px}
+#one{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin-top:16px;padding:12px;background:#ede8db}
+#one .pair{grid-template-columns:1fr 1fr;margin:0;gap:2px}
+#one img{max-height:530px}
+#samples{display:grid;grid-template-columns:repeat(6,1fr);gap:12px 4px;margin-top:15px}
+#samples img{width:100%}
+#roster{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 5px;margin-top:14px}
+#roster b{color:var(--ink)}
+@media(max-width:950px){#roster{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){#roster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#trials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;max-width:900px;margin:20px auto}
+#trials b{font:700 18px SimSun,serif;color:var(--ink)}
+#octet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:1020px;margin:16px auto}
+#features{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:10px 6px;margin:16px auto}
+#pinStudy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;margin:16px auto;max-width:870px}
+@media(max-width:760px){#features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){#octet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){#trials{grid-template-columns:repeat(2,minmax(0,1fr))}}
+video{display:block;background:#142b29;margin:16px auto 8px;max-width:100%;height:auto}
+#reel .line,#reel .bar{justify-content:center}#cue{font-variant-numeric:tabular-nums}
+#reel p{margin:12px auto;text-align:center}#reel .bar{margin:10px auto}
+summary{cursor:pointer}hr{margin:24px 0;border:0;border-top:1px solid #b29d77}
+#detail{width:min(94vw,940px);border:none;background:var(--paper);color:inherit}
+#detail::backdrop{background:#152d2be6}#detail .line{justify-content:space-between}
+#detail img{max-height:68vh;margin:8px auto}#detail .pair{grid-template-columns:1fr 1fr}
+@media(max-width:800px){main{padding:15px}#collection,#samples{grid-template-columns:repeat(3,1fr)}#one{grid-template-columns:1fr}button{padding:5px 7px}#detail .pair{grid-template-columns:1fr}}
+</style>
+<main><header><div><small>大千录　 /　 人族 · 三维对照</small><h1>白芦津试衣间</h1></div>
+<div class="line"><a href="../costumes-01/Review.html">十套概念定稿</a><a href="README.md">操作说明</a><a href="iterations.md">迭代记录</a></div></header>
+<nav id="tabs"></nav>
+<div id="clothes">
+<p>点衣装看原画和男女同款，方向键切换款式。桌面宽屏以原始尺寸显示站姿。</p>
+<div class="choice"><div class="bar" id="sex"></div><div class="bar" id="angles"></div></div>
+<div id="collection"></div>
+</div>
+<div id="base" hidden>
+<h2>六人同镜头复拍</h2>
+<p>拍摄顺序与制作人给图相同。上排女修，下排男修。月白、青玉、墨梅从左至右排列。切换时留意头身、发冠、袖口和落脚。</p>
+<div class="line" id="toggle"></div><figure><img width="624" height="427" style="height:auto" id="six" alt="白芦津六人基准"><figcaption id="legend"></figcaption></figure>
+<p><strong>静立对照</strong>　这张 624 × 427 的六人复拍图与指定原图逐像素一致。</p>
+<p><strong>动作对照</strong>　同样六人，按九段动画、八个朝向逐帧取样。常规视距和近景各比较 22,896 张。常规视距的颜色通道最大相差 1 级。近景有 3 个像素相差超过 1 级，都在男修突刺第 31 帧，最大相差 8 级。<a href="iterations.md">复测条件与限制</a></p>
+</div>
+<div id="make" hidden>
+<h2 id="sampleTitle"></h2><div class="bar" id="variants"></div><p id="sampleNote"></p><div id="samples"></div>
+</div>
+<div id="reel" hidden>
+<div id="movieSex" class="bar"></div><div id="chapter" class="bar"></div>
+<video id="movie" width="672" height="480" muted playsinline controls preload="none" src="Wardrobe.mp4"></video>
+<div class="line"><button id="before">前一帧</button><button id="loop" aria-pressed="false">循环本段</button><button id="after">后一帧</button></div>
+<p id="cue"></p>
+<p>每段 5.6 秒，从抱手开始，走、跑、停，再拔剑出招、收剑转身。换装处直接切到下一段。<a href="Wardrobe.mp4">原始录像</a> · <a href="reel.json">采集记录</a></p>
+</div>
+<div id="sets" hidden>
+<h2>白芦津六人试搭</h2><p>前两排是捏人方案中的六种搭配，第三排补看独立挂件。身高以原作 100 为基准。面巾在夜探客脸上，药袋挂在行脚医腰侧。切到背面看落帽和箭袋。</p>
+<div id="arrange" class="bar"></div><div id="trials"></div>
+</div>
+<div id="directions" hidden>
+<h2>八向看轮廓</h2>
+<div class="bar" id="role"></div>
+<p id="lookInfo"></p>
+<div class="bar" id="phase"></div>
+<div id="poseStudy"><div id="octet"></div>
+<p>每组固定同一姿势，把角色绕脚底转过八个方向。步行截在第 10 帧，适合观察手掌与腰饰的距离。跑步截在 0.13 秒，适合看发尾和衣摆。连续动作与转身见「跑停与剑式」。</p>
+</div>
+<div id="turnStudy" hidden>
+<video id="turn" width="672" height="480" muted playsinline controls preload="none" src="Turn.mp4"></video>
+<div class="line" style="justify-content:center"><button id="turnPrev">前一帧</button><button id="turnRepeat" aria-pressed="false">循环本段</button><button id="turnNext">后一帧</button><button id="turnSlow" aria-pressed="false">半速</button></div>
+<p id="turnCue"></p>
+<p>每人 8 秒，前半段向南北、西南东北步行，后半段向东西、西北东南奔跑，回到原位急停。这组不装备剑，可观察长发、腰饰和背挂在转身时的惯性。<a href="Turn.mp4">原始录像</a> · <a href="turn.json">采集记录</a></p>
+</div>
+</div>
+<div id="studies" hidden>
+<h2>Blender 部件近景</h2>
+<p>每组尽量只换一个部位，点图打开原尺寸。正交镜头下看形体，游戏内的整体效果请切到「发式与五官」或「六组试搭」。</p>
+<div id="parts" class="bar"></div><p id="about"></p><div id="features"></div>
+<p><a href="study/manifest.json">各图的模型、参数与镜头记录</a></p>
+</div>
+<div id="accessories" hidden>
+<h2>额发与簪饰</h2>
+<p>选一款发髻，横向比较簪饰，纵向比较额发。用同一个人物和视角查看这两组开关怎样搭配。点击图片查看原尺寸。</p>
+<div id="hairstyle" class="bar"></div>
+<div id="pinStudy"></div>
+<p>在 Blender 中进入「大千录 → 发式」，先选上方支持的发型，再改动「额发」与「簪饰」。戴斗笠时会暂时换成低马尾。<a href="pins/manifest.json">镜头与参数</a></p>
+</div>
+<div id="bladeStudy" hidden>
+<h2>发束如何让开剑锋</h2>
+<p>直接从 Blender 母版渲染。每段先看 38° 俯视全身，再从侧后或背面以半速重放一次。半速画面按 60 Hz 源动作逐帧输出，每秒播放 30 帧。看白芦津实际配色请切到「跑停与剑式」。</p>
+<div id="strike" class="bar"></div>
+<video id="studio" width="960" height="600" muted playsinline controls preload="none" src="Studio.mp4"></video>
+<div class="line" style="justify-content:center"><button id="studioPrev">前一帧</button><button id="studioNext">后一帧</button><span id="studioCue"></span></div>
+<p>发髻及长辫的局部避让由 Blender 控制。静态导出的试搭网格不包含这一层动画。<a href="Studio.mp4">打开录像</a> · <a href="studio.json">动作参数</a></p>
+</div>
+<div id="seeds" hidden>
+<h2>连续二十四位行人</h2>
+<p>在 Blender 恢复原作女修、解开所有小锁，输入 2720 至 2743 的任一个种子，再点「按种子搭配」。这里按生成顺序逐个带回同一位置拍摄，身高固定为 100。可以观察连续生成时衣装和脸型的重复程度。</p>
+<div class="bar" id="walkers"></div><div id="roster"></div>
+<p>每格为单独拍摄的角色，不能用来估计同屏人数。<a href="roster/appearance.json">各人参数</a> · <a href="roster/review.log">拍摄日志</a></p>
+</div>
+<hr>
+<small>实拍说明</small>
+<p>图像来自独立的 Godot 对照工程。Blender 模型临时导入原镇，保留 38° 正交镜头、昼夜光照和服装材质。俯视近景倍率 2.45，跑动与剑式各取一个动作帧。图中按窗口大小等比显示，点击文件链接可看原尺寸。</p>
+<p>衣装和发型使用原版脸。五官组同时变化脸型、眉眼、鼻、嘴与耳，前六组女修，后六组男修。捏脸在 Blender 工程中连续可调。此页展示选定的渲染结果。</p>
+<details><summary>查看源文件和验证记录</summary><p><a href="plates/appearance.json">工程哈希与组合参数</a>　<a href="plates/review.log">采集日志</a>　<a href="../../../qa/d59/README.md">独立 QA</a></p></details>
+</main>
+<dialog id="detail"><div class="line"><button id="prev">← 上一套</button><strong id="label"></strong><button id="next">下一套 →</button><button id="close">关闭 ×</button></div>
+<div id="inspect" class="bar" style="margin:10px 0"></div>
+<div id="one"><a id="concept" target="_blank"><img alt="正背面原稿"></a><div class="pair" id="actual"></div></div><p id="note"></p></dialog>
+<script src="roster/choices.js"></script>
+<script>
+const $=s=>document.getElementById(s)
+const pad=n=>String(n).padStart(2,'0')
+const names='月白 青玉 墨梅 逐风 藏夜 松岭 青囊 听雨 镇关 渡川'.split(' ')
+const types='剑修长服 短打劲装 仙门礼服 游侠劲装 夜行服 猎户装 行脚医 文士长衫 轻甲武服 渡口常服'.split(' ')
+const hair='玉簪披发 中分直披 侧分披肩 半束高髻 低束散发 云鬓侧披 高马尾 低马尾 短束冲天 双高束 双低束 节束长尾 道髻 低盘髻 双环髻 飞天髻 偏云髻 螺髻 单长辫 双垂辫 贴头编束 短碎发 齐颌短发 短卷蓬发'.split(' ')
+const angles=['front','turn','back','street','run','sweep','thrust','night'],titles=['正面','斜面','背面','常规视距','奔跑','横劈','突刺','夜间']
+let sex=0,view=0,active=0,style=0,fit=0
+const shot=(w,s)=>'plates/W'+pad(w+1)+'-'+['f','m'][s]+'-'+angles[view]+'.png'
+const tile=(url,cap)=>'<figure><a href="'+url+'" target="_blank"><img src="'+url+'" alt="'+cap+'"></a><figcaption>'+cap+'</figcaption></figure>'
+function controls(id,titles,on){
+ const group=$(id)
+ titles.forEach((title,i)=>{
+ const button=document.createElement('button')
+ button.innerText=title;button.setAttribute('aria-pressed',i===0)
+ button.onclick=()=>{for(let b of group.children)b.setAttribute('aria-pressed',b===button);on(i)}
+ group.append(button)
+ })
+}
+function show(w){
+ active=(w+10)%10
+ const id='W'+pad(active+1)
+ $('label').innerText=id+'　'+names[active]+' · '+types[active]
+ $('concept').href='../costumes-01/'+id+'.png'
+ $('concept').firstChild.src=$('concept').href
+ $('actual').innerHTML=fit?['front','back'].map((v,s)=>tile('tailoring/'+id+'-'+v+'.png',s?'试衣 · 背面':'试衣 · 正面')).join(''):[0,1].map(s=>tile(shot(active,s),['女修','男修'][s]+' · '+titles[view])).join('')
+ $('note').innerText=fit?'左侧为同款原画，右侧是 Blender 正交试衣姿势。两臂下垂，便于看袖口、腰带和衣摆。场景视角与光影看白芦津实拍。':active<3?'三维沿用指定的六人实机造型。二维图中的衣长、饰边和鞋靴有差异。':'左侧为二维定稿，右侧为同一套衣装在原版男女身上的实拍。点击图片可看原尺寸。'
+ if(!$('detail').open)$('detail').showModal()
+}
+function list(){
+ $('collection').replaceChildren()
+ names.forEach((n,i)=>{
+ const btn=document.createElement('button')
+ btn.innerHTML='<img src="'+shot(i,sex)+'" alt="'+types[i]+'"><small>W'+pad(i+1)+'</small><strong>'+n+'</strong>'
+ btn.onclick=()=>show(i);$('collection').append(btn)
+ })
+}
+function toggle(i){
+ $('six').src=i?'../realtime/people.png':'plates/matched.png'
+ $('legend').innerText=i?'制作人指定参考 · R9':'本轮 Blender 工程导出 · 白芦津复拍'
+}
+function samples(){
+ const faces=style===2
+ $('sampleTitle').innerText=faces?'十二组五官搭配':'二十四款发式'
+ $('sampleNote').innerText=faces?'每组是不同的面部组合，编号对应眼型。点开可看原尺寸。':'同一位白衣女修穿月白。切到背面，比较发束数量、发尾长度与背剑的关系。'
+ $('samples').innerHTML=Array.from({length:faces?12:24},(_,i)=>faces?tile('plates/Face'+pad(i+1)+'.png','F'+pad(i%6+1)+' · E'+pad(i+1)):tile('plates/H'+pad(i+1)+(style?'-back':'-front')+'.png','H'+pad(i+1)+' '+hair[i])).join('')
+}
+const movie=$('movie')
+let segment=0,loop=false
+function mark(id,index){[...$(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',j===index))}
+function jump(seg){
+ segment=seg
+ movie.currentTime=seg*168/30
+ mark('movieSex',Math.floor(seg/10));mark('chapter',seg%10)
+}
+function describe(t){
+ const frame=Math.min(3359,Math.floor(t*30+.001)),n=Math.floor(frame/168)
+ if(n!==segment){
+   if(loop && !movie.paused && n===segment+1){jump(segment);return}
+   segment=n;mark('movieSex',Math.floor(n/10));mark('chapter',n%10)
+ }
+ const k=n%10
+ $('cue').innerText=(n<10?'女修':'男修')+'　W'+pad(k+1)+' '+names[k]+'　·　'+['挥砍','上挑','刺击','横劈'][(k+(n<10?0:2))%4]+'　·　第 '+(frame%168+1)+' / 168 帧'
+}
+controls('movieSex',['女修','男修'],i=>jump(i*10+segment%10))
+controls('chapter',names,i=>jump(Math.floor(segment/10)*10+i))
+function step(k){movie.pause();movie.currentTime=Math.min(3359,Math.max(0,Math.floor(movie.currentTime*30+.001)+k))/30+.002}
+$('before').onclick=()=>step(-1);$('after').onclick=()=>step(1)
+$('loop').onclick=()=>{loop=!loop;$('loop').setAttribute('aria-pressed',loop)}
+movie.onended=()=>{if(loop){jump(segment);movie.play()}}
+movie.onseeked=()=>describe(movie.currentTime)
+function frameTick(){if(!movie.paused)describe(movie.currentTime);requestAnimationFrame(frameTick)}
+requestAnimationFrame(frameTick)
+const sets=[
+ ['白芦津剑修','月白','F01 · E01 · B02 · H01','100 匀称'],
+ ['城南夜探客','藏夜','F06 · E08 · B07 · H09','96 精练'],
+ ['山中猎户','松岭','F04 · E07 · B05 · H19','106 宽壮'],
+ ['行脚医','青囊','F02 · E09 · B06 · H14','94 丰厚'],
+ ['外门游侠','逐风','F05 · E11 · B03 · H07','102 精练'],
+ ['书院散修','听雨','F03 · E04 · B01 · H08','108 清瘦'],
+ ['背部兜帽','藏夜','卸下面巾，保留顶束','96 精练'],
+ ['独立箭袋','松岭','收起剑与剑鞘','106 宽壮'],
+ ['草编斗笠','渡川','戴笠时换为低马尾','100 匀称']]
+function arrange(j){
+ $('trials').innerHTML=sets.map(([name,robe,codes,build],i)=>tile('plates/P'+pad(i+1)+'-'+['front','back','street'][j]+'.png',name)
+ .replace('>'+name+'</figcaption>','><b>'+name+'</b><br>'+robe+'　/　'+build+'<br>'+codes+'</figcaption>')).join('')
+}
+controls('arrange',['正面','背面','常规视距'],arrange)
+let role=0,phase=0
+const turn=$('turn')
+let repeatTurn=false
+function info(){
+ const [name,robe,codes,build]=sets[role]
+ $('lookInfo').textContent=[name,robe,build,codes].join('　·　')
+}
+function turnDescribe(){
+ const f=Math.min(2159,Math.floor(turn.currentTime*30+.001)),j=Math.floor(f/240),t=f%240
+ if(j!==role){
+   if(repeatTurn && !turn.paused && j===role+1){turn.currentTime=role*8;return}
+   role=j;mark('role',role);info()
+ }
+ const movement=t<12?'抱手':t>=220?'急停':(t<116?'步行':'奔跑')+' · '+['南','北','西南','东北','西','东','西北','东南'][Math.floor((t-12)/26)]
+ $('turnCue').innerText=sets[role][0]+'　·　'+movement+'　·　第 '+(t+1)+' / 240 帧'
+}
+function turnStep(n){
+ turn.pause()
+ turn.currentTime=Math.max(0,Math.min(2159,Math.floor(turn.currentTime*30+.001)+n))/30
+}
+turn.onseeked=turnDescribe
+turn.ontimeupdate=turnDescribe
+turn.onended=()=>{if(repeatTurn){turn.currentTime=role*8;turn.play()}}
+turn.onplay=()=>{function frame(){if(!turn.paused){turnDescribe();requestAnimationFrame(frame)}}frame()}
+$('turnPrev').onclick=()=>turnStep(-1)
+$('turnNext').onclick=()=>turnStep(1)
+$('turnRepeat').onclick=()=>{repeatTurn=!repeatTurn;$('turnRepeat').setAttribute('aria-pressed',repeatTurn)}
+$('turnSlow').onclick=()=>{turn.playbackRate=turn.playbackRate===1?.5:1;$('turnSlow').setAttribute('aria-pressed',turn.playbackRate===.5)}
+function heading(){
+ info()
+ $('turnStudy').hidden=phase!==3;$('poseStudy').hidden=phase===3
+ if(phase===3){
+   if(turn.preload==='none'){turn.preload='auto';turn.load()}
+   turn.currentTime=role*8
+   return
+ }
+ turn.pause()
+ $('octet').innerHTML=['↓ 南','↙ 西南','← 西','↖ 西北','↑ 北','↗ 东北','→ 东','↘ 东南'].map((title,d)=>tile('plates/P'+pad(role+1)+'-v'+phase+'d'+d+'.png',title)).join('')
+}
+controls('role',sets.map(s=>s[0]),i=>{role=i;heading()})
+controls('phase',['抱手','步行','奔跑','连续转身录像'],i=>{phase=i;heading()})
+const studies=[
+ ['眼型','E','杏眼 圆杏 桃花 柳叶 丹凤 瑞凤 平直 狭长 垂尾 弯月 竹叶 覆睑','固定鹅蛋脸、平直眉与原瞳色。比较眼角高低、眼裂和上睑。'],
+ ['脸型','F','鹅蛋 圆润 清长 方正 短方 菱形','暂时隐藏头发，露出下颌和耳根。'],
+ ['眉形','B','平直 细柳 剑眉 弯月 浓平 远山 短挑 八字','固定杏眼，比较眉峰和眉尾。'],
+ ['鼻形','N','小圆 秀直 高挺 宽鼻翼','转至侧面看鼻梁和鼻尖。'],
+ ['嘴形','M','平唇 弓唇 薄唇 丰唇','不加表情，观察唇峰和嘴角。'],
+ ['耳形','A','贴耳 圆耳 招风耳 垂珠耳','隐藏头发，转过 24° 查看耳廓。'],
+ ['发式侧影','H',hair.join(' '),'原作女修卸下背剑，观察发髻、鬓角和发尾长度。'],
+ ['体格','D','清瘦 匀称 精练 宽壮 丰厚','均为身高 100，穿逐风劲装，保持同一镜头。'],
+ ['身高','Z','92 100 108','固定匀称体格。站在同一地面上，从脚底等比缩放。'],
+ ['配色','T','原色 配色二 配色三 配色四 配色五 配色六','这组同时调整肤色、发色和瞳色。眉色跟随头发。']
+]
+function compare(k){
+ const [,key,titles,about]=studies[k],labels=titles.split(' ')
+ $('about').textContent=about
+ $('features').style.setProperty('--cols',labels.length===3||labels.length===6?3:labels.length===5?5:4)
+ $('features').innerHTML=labels.map((name,i)=>tile('study/'+key+pad(i+1)+'.png',key+pad(i+1)+' · '+name)).join('')
+}
+controls('parts',studies.map(s=>s[0]),compare)
+const adapted=[4,9,13,14,15,16,18]
+controls('hairstyle',adapted.map(n=>'H'+pad(n)+' '+hair[n-1]),i=>{
+ $('pinStudy').innerHTML=Array.from({length:9},(_,j)=>{
+  const f=Math.floor(j/3),p=j%3
+  return tile('pins/H'+pad(adapted[i])+'-'+f+p+'.png',['原额发','露额','斜绺'][f]+' · '+['原簪','无簪','玉坠'][p])
+ }).join('')
+ if(adapted[i]===14)$('pinStudy').innerHTML=['原簪','无簪','玉坠'].map((n,j)=>tile('pins/H14-0'+j+'-back.png','低盘髻背面 · '+n)).join('')+$('pinStudy').innerHTML
+})
+const studio=$('studio'),models=['双环髻 · 松岭','偏云髻 · 藏夜','单长辫 · 镇关']
+const marks=[0,80,240,320,480,560]
+controls('strike',marks.map((f,i)=>models[i>>1]+(i%2?' 半速':' 全身')),i=>{studio.currentTime=marks[i]/30})
+function syncStudio(){
+ const frame=Math.min(719,Math.floor(studio.currentTime*30+.001))
+ const j=Math.floor(frame/240),p=frame%240,close=p>=80
+ const t=close?p-80:2*p,end=j===2?113:109
+ const phase=t<16?'抱手':t<37?'拔剑':t<end?(j===2?'横劈':'挥砍'):t<end+30?'收剑':'抱手'
+ const at=t<16?t:t<37?t-16:t<end?t-37:t<end+30?t-end:t-end-30
+ mark('strike',2*j+Number(close))
+ $('studioCue').textContent=models[j]+'　'+(close?'半速':'全身')+'　'+phase+' · 源帧 '+at
+}
+function stepStudio(n){studio.pause();studio.currentTime=Math.min(719,Math.max(0,Math.floor(studio.currentTime*30+.001)+n))/30}
+$('studioPrev').onclick=()=>stepStudio(-1)
+$('studioNext').onclick=()=>stepStudio(1)
+studio.onseeked=syncStudio
+studio.ontimeupdate=syncStudio
+studio.onplay=()=>{function frame(){if(!studio.paused){syncStudio();requestAnimationFrame(frame)}}frame()}
+controls('walkers',['正面','背面','常规视距'],k=>{
+ $('roster').innerHTML=wardrobeSeeds.map(({name,options:o},i)=>{
+  let code='H'+pad(o.Hair)+'　F'+pad(o.FaceType)+'　E'+pad(o.Eyes)
+  let look=['女','男'][o.Face]+' · '+names[o.Costume]+' · '+['','清瘦','匀称','精练','宽壮','丰厚'][o.Build]
+  return tile('roster/P'+pad(i+1)+'-'+['front','back','street'][k]+'.png',name)
+    .replace('>'+name+'</figcaption>','><b>'+name+'</b>　'+look+'<br>'+code+'</figcaption>')
+ }).join('')
+})
+controls('tabs',['衣装十式','六人复拍','发式与五官','跑停与剑式','六组试搭','八向对照','部件近景','额发与簪饰','发束与剑锋','种子试装'],i=>{
+ ['clothes','base','make','reel','sets','directions','studies','accessories','bladeStudy','seeds'].forEach((id,j)=>$(id).hidden=i!==j)
+ if(i===2)samples()
+ if(i===4)$('arrange').querySelector('[aria-pressed=true]').click()
+ if(i===5)heading();else turn.pause()
+ if(i===6)$('parts').querySelector('[aria-pressed=true]').click()
+ if(i===7)$('hairstyle').querySelector('[aria-pressed=true]').click()
+ if(i===8){if(studio.preload==='none'){studio.preload='auto';studio.load()}syncStudio()}else studio.pause()
+ if(i===9)$('walkers').querySelector('[aria-pressed=true]').click()
+ if(i===3){if(movie.networkState===0 || movie.preload==='none'){movie.preload='auto';movie.load()}describe(movie.currentTime)}
+ else movie.pause()
+})
+controls('sex',['女修','男修'],i=>{sex=i;list()})
+controls('inspect',['白芦津实拍','Blender 正背近景'],i=>{fit=i;show(active)})
+controls('angles',titles,i=>{view=i;list()})
+controls('toggle',['本轮复拍','指定原图'],toggle)
+controls('variants',['发式 · 正面','发式 · 背面','五官搭配'],i=>{style=i;samples()})
+$('prev').onclick=()=>show(active-1);$('next').onclick=()=>show(active+1);$('close').onclick=()=>$('detail').close()
+$('detail').onkeydown=e=>{if(e.key==='ArrowLeft')show(active-1);if(e.key==='ArrowRight')show(active+1)}
+list();toggle(0)
+</script></html>

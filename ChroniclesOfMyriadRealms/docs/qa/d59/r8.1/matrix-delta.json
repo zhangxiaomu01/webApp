@@ -1,0 +1,776 @@
+{
+ "source": [
+  "0db3aee84b9109d84daf7b62d860ce88af02e271edb6d95edb933a0860add762",
+  "79b8eeb52e89f2dbdf571640afaa1894fe13e804808f9b6e45ab6da56af53f96"
+ ],
+ "full": {
+  "rows": 28680,
+  "changed_rows": 0,
+  "changed_subjects": {},
+  "csv_sha256": [
+   "d05603c228919ab41b0c9d1482550ce8daaf4b58343d10008305b7d3f02321dc",
+   "284dcd2e60f04347a6ebb28e9846bfe7bba3177291b3a704225280627498f05c"
+  ],
+  "metrics": {},
+  "sample_keys": [
+   "size",
+   "robe",
+   "action",
+   "frame"
+  ],
+  "examples": []
+ },
+ "pins-standard": {
+  "rows": 13356,
+  "changed_rows": 0,
+  "changed_subjects": {},
+  "csv_sha256": [
+   "fb4576c40d467e2a309403cb393dca8312010f68efef1c785bdaa46cdb3cbf75",
+   "fb4576c40d467e2a309403cb393dca8312010f68efef1c785bdaa46cdb3cbf75"
+  ],
+  "metrics": {},
+  "sample_keys": [
+   "size",
+   "mode",
+   "robe",
+   "hair",
+   "face",
+   "level",
+   "gaze",
+   "action",
+   "frame"
+  ],
+  "examples": []
+ },
+ "pins-male": {
+  "rows": 13356,
+  "changed_rows": 0,
+  "changed_subjects": {},
+  "csv_sha256": [
+   "8315a576bc8bf223f3f5a5e3d0415b03eb281c1b962e7c2f04a8bf4f770bddd4",
+   "8315a576bc8bf223f3f5a5e3d0415b03eb281c1b962e7c2f04a8bf4f770bddd4"
+  ],
+  "metrics": {},
+  "sample_keys": [
+   "size",
+   "mode",
+   "robe",
+   "hair",
+   "face",
+   "level",
+   "gaze",
+   "action",
+   "frame"
+  ],
+  "examples": []
+ },
+ "pins-thin": {
+  "rows": 13356,
+  "changed_rows": 0,
+  "changed_subjects": {},
+  "csv_sha256": [
+   "8b310c5a754311945f934d3b7a3050dedcf0c0b6a978050976ebbe19a7a49935",
+   "8b310c5a754311945f934d3b7a3050dedcf0c0b6a978050976ebbe19a7a49935"
+  ],
+  "metrics": {},
+  "sample_keys": [
+   "size",
+   "mode",
+   "robe",
+   "hair",
+   "face",
+   "level",
+   "gaze",
+   "action",
+   "frame"
+  ],
+  "examples": []
+ },
+ "pins-wide": {
+  "rows": 13356,
+  "changed_rows": 0,
+  "changed_subjects": {},
+  "csv_sha256": [
+   "d40bbfd656675dd33da9a10dddc08024f5f8acddd54bd330c9b795acc9d3ad9f",
+   "d40bbfd656675dd33da9a10dddc08024f5f8acddd54bd330c9b795acc9d3ad9f"
+  ],
+  "metrics": {},
+  "sample_keys": [
+   "size",
+   "mode",
+   "robe",
+   "hair",
+   "face",
+   "level",
+   "gaze",
+   "action",
+   "frame"
+  ],
+  "examples": []
+ },
+ "exp-standard": {
+  "rows": 45792,
+  "changed_rows": 37,
+  "changed_subjects": {
+   "11": 16,
+   "21": 21
+  },
+  "csv_sha256": [
+   "3c4bfa63233bcf71de812c7a5d6db374a65dcf8833fdaa6a097c386b5a656570",
+   "2b68795c91dbb2ced217020f8657b434591799cdd6ff9f3682c9981f54ba5c73"
+  ],
+  "metrics": {
+   "QuiverHair": {
+    "different": 16,
+    "cleared": 16
+   },
+   "HairSword": {
+    "different": 21,
+    "cleared": 21
+   },
+   "HairBlade": {
+    "different": 15,
+    "cleared": 15
+   },
+   "HairBody": {
+    "different": 7,
+    "cleared": 7
+   },
+   "HairHand": {
+    "different": 7,
+    "cleared": 7
+   }
+  },
+  "sample_keys": [
+   "size",
+   "mode",
+   "robe",
+   "hair",
+   "face",
+   "level",
+   "gaze",
+   "action",
+   "frame"
+  ],
+  "examples": [
+   [
+    [
+     "standard",
+     "quiver",
+     "6",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Sweep",
+     "14"
+    ],
+    "QuiverHair",
+    10.0,
+    0.0
+   ],
+   [
+    [
+     "standard",
+     "quiver",
+     "6",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Sweep",
+     "15"
+    ],
+    "QuiverHair",
+    24.0,
+    0.0
+   ],
+   [
+    [
+     "standard",
+     "quiver",
+     "6",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Sweep",
+     "16"
+    ],
+    "QuiverHair",
+    37.0,
+    0.0
+   ],
+   [
+    [
+     "standard",
+     "quiver",
+     "6",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Sweep",
+     "17"
+    ],
+    "QuiverHair",
+    41.0,
+    0.0
+   ]
+  ]
+ },
+ "exp-male": {
+  "rows": 45792,
+  "changed_rows": 37,
+  "changed_subjects": {
+   "11": 16,
+   "21": 21
+  },
+  "csv_sha256": [
+   "31091fc971c07c27d106c14ad3137c20ae2aee4e9e225fee4fcfdb7894f4bb7a",
+   "c3812e19619903b8ed8200b2122d42c9b0fdcfcd87fc81826e2f77776ea76e1f"
+  ],
+  "metrics": {
+   "QuiverHair": {
+    "different": 16,
+    "cleared": 16
+   },
+   "HairSword": {
+    "different": 21,
+    "cleared": 21
+   },
+   "HairBlade": {
+    "different": 15,
+    "cleared": 15
+   },
+   "HairBody": {
+    "different": 7,
+    "cleared": 7
+   },
+   "HairHand": {
+    "different": 7,
+    "cleared": 7
+   }
+  },
+  "sample_keys": [
+   "size",
+   "mode",
+   "robe",
+   "hair",
+   "face",
+   "level",
+   "gaze",
+   "action",
+   "frame"
+  ],
+  "examples": [
+   [
+    [
+     "male",
+     "quiver",
+     "6",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Sweep",
+     "14"
+    ],
+    "QuiverHair",
+    10.0,
+    0.0
+   ],
+   [
+    [
+     "male",
+     "quiver",
+     "6",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Sweep",
+     "15"
+    ],
+    "QuiverHair",
+    24.0,
+    0.0
+   ],
+   [
+    [
+     "male",
+     "quiver",
+     "6",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Sweep",
+     "16"
+    ],
+    "QuiverHair",
+    37.0,
+    0.0
+   ],
+   [
+    [
+     "male",
+     "quiver",
+     "6",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Sweep",
+     "17"
+    ],
+    "QuiverHair",
+    41.0,
+    0.0
+   ]
+  ]
+ },
+ "exp-thin": {
+  "rows": 45792,
+  "changed_rows": 21,
+  "changed_subjects": {
+   "21": 21
+  },
+  "csv_sha256": [
+   "2e3d1620f4bc2f973c785aa679052c13c6598035c0710d25cf88b52cf11afa13",
+   "35a24dc5b309d3a789ff052add0d7e216f1d027c96ec2f3d9369ea3095a0147a"
+  ],
+  "metrics": {
+   "HairSword": {
+    "different": 21,
+    "cleared": 21
+   },
+   "HairBlade": {
+    "different": 15,
+    "cleared": 15
+   },
+   "HairBody": {
+    "different": 7,
+    "cleared": 7
+   },
+   "HairHand": {
+    "different": 7,
+    "cleared": 7
+   }
+  },
+  "sample_keys": [
+   "size",
+   "mode",
+   "robe",
+   "hair",
+   "face",
+   "level",
+   "gaze",
+   "action",
+   "frame"
+  ],
+  "examples": [
+   [
+    [
+     "thin",
+     "sword",
+     "6",
+     "21",
+     "0",
+     "0",
+     "0",
+     "Cut",
+     "14"
+    ],
+    "HairSword",
+    12.0,
+    0.0
+   ],
+   [
+    [
+     "thin",
+     "sword",
+     "6",
+     "21",
+     "0",
+     "0",
+     "0",
+     "Cut",
+     "14"
+    ],
+    "HairBlade",
+    12.0,
+    0.0
+   ],
+   [
+    [
+     "thin",
+     "sword",
+     "6",
+     "21",
+     "0",
+     "0",
+     "0",
+     "Cut",
+     "15"
+    ],
+    "HairSword",
+    6.0,
+    0.0
+   ],
+   [
+    [
+     "thin",
+     "sword",
+     "6",
+     "21",
+     "0",
+     "0",
+     "0",
+     "Cut",
+     "15"
+    ],
+    "HairBlade",
+    6.0,
+    0.0
+   ]
+  ]
+ },
+ "exp-wide": {
+  "rows": 45792,
+  "changed_rows": 112,
+  "changed_subjects": {
+   "11": 63,
+   "19": 28,
+   "21": 21
+  },
+  "csv_sha256": [
+   "b551169fcb57dd36629f4fd94a92cf13b09369cb488ae044fc3bf5875382a0d0",
+   "b7832364f4899e00821aa3e8866d2f28d6def13cf1d117ae656a36d4b563a8e2"
+  ],
+  "metrics": {
+   "QuiverHair": {
+    "different": 91,
+    "cleared": 91
+   },
+   "ArrowHair": {
+    "different": 14,
+    "cleared": 14
+   },
+   "HairSword": {
+    "different": 21,
+    "cleared": 21
+   },
+   "HairBlade": {
+    "different": 15,
+    "cleared": 15
+   },
+   "HairBody": {
+    "different": 3,
+    "cleared": 3
+   },
+   "HairHand": {
+    "different": 3,
+    "cleared": 3
+   }
+  },
+  "sample_keys": [
+   "size",
+   "mode",
+   "robe",
+   "hair",
+   "face",
+   "level",
+   "gaze",
+   "action",
+   "frame"
+  ],
+  "examples": [
+   [
+    [
+     "wide",
+     "quiver",
+     "6",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Cut",
+     "10"
+    ],
+    "QuiverHair",
+    6.0,
+    0.0
+   ],
+   [
+    [
+     "wide",
+     "quiver",
+     "6",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Cut",
+     "11"
+    ],
+    "QuiverHair",
+    62.0,
+    0.0
+   ],
+   [
+    [
+     "wide",
+     "quiver",
+     "6",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Cut",
+     "12"
+    ],
+    "QuiverHair",
+    20.0,
+    0.0
+   ],
+   [
+    [
+     "wide",
+     "quiver",
+     "6",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Cut",
+     "13"
+    ],
+    "QuiverHair",
+    20.0,
+    0.0
+   ]
+  ]
+ },
+ "risk40": {
+  "rows": 38400,
+  "changed_rows": 202,
+  "changed_subjects": {
+   "11": 60,
+   "21": 142
+  },
+  "csv_sha256": [
+   "8ede4bf7018b59d4721b4a395e223a0d0f16e295eb182179603943b02bacd55b",
+   "d54d6ebe6b934c8d21c20ae9546db8e6ad1c03aff572948eb197d6cd18f041cf"
+  ],
+  "metrics": {
+   "QuiverHair": {
+    "different": 60,
+    "cleared": 60
+   },
+   "HairSword": {
+    "different": 140,
+    "cleared": 140
+   },
+   "HairRobe": {
+    "different": 8,
+    "cleared": 6
+   },
+   "HairBlade": {
+    "different": 100,
+    "cleared": 100
+   },
+   "HairBody": {
+    "different": 20,
+    "cleared": 20
+   },
+   "HairHand": {
+    "different": 20,
+    "cleared": 20
+   }
+  },
+  "sample_keys": [
+   "size",
+   "mode",
+   "robe",
+   "hair",
+   "face",
+   "level",
+   "gaze",
+   "action",
+   "frame"
+  ],
+  "examples": [
+   [
+    [
+     "standard",
+     "quiver",
+     "1",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Sweep",
+     "18"
+    ],
+    "QuiverHair",
+    59.0,
+    0.0
+   ],
+   [
+    [
+     "standard",
+     "quiver",
+     "1",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Sweep",
+     "19"
+    ],
+    "QuiverHair",
+    62.0,
+    0.0
+   ],
+   [
+    [
+     "standard",
+     "quiver",
+     "1",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Sweep",
+     "21"
+    ],
+    "QuiverHair",
+    78.0,
+    0.0
+   ],
+   [
+    [
+     "standard",
+     "quiver",
+     "2",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Sweep",
+     "18"
+    ],
+    "QuiverHair",
+    59.0,
+    0.0
+   ]
+  ]
+ },
+ "combat": {
+  "rows": 5724,
+  "changed_rows": 0,
+  "changed_subjects": {},
+  "csv_sha256": [
+   "5bf20206c3493b8af05505043d1c326fbb58ec0780ba11b7f12d1906d095605b",
+   "5bf20206c3493b8af05505043d1c326fbb58ec0780ba11b7f12d1906d095605b"
+  ],
+  "metrics": {},
+  "sample_keys": [
+   "size",
+   "mode",
+   "robe",
+   "hair",
+   "face",
+   "level",
+   "gaze",
+   "action",
+   "frame"
+  ],
+  "examples": []
+ },
+ "faces": {
+  "rows": 252,
+  "changed_rows": 0,
+  "changed_subjects": {},
+  "csv_sha256": [
+   "209dba4f9fe59ab4aeb9065668b0fa7c084d486ba32b2295bc11f34ff70c47d1",
+   "209dba4f9fe59ab4aeb9065668b0fa7c084d486ba32b2295bc11f34ff70c47d1"
+  ],
+  "metrics": {},
+  "sample_keys": [
+   "size",
+   "mode",
+   "robe",
+   "hair",
+   "face",
+   "level",
+   "gaze",
+   "action",
+   "frame"
+  ],
+  "examples": []
+ },
+ "mixed": {
+  "rows": 2160,
+  "changed_rows": 2,
+  "changed_subjects": {
+   "11": 2
+  },
+  "csv_sha256": [
+   "e1f948ca5fdd0d3972be54bf146e1827abbd9534df10889cd0ad892372f8f946",
+   "fc34b1a5bfb34bfb138b3f05f7036e3812e42c3cfcec50a593a2162958600dd7"
+  ],
+  "metrics": {
+   "QuiverHair": {
+    "different": 2,
+    "cleared": 2
+   }
+  },
+  "sample_keys": [
+   "size",
+   "mode",
+   "robe",
+   "hair",
+   "face",
+   "level",
+   "gaze",
+   "action",
+   "frame"
+  ],
+  "examples": [
+   [
+    [
+     "short",
+     "pack",
+     "6",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Cut",
+     "13"
+    ],
+    "QuiverHair",
+    6.0,
+    0.0
+   ],
+   [
+    [
+     "wide",
+     "pack",
+     "4",
+     "11",
+     "0",
+     "0",
+     "0",
+     "Cut",
+     "13"
+    ],
+    "QuiverHair",
+    20.0,
+    0.0
+   ]
+  ]
+ }
+}

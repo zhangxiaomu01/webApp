@@ -1,0 +1,1600 @@
+{
+  "blender": "5.3.0",
+  "master": "Human.blend",
+  "sha256": "79b8eeb52e89f2dbdf571640afaa1894fe13e804808f9b6e45ab6da56af53f96",
+  "options": [
+    "--pins",
+    "--out",
+    "pins",
+    "--height",
+    "448",
+    "--samples",
+    "12"
+  ],
+  "frames": {
+    "H04-00": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 4,
+        "Fringe": 0,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H04-01": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 4,
+        "Fringe": 0,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H04-02": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 4,
+        "Fringe": 0,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H04-10": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 4,
+        "Fringe": 1,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H04-11": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 4,
+        "Fringe": 1,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H04-12": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 4,
+        "Fringe": 1,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H04-20": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 4,
+        "Fringe": 2,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H04-21": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 4,
+        "Fringe": 2,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H04-22": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 4,
+        "Fringe": 2,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H09-00": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 9,
+        "Fringe": 0,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H09-01": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 9,
+        "Fringe": 0,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H09-02": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 9,
+        "Fringe": 0,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H09-10": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 9,
+        "Fringe": 1,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H09-11": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 9,
+        "Fringe": 1,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H09-12": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 9,
+        "Fringe": 1,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H09-20": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 9,
+        "Fringe": 2,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H09-21": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 9,
+        "Fringe": 2,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H09-22": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 9,
+        "Fringe": 2,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H13-00": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 13,
+        "Fringe": 0,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H13-01": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 13,
+        "Fringe": 0,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H13-02": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 13,
+        "Fringe": 0,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H13-10": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 13,
+        "Fringe": 1,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H13-11": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 13,
+        "Fringe": 1,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H13-12": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 13,
+        "Fringe": 1,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H13-20": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 13,
+        "Fringe": 2,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H13-21": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 13,
+        "Fringe": 2,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H13-22": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 13,
+        "Fringe": 2,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H14-00": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 14,
+        "Fringe": 0,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H14-00-back": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 14,
+        "Fringe": 0,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        157,
+        7,
+        2.04,
+        3.24,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H14-01": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 14,
+        "Fringe": 0,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H14-01-back": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 14,
+        "Fringe": 0,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        157,
+        7,
+        2.04,
+        3.24,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H14-02": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 14,
+        "Fringe": 0,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H14-02-back": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 14,
+        "Fringe": 0,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        157,
+        7,
+        2.04,
+        3.24,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H14-10": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 14,
+        "Fringe": 1,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H14-11": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 14,
+        "Fringe": 1,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H14-12": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 14,
+        "Fringe": 1,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H14-20": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 14,
+        "Fringe": 2,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H14-21": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 14,
+        "Fringe": 2,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H14-22": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 14,
+        "Fringe": 2,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H15-00": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 15,
+        "Fringe": 0,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H15-01": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 15,
+        "Fringe": 0,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H15-02": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 15,
+        "Fringe": 0,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H15-10": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 15,
+        "Fringe": 1,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H15-11": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 15,
+        "Fringe": 1,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H15-12": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 15,
+        "Fringe": 1,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H15-20": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 15,
+        "Fringe": 2,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H15-21": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 15,
+        "Fringe": 2,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H15-22": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 15,
+        "Fringe": 2,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H16-00": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 16,
+        "Fringe": 0,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.18,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H16-01": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 16,
+        "Fringe": 0,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.18,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H16-02": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 16,
+        "Fringe": 0,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.18,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H16-10": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 16,
+        "Fringe": 1,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.18,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H16-11": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 16,
+        "Fringe": 1,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.18,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H16-12": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 16,
+        "Fringe": 1,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.18,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H16-20": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 16,
+        "Fringe": 2,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.18,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H16-21": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 16,
+        "Fringe": 2,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.18,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H16-22": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 16,
+        "Fringe": 2,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.18,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H18-00": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 18,
+        "Fringe": 0,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H18-01": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 18,
+        "Fringe": 0,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H18-02": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 18,
+        "Fringe": 0,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H18-10": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 18,
+        "Fringe": 1,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H18-11": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 18,
+        "Fringe": 1,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H18-12": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 18,
+        "Fringe": 1,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H18-20": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 18,
+        "Fringe": 2,
+        "Hairpin": 0,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H18-21": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 18,
+        "Fringe": 2,
+        "Hairpin": 1,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    },
+    "H18-22": {
+      "controls": {
+        "Face": 0,
+        "FaceType": 1,
+        "Hair": 18,
+        "Fringe": 2,
+        "Hairpin": 2,
+        "Costume": 0,
+        "Build": 2,
+        "Height": 100.0,
+        "Sword": false,
+        "Scabbard": false,
+        "Trinket": 0
+      },
+      "view": [
+        -12,
+        6,
+        2.04,
+        3.33,
+        0.98
+      ],
+      "action": "Fit",
+      "frame": 0
+    }
+  }
+}

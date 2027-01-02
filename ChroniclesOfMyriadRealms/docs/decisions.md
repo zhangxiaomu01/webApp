@@ -62,6 +62,8 @@
 | <a id="d56"></a>[D56](pm/week-01/minutes.md#d56) | 制作人要求评估图集瓶颈与实时 3D 的光影收益。[独立测试](pm/week-01/render-study/README.md)已完成，暂未决定切换渲染路线。 |
 | <a id="d57"></a>[D57](pm/week-01/minutes.md#d57) | 制作人启动两项长程任务。白芦津保留 2D 场景，接入实时 3D 白衣女修。并行建立男女可换装的角色建模与控制系统，逐轮独立质检。[迭代记录](pm/week-01/realtime/iterations.md) · [R9 实机与源工程](pm/week-01/realtime/README.md) · [QA](qa/d57/r9/README.md) |
 | <a id="d58"></a>[D58](pm/week-01/minutes.md#d58) | 制作人要求在人族母版上扩展轮廓、五官、发型、身形和衣装。先审[种类方案](pm/week-01/character-options/README.md)，再审二维服装图，确认后制作。具体款式与参数待审。 |
+| <a id="d59"></a>[D59](pm/week-01/minutes.md#d59) | 制作人认可 D58 方向，先汇编[十套衣装正背面定稿](pm/week-01/costumes-01/Review.html)，再直接用 Blender 制作人族与可换衣装，至北京时间 1 月 2 日 14 时多轮迭代，逐轮独立质检。 |
+| <a id="d60"></a>[D60](pm/week-01/minutes.md#d60) | 制作人指定[男女六人实机图](pm/week-01/realtime/people.png)为 3D 首要参考。前三套沿用 R9，七套新衣按相同比例、视角和光影复核。 |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 

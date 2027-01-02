@@ -1,0 +1,123 @@
+{
+  "raw": "figure0.csv",
+  "sha256": "fe01195af0b8ca321436cfaebf5dafa4040c627d047d94674122e32f2523838f",
+  "rows": 288,
+  "source": [
+    "3021afed026fea5d6a4d48f43bcda776c5216cac1487818354e1f208c7f809b1"
+  ],
+  "unique": 288,
+  "breakdown": {
+    "action": {
+      "Idle": 12,
+      "Walk": 24,
+      "Run": 36,
+      "Draw": 36,
+      "Cut": 36,
+      "Rise": 36,
+      "Thrust": 48,
+      "Sweep": 36,
+      "Return": 24
+    },
+    "size": {
+      "short": 72,
+      "tall": 72,
+      "wide": 72,
+      "thin": 72
+    }
+  },
+  "positive_rows": {
+    "torsoHits": 288,
+    "armHits": 87,
+    "shinHits": 96,
+    "neckHits": 288,
+    "otherHits": 285,
+    "torsoExposed": 2,
+    "armExposed": 3,
+    "swordHits": 147,
+    "bladeHits": 7,
+    "bladeBody": 0
+  },
+  "idle_walk_run_positive": {
+    "torsoHits": 72,
+    "armHits": 0,
+    "shinHits": 24,
+    "neckHits": 72,
+    "otherHits": 72,
+    "torsoExposed": 0,
+    "armExposed": 0,
+    "swordHits": 16,
+    "bladeHits": 3
+  },
+  "peak_columns": [
+    "value",
+    "size",
+    "robe",
+    "action",
+    "frame"
+  ],
+  "peak_rows": {
+    "torsoHits": [
+      678.0,
+      "short",
+      "RobePlum",
+      "Draw",
+      "7"
+    ],
+    "neckHits": [
+      135.0,
+      "tall",
+      "RobeWhite",
+      "Run",
+      "7"
+    ],
+    "otherHits": [
+      1123.0,
+      "wide",
+      "RobeJade",
+      "Idle",
+      "0"
+    ],
+    "swordHits": [
+      102.0,
+      "wide",
+      "RobeJade",
+      "Sweep",
+      "25"
+    ],
+    "armHits": [
+      98.0,
+      "short",
+      "RobeJade",
+      "Draw",
+      "7"
+    ],
+    "shinHits": [
+      185.0,
+      "short",
+      "RobeJade",
+      "Idle",
+      "0"
+    ],
+    "bladeHits": [
+      31.0,
+      "wide",
+      "RobePlum",
+      "Idle",
+      "0"
+    ],
+    "torsoExposed": [
+      1.0,
+      "thin",
+      "RobeWhite",
+      "Rise",
+      "37"
+    ],
+    "armExposed": [
+      2.0,
+      "thin",
+      "RobeWhite",
+      "Sweep",
+      "39"
+    ]
+  }
+}

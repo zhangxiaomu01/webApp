@@ -1,0 +1,50 @@
+{
+  "F1": {
+    "pixels": 0,
+    "maxdiff": 0,
+    "mean": 0.0,
+    "over5": 0,
+    "sha_old": "eecc75182f381780b25e590b3c046831b2d519c2e2e497bceff7243f07e1c1ce",
+    "sha_new": "3599308d3879e077f4f7b7241952693d8ef9229d3ed5c4316f2a6fa6a7ced244"
+  },
+  "F2": {
+    "pixels": 0,
+    "maxdiff": 0,
+    "mean": 0.0,
+    "over5": 0,
+    "sha_old": "197c4fa839939558cb1a6950dbd39581199045fed645ea8f893647e27fc16bdf",
+    "sha_new": "70103f9779207aec5f5a25faec8d4867c1b32dca57a81696ef5c1d157f2908dc"
+  },
+  "F3": {
+    "pixels": 0,
+    "maxdiff": 0,
+    "mean": 0.0,
+    "over5": 0,
+    "sha_old": "718e04f775e32a18c4e7f746d06c405a2011a3dc9c6a0e96a4997d21563938e0",
+    "sha_new": "d1ba60cf80526cc5de657b5265326776ef91b6857056af892bd2a078142d98df"
+  },
+  "M1": {
+    "pixels": 0,
+    "maxdiff": 0,
+    "mean": 0.0,
+    "over5": 0,
+    "sha_old": "9110b60c8cc508ea26aef34d1f5e88ce4f8ecd5cf25e4d368929bfc8a5471c6b",
+    "sha_new": "6457f928a6d374af1598b9ca879967e9e04c0043c81c4f22d478a417d956ccbd"
+  },
+  "M2": {
+    "pixels": 0,
+    "maxdiff": 0,
+    "mean": 0.0,
+    "over5": 0,
+    "sha_old": "b2dc443c1489beab43ba81369d889bcda2480bab245f2d0e079124f65246b58c",
+    "sha_new": "b16dd0387fb29d498ec3747251d3fb96052011b923a1ee839096aa7538433305"
+  },
+  "M3": {
+    "pixels": 0,
+    "maxdiff": 0,
+    "mean": 0.0,
+    "over5": 0,
+    "sha_old": "b29b29993122cb03269c91647343314223d2ebb5e929b12ce124cdbf96a5f7bf",
+    "sha_new": "196d8cc17b91424324448d347b5d376285c82f20d223a9d7998fdc227582944a"
+  }
+}

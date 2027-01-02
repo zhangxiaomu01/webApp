@@ -1,0 +1,128 @@
+{
+ "source": "79b8eeb52e89f2dbdf571640afaa1894fe13e804808f9b6e45ab6da56af53f96",
+ "trace": "1e766d4aba36311721a666453fd501f6d2802e572fc54a14ae730d814f1b2df1",
+ "examples": {
+  "matched14": [
+   0,
+   0
+  ],
+  "matched15": [
+   0,
+   0
+  ],
+  "gaze_clear14": [
+   0,
+   0
+  ],
+  "gaze_clear15": [
+   0,
+   0
+  ],
+  "manual14": [
+   66,
+   66
+  ],
+  "manual15": [
+   88,
+   4
+  ],
+  "ear_reset14": [
+   18,
+   18
+  ],
+  "ear_reset15": [
+   54,
+   0
+  ],
+  "chin_reset14": [
+   0,
+   0
+  ],
+  "chin_reset15": [
+   0,
+   0
+  ]
+ },
+ "matched": {
+  "probes": 104,
+  "sword": 3,
+  "blade": 0,
+  "peak": {
+   "sword": [
+    14,
+    116914,
+    15
+   ]
+  }
+ },
+ "all_clear": {
+  "probes": 20344,
+  "sword": 0,
+  "blade": 0,
+  "peak": {}
+ },
+ "gaze_clear": {
+  "probes": 104,
+  "sword": 7,
+  "blade": 0,
+  "peak": {
+   "sword": [
+    14,
+    110039,
+    15
+   ]
+  }
+ },
+ "manual": {
+  "probes": 104,
+  "sword": 83,
+  "blade": 54,
+  "peak": {
+   "sword": [
+    175,
+    113010,
+    15
+   ],
+   "blade": [
+    66,
+    117246,
+    14
+   ]
+  }
+ },
+ "ear_reset": {
+  "probes": 104,
+  "sword": 49,
+  "blade": 7,
+  "peak": {
+   "sword": [
+    106,
+    119666,
+    15
+   ],
+   "blade": [
+    18,
+    117246,
+    14
+   ]
+  }
+ },
+ "chin_reset": {
+  "probes": 104,
+  "sword": 25,
+  "blade": 1,
+  "peak": {
+   "sword": [
+    52,
+    115690,
+    15
+   ],
+   "blade": [
+    8,
+    119187,
+    15
+   ]
+  }
+ },
+ "seeds": 5086
+}

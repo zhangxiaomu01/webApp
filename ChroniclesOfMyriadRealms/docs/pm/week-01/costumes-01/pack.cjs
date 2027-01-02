@@ -1,0 +1,5 @@
+const fs=require('node:fs')
+process.chdir(__dirname)
+const imgs=Array.from({length:10},(_,i)=>'data:image/png;base64,'+fs.readFileSync('W'+String(i+1).padStart(2,'0')+'.png').toString('base64'))
+const anchor='data:image/png;base64,'+fs.readFileSync('../realtime/people.png').toString('base64')
+fs.writeFileSync('Review.html',fs.readFileSync('book.html.in','utf8').replace('__IMAGES__',JSON.stringify(imgs)).replace('__ANCHOR__',anchor))

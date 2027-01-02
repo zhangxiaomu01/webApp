@@ -1,0 +1,57 @@
+{
+  "blender": "5.3.0",
+  "controls": [
+    [
+      "Face",
+      1
+    ],
+    [
+      "Hair",
+      19
+    ],
+    [
+      "FaceType",
+      4
+    ],
+    [
+      "Eyes",
+      7
+    ],
+    [
+      "Brows",
+      5
+    ],
+    [
+      "Costume",
+      5
+    ],
+    [
+      "Build",
+      4
+    ],
+    [
+      "Trinket",
+      0
+    ]
+  ],
+  "blend": "79b8eeb52e89f2dbdf571640afaa1894fe13e804808f9b6e45ab6da56af53f96",
+  "tab": "大千录",
+  "view": "ORTHO",
+  "temporaryHidden": [
+    "H04 · 半束高髻",
+    "HairDetail · H04 玉坠",
+    "HairDetail · 斜绺"
+  ],
+  "adapted": [
+    4,
+    9,
+    13,
+    14,
+    15,
+    16,
+    18
+  ],
+  "restored": true,
+  "profiles": 6,
+  "ok": true
+}

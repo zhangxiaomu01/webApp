@@ -1,0 +1,104 @@
+{
+ "source": "79b8eeb52e89f2dbdf571640afaa1894fe13e804808f9b6e45ab6da56af53f96",
+ "trace": "1e766d4aba36311721a666453fd501f6d2802e572fc54a14ae730d814f1b2df1",
+ "action": "Cut",
+ "frames": [
+  12,
+  13,
+  14,
+  15,
+  16,
+  23,
+  24,
+  25,
+  26
+ ],
+ "cases": {
+  "Portrait": 5086,
+  "Mask": 2549,
+  "Hat": 1322
+ },
+ "contacts": {
+  "SwordPortrait": 1731,
+  "SwordMask": 3018,
+  "BladeMask": 75,
+  "BladePortrait": 54
+ },
+ "incidence": {
+  "SwordPortrait": 952,
+  "SwordMask": 1003,
+  "BladeMask": 65,
+  "BladePortrait": 52
+ },
+ "peak": {
+  "SwordPortrait": [
+   277,
+   117485,
+   25
+  ],
+  "SwordMask": [
+   333,
+   116097,
+   14
+  ],
+  "BladeMask": [
+   36,
+   111919,
+   14
+  ],
+  "BladePortrait": [
+   66,
+   117246,
+   14
+  ]
+ },
+ "per_frame": {
+  "SwordPortrait": {
+   "24": 818,
+   "25": 358,
+   "15": 425,
+   "14": 71,
+   "16": 25,
+   "23": 18,
+   "13": 16
+  },
+  "SwordMask": {
+   "12": 155,
+   "13": 466,
+   "14": 493,
+   "24": 739,
+   "25": 476,
+   "15": 132,
+   "23": 548,
+   "16": 6,
+   "26": 3
+  },
+  "BladeMask": {
+   "14": 42,
+   "13": 33
+  },
+  "BladePortrait": {
+   "14": 31,
+   "15": 23
+  }
+ },
+ "first": {
+  "SwordPortrait": [
+   110003,
+   24
+  ],
+  "SwordMask": [
+   110005,
+   12
+  ],
+  "BladeMask": [
+   110006,
+   14
+  ],
+  "BladePortrait": [
+   110039,
+   14
+  ]
+ },
+ "same_pose": 530
+}

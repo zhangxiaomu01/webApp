@@ -1,0 +1,115 @@
+{
+  "blend": "79b8eeb52e89f2dbdf571640afaa1894fe13e804808f9b6e45ab6da56af53f96",
+  "version": "5.3.0",
+  "size": [
+    960,
+    600
+  ],
+  "frames": 720,
+  "fps": 30.0,
+  "sha256": "55a8c0f9865e34a862182e60cbf3da1c884f3141b99749e5874afd9ec23d73af",
+  "chapters": [
+    {
+      "settings": {
+        "Costume": 5,
+        "Hair": 15,
+        "Face": 0,
+        "FaceType": 1,
+        "Eyes": 1,
+        "Brows": 2,
+        "Height": 100.0,
+        "Build": 2,
+        "Sword": true,
+        "Scabbard": true,
+        "Trinket": 0,
+        "R9Gaze": true,
+        "Fringe": 2,
+        "Hairpin": 2
+      },
+      "start": 0,
+      "halfSpeed": 80,
+      "wide": [
+        -36,
+        38,
+        5.53,
+        2.0,
+        1.6
+      ],
+      "close": [
+        -121,
+        20,
+        2.75,
+        2.98,
+        1.6
+      ]
+    },
+    {
+      "settings": {
+        "Costume": 4,
+        "Hair": 17,
+        "Face": 0,
+        "FaceType": 1,
+        "Eyes": 1,
+        "Brows": 2,
+        "Height": 100.0,
+        "Build": 2,
+        "Sword": true,
+        "Scabbard": true,
+        "Trinket": 0,
+        "R9Gaze": true,
+        "Fringe": 0,
+        "Hairpin": 0
+      },
+      "start": 240,
+      "halfSpeed": 320,
+      "wide": [
+        28,
+        38,
+        5.53,
+        2.0,
+        1.6
+      ],
+      "close": [
+        -108,
+        17,
+        2.75,
+        2.98,
+        1.6
+      ]
+    },
+    {
+      "settings": {
+        "Costume": 8,
+        "Hair": 19,
+        "Face": 0,
+        "FaceType": 1,
+        "Eyes": 1,
+        "Brows": 2,
+        "Height": 100.0,
+        "Build": 2,
+        "Sword": true,
+        "Scabbard": true,
+        "Trinket": 0,
+        "R9Gaze": true,
+        "Fringe": 0,
+        "Hairpin": 0
+      },
+      "start": 480,
+      "halfSpeed": 560,
+      "wide": [
+        -30,
+        38,
+        5.53,
+        2.0,
+        1.6
+      ],
+      "close": [
+        183,
+        20,
+        2.95,
+        2.6,
+        1.6
+      ]
+    }
+  ]
+}

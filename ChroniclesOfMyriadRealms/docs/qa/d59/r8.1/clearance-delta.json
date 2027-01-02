@@ -1,0 +1,104 @@
+{
+ "source": [
+  "0db3aee84b9109d84daf7b62d860ce88af02e271edb6d95edb933a0860add762",
+  "79b8eeb52e89f2dbdf571640afaa1894fe13e804808f9b6e45ab6da56af53f96"
+ ],
+ "hairmotion": {
+  "neutral": {
+   "samples": 4728,
+   "groups": 144,
+   "changed_motion_groups": {},
+   "motion_sha256": [
+    "d5cad723bca97671f3dc69bfd6ec88c5e0dc95dd255d8d2410eb72563e893832",
+    "d5cad723bca97671f3dc69bfd6ec88c5e0dc95dd255d8d2410eb72563e893832"
+   ],
+   "peak_motion": {
+    "H11-old": [
+     0.102603,
+     5.0,
+     "male-H11-g1-Draw"
+    ],
+    "H11-new": [
+     0.102603,
+     5.0,
+     "male-H11-g1-Draw"
+    ],
+    "H19-old": [
+     0.0978331,
+     25.0,
+     "male-H19-g0-Run"
+    ],
+    "H19-new": [
+     0.0978331,
+     25.0,
+     "male-H19-g0-Run"
+    ],
+    "H21-old": [
+     0.0341244,
+     32.0,
+     "male-H21-g1-Run"
+    ],
+    "H21-new": [
+     0.0341244,
+     32.0,
+     "male-H21-g1-Run"
+    ]
+   },
+   "before": {},
+   "after": {}
+  },
+  "combat": {
+   "samples": 26688,
+   "groups": 96,
+   "changed_motion_groups": {
+    "H11": 32,
+    "H19": 32,
+    "H21": 8
+   },
+   "motion_sha256": [
+    "d0b2db60bb99ff8f403b0acf636d3321395d39d3e08c14277a1927ef4a8c8cce",
+    "9724f3f6060c1122ca0452ddd906a0c177c81fc1ac3a3036a74e702d70780de9"
+   ],
+   "peak_motion": {
+    "H11-old": [
+     0.0602454,
+     27.75,
+     "wide-H11-g0-Thrust"
+    ],
+    "H11-new": [
+     0.0602454,
+     27.75,
+     "wide-H11-g0-Thrust"
+    ],
+    "H19-old": [
+     0.0714878,
+     27.25,
+     "male-H19-g0-Thrust"
+    ],
+    "H19-new": [
+     0.0714878,
+     27.25,
+     "male-H19-g0-Thrust"
+    ],
+    "H21-old": [
+     0.032255,
+     27.25,
+     "wide-H21-g0-Thrust"
+    ],
+    "H21-new": [
+     0.032255,
+     27.25,
+     "wide-H21-g0-Thrust"
+    ]
+   },
+   "before": {
+    "H11-Quiver": 373,
+    "H21-Sword": 324,
+    "H21-Blade": 212,
+    "H11-Arrow": 55,
+    "H19-Quiver": 104
+   },
+   "after": {}
+  }
+ }
+}

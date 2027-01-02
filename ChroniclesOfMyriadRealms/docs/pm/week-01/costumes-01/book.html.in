@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>大千录｜人族衣装十式 · 概念设计定稿</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3e9;color:#183f3b;font:15px "Microsoft YaHei",sans-serif}
+main{max-width:1540px;margin:auto;padding:20px 3vw}header,nav,footer,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:0 0 16px;border-bottom:1px solid #bd9e6b}h1,h2,b{font-family:"SimSun",serif}h1,h2{margin:0;font-size:28px;letter-spacing:.08em}small,em{font:12px "Microsoft YaHei",sans-serif;color:#845938;letter-spacing:.1em}
+h1 small{display:block;margin-bottom:6px}nav{gap:0}button,a{background:none;border:1px solid #cdbfa7;font:inherit;cursor:pointer;color:inherit;padding:.5em .8em;text-decoration:none}
+nav button[aria-pressed=true],nav button:hover,section button:hover,a:hover{background:#194f48;color:#fff}
+#list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 9px;padding:14px 0}
+.card{border:0;padding:0;position:relative;overflow:hidden}.card:hover,.card:focus-visible{outline:2px solid #a36445;outline-offset:1px}
+.art{position:relative;display:block;overflow:hidden;background:#fae6ce;height:clamp(238px,min(24vw,calc(50vh - 135px)),420px)}
+.art img{height:114%;position:absolute;top:50%;left:50%;transform:translate(-28.2%,-50%)}.back img{transform:translate(-71.8%,-50%)}
+.art img{mask-image:linear-gradient(to right,transparent 3%,black 9%,black 46%,transparent 50%)}
+.back img{mask-image:linear-gradient(to right,transparent 50%,black 54%,black 91%,transparent 97%)}
+.both .art{height:auto;aspect-ratio:1}.both img{height:100%;transform:translate(-50%,-50%);mask-image:none}
+.mini .art{height:76px}.mini img{height:71px}.tag{display:flex;justify-content:center;align-items:baseline;gap:9px;margin-top:8px}
+b{font-size:20px;letter-spacing:.1em}.tag span{color:#586862;font-size:13px}
+footer{border-top:1px solid #bd9e6b;padding-top:12px;font-size:13px;color:#586862}
+dialog{background:#f7f3e9;color:inherit;padding:16px;width:min(94vw,86vh);border:0}dialog::backdrop{background:#102722de}
+dialog img{display:block;width:100%;height:auto;margin:12px auto}dialog p{line-height:1.7;margin:12px 0}dialog h2{font-size:21px}
+@media(max-width:920px){#list{grid-template-columns:repeat(2,1fr)}.art{height:min(62vw,330px)}.tag{gap:5px}b{font-size:17px}button{font-size:13px}.tag span{font-size:12px}}
+</style>
+<main><header><h1><small>大千录　 /　 白芦津　 ·　 人族服饰概念设计　　卷一</small>衣装十式</h1>
+<nav aria-label="对照视角"><button aria-pressed="true">正面</button><button>背面</button><button>正背对照</button><button>约 56 像素</button></nav></header>
+<div id="list"></div>
+<footer><span>点选衣装查看正背面原稿　 ·　 ← → 翻页　 ·　 Esc 返回</span><span>白衣女修　 /　 二维概念定稿　 ·　 缩图仅比较正面轮廓</span></footer>
+<aside style="margin:20px auto 0;border-top:1px solid #bd9e6b;padding:20px 0;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+<img alt="制作人指定的白芦津男女月白、青玉、墨梅实机基准" width="624" style="max-width:100%" src="__ANCHOR__">
+<article style="flex:1 1 275px;line-height:1.9"><small>D60　 /　 三维造型依据</small><h2>白芦津 · 六人对照</h2>
+<p>上排女修，下排男修。从左至右依次穿月白、青玉、墨梅。人物比例、脸和发式、抱手姿态、衣摆长度、配色与受光，以这张实机图为准。</p>
+<p>前三套保留画面中的三维造型。新增七套参考上方图稿的裁片与细节，用这里的俯视角和人物大小检查轮廓。</p></article></aside></main>
+<dialog aria-labelledby="name"><section><h2 id="name"></h2><button id="close">关闭 ×</button></section><img id="plate"><p></p><section><button id="prev">← 上一套</button><a download>保存原图</a><button id="next">下一套 →</button></section></dialog>
+<script>
+const rows=[
+['月白','剑修长服','暖白叠襟与宽袖，浅金叶纹沿袖口和长摆展开。红绦从左腰垂下，玉佩独立悬挂。'],
+['青玉','短打劲装','短袍止于膝上。青绿窄边收住手腕，交叉绑腿让膝下轮廓更利落。'],
+['墨梅','仙门礼服','云肩呼应四片外襟，墨紫与绛红分出内外两层。梅枝和金线集中在衣缘。'],
+['逐风','游侠劲装','短衣束在赭红腰带下。皮护臂交叉系紧，背后两片长摆分开，正面露出双腿。'],
+['藏夜','夜行服','短披压住肩线，兜帽放下，面巾停在颈部。靛灰分层，束袖和绑腿保持紧凑。'],
+['松岭','猎户装','毛皮只覆角色左肩，斜带连到右腰。粗麻叠摆配厚皮护胫，箭袋另挂。'],
+['青囊','行脚医','艾绿外衫卷至肘下，米白围裳中间分开。腰带在背后打结，草药纹与补丁放在前襟下方。药袋独立。'],
+['听雨','文士长衫','雾蓝长衫直落脚面，墨色压襟，袖口两道细边。近看下摆的竹叶与雨丝，侧衩收在膝下。'],
+['镇关','轻甲武服','短肩甲分层叠压，暗红内衬从肘部露出。腰下甲片分开，抬腿时给膝盖留出空间。'],
+['渡川','渡口常服','旧麻短褂配草编边短围腰，裤脚挽至小腿，露踝穿草鞋。斗笠独立。']]
+const src=__IMAGES__;
+const $=s=>document.querySelector(s), d=$('dialog'), list=$('#list'), tabs=document.querySelectorAll('nav button')
+let active=0
+function show(i){
+ active=(i+rows.length)%rows.length
+ const [id,n,t,info]=rows[active]
+ $('#name').textContent=id+'　'+n+' · '+t
+ $('#plate').src=src[active];$('#plate').alt=n+'正背面'
+ $('dialog p').textContent=info;$('a').href=src[active];$('a').download=id+'-'+n+'.png'
+ if(!d.open)d.showModal();d.scrollTop=0
+}
+rows.forEach((r,i)=>{
+ const id='W'+String(i+1).padStart(2,'0'),btn=document.createElement('button')
+ r.unshift(id);btn.className='card'
+ btn.innerHTML='<span class="art"><img alt=""></span><span class="tag"><em>'+id+'</em><b>'+r[1]+'</b><span>'+r[2]+'</span></span>'
+ btn.firstChild.firstChild.src=src[i];btn.onclick=()=>show(i);list.append(btn)
+})
+tabs.forEach((el,i)=>el.onclick=()=>{list.className=['front','back','both','mini'][i];tabs.forEach(b=>b.setAttribute('aria-pressed',b===el))})
+$('#prev').onclick=()=>show(active-1);$('#next').onclick=()=>show(active+1);$('#close').onclick=()=>d.close()
+d.onkeydown=e=>{if(e.key==='ArrowLeft')show(active-1);if(e.key==='ArrowRight')show(active+1)}
+</script></html>

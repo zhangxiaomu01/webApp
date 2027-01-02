@@ -1,0 +1,203 @@
+{
+ "sha256": "0db3aee84b9109d84daf7b62d860ce88af02e271edb6d95edb933a0860add762",
+ "states": [
+  {
+   "tag": "before",
+   "ears": 1,
+   "visible": [
+    "H15 · 双环髻",
+    "HairDetail · H15 玉坠",
+    "HairDetail · 斜绺"
+   ],
+   "render": [
+    "H15 · 双环髻",
+    "HairDetail · H15 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  },
+  {
+   "tag": "peek",
+   "ears": 4,
+   "visible": [],
+   "render": [
+    "H15 · 双环髻",
+    "HairDetail · H15 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  },
+  {
+   "tag": "restored",
+   "ears": 4,
+   "visible": [
+    "H15 · 双环髻",
+    "HairDetail · H15 玉坠",
+    "HairDetail · 斜绺"
+   ],
+   "render": [
+    "H15 · 双环髻",
+    "HairDetail · H15 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  },
+  {
+   "tag": "undo",
+   "ears": 1,
+   "visible": [
+    "H15 · 双环髻",
+    "HairDetail · H15 玉坠",
+    "HairDetail · 斜绺"
+   ],
+   "render": [
+    "H15 · 双环髻",
+    "HairDetail · H15 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  },
+  {
+   "tag": "redo",
+   "ears": 4,
+   "visible": [
+    "H15 · 双环髻",
+    "HairDetail · H15 玉坠",
+    "HairDetail · 斜绺"
+   ],
+   "render": [
+    "H15 · 双环髻",
+    "HairDetail · H15 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  },
+  {
+   "tag": "before",
+   "ears": 1,
+   "visible": [
+    "H14 · 低盘髻",
+    "HairDetail · H14 玉坠",
+    "HairDetail · 斜绺"
+   ],
+   "render": [
+    "H14 · 低盘髻",
+    "HairDetail · H14 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  },
+  {
+   "tag": "peek",
+   "ears": 4,
+   "visible": [],
+   "render": [
+    "H14 · 低盘髻",
+    "HairDetail · H14 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  },
+  {
+   "tag": "restored",
+   "ears": 4,
+   "visible": [
+    "H14 · 低盘髻",
+    "HairDetail · H14 玉坠",
+    "HairDetail · 斜绺"
+   ],
+   "render": [
+    "H14 · 低盘髻",
+    "HairDetail · H14 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  },
+  {
+   "tag": "undo",
+   "ears": 1,
+   "visible": [
+    "H14 · 低盘髻",
+    "HairDetail · H14 玉坠",
+    "HairDetail · 斜绺"
+   ],
+   "render": [
+    "H14 · 低盘髻",
+    "HairDetail · H14 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  },
+  {
+   "tag": "redo",
+   "ears": 4,
+   "visible": [
+    "H14 · 低盘髻",
+    "HairDetail · H14 玉坠",
+    "HairDetail · 斜绺"
+   ],
+   "render": [
+    "H14 · 低盘髻",
+    "HairDetail · H14 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  },
+  {
+   "tag": "before",
+   "ears": 1,
+   "visible": [
+    "H09 · 短束冲天",
+    "HairDetail · H09 玉坠",
+    "HairDetail · 斜绺"
+   ],
+   "render": [
+    "H09 · 短束冲天",
+    "HairDetail · H09 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  },
+  {
+   "tag": "peek",
+   "ears": 4,
+   "visible": [],
+   "render": [
+    "H09 · 短束冲天",
+    "HairDetail · H09 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  },
+  {
+   "tag": "restored",
+   "ears": 4,
+   "visible": [
+    "H09 · 短束冲天",
+    "HairDetail · H09 玉坠",
+    "HairDetail · 斜绺"
+   ],
+   "render": [
+    "H09 · 短束冲天",
+    "HairDetail · H09 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  },
+  {
+   "tag": "undo",
+   "ears": 1,
+   "visible": [
+    "H09 · 短束冲天",
+    "HairDetail · H09 玉坠",
+    "HairDetail · 斜绺"
+   ],
+   "render": [
+    "H09 · 短束冲天",
+    "HairDetail · H09 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  },
+  {
+   "tag": "redo",
+   "ears": 4,
+   "visible": [
+    "H09 · 短束冲天",
+    "HairDetail · H09 玉坠",
+    "HairDetail · 斜绺"
+   ],
+   "render": [
+    "H09 · 短束冲天",
+    "HairDetail · H09 玉坠",
+    "HairDetail · 斜绺"
+   ]
+  }
+ ]
+}

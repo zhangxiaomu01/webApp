@@ -1,0 +1,39 @@
+{
+ "sha256": "79b8eeb52e89f2dbdf571640afaa1894fe13e804808f9b6e45ab6da56af53f96",
+ "poses": 392,
+ "totals": {
+  "H04-Fringe": 56,
+  "H04-Hairpin": 56,
+  "H09-Fringe": 56,
+  "H09-Hairpin": 56,
+  "H13-Fringe": 56,
+  "H13-Hairpin": 56,
+  "H14-Fringe": 56,
+  "H14-Hairpin": 56,
+  "H15-Fringe": 56,
+  "H15-Hairpin": 56,
+  "H16-Fringe": 56,
+  "H16-Hairpin": 56,
+  "H18-Fringe": 56,
+  "H18-Hairpin": 56
+ },
+ "disjoint": {},
+ "gap": {},
+ "examples": [],
+ "minimum_overlap": {
+  "H04-Fringe": 390,
+  "H04-Hairpin": 14,
+  "H09-Fringe": 436,
+  "H09-Hairpin": 55,
+  "H13-Fringe": 436,
+  "H13-Hairpin": 96,
+  "H14-Fringe": 399,
+  "H14-Hairpin": 132,
+  "H15-Fringe": 472,
+  "H15-Hairpin": 52,
+  "H16-Fringe": 399,
+  "H16-Hairpin": 68,
+  "H18-Fringe": 399,
+  "H18-Hairpin": 93
+ }
+}

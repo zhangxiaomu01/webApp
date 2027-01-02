@@ -1,0 +1,171 @@
+{
+  "source": "8652738ac654b3a79d9572d7c2b506d64b73f7adcba13ee4d488701c1b983262",
+  "iris_vertices": 138,
+  "tested": 3456,
+  "definition": "Each count is one sex / face / paired eyes / side / angle. No hair.",
+  "groups": {
+    "0-0": {
+      "n": 288,
+      "missing_near": 0,
+      "visible_far": 288,
+      "low_near": 13,
+      "max_far": 41,
+      "first_missing": null,
+      "peak_far": [
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    "0-45": {
+      "n": 288,
+      "missing_near": 0,
+      "visible_far": 288,
+      "low_near": 13,
+      "max_far": 40,
+      "first_missing": null,
+      "peak_far": [
+        0,
+        6,
+        2,
+        -1
+      ]
+    },
+    "0-65": {
+      "n": 288,
+      "missing_near": 0,
+      "visible_far": 286,
+      "low_near": 13,
+      "max_far": 30,
+      "first_missing": null,
+      "peak_far": [
+        1,
+        2,
+        12,
+        -1
+      ]
+    },
+    "0-75": {
+      "n": 288,
+      "missing_near": 0,
+      "visible_far": 288,
+      "low_near": 11,
+      "max_far": 37,
+      "first_missing": null,
+      "peak_far": [
+        0,
+        5,
+        8,
+        1
+      ]
+    },
+    "0-85": {
+      "n": 288,
+      "missing_near": 0,
+      "visible_far": 288,
+      "low_near": 9,
+      "max_far": 12,
+      "first_missing": null,
+      "peak_far": [
+        1,
+        6,
+        3,
+        1
+      ]
+    },
+    "0-90": {
+      "n": 288,
+      "missing_near": 0,
+      "visible_far": 0,
+      "low_near": 7,
+      "max_far": 0,
+      "first_missing": null,
+      "peak_far": null
+    },
+    "38-0": {
+      "n": 288,
+      "missing_near": 0,
+      "visible_far": 288,
+      "low_near": 12,
+      "max_far": 41,
+      "first_missing": null,
+      "peak_far": [
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    "38-45": {
+      "n": 288,
+      "missing_near": 0,
+      "visible_far": 288,
+      "low_near": 13,
+      "max_far": 37,
+      "first_missing": null,
+      "peak_far": [
+        0,
+        1,
+        2,
+        -1
+      ]
+    },
+    "38-65": {
+      "n": 288,
+      "missing_near": 0,
+      "visible_far": 280,
+      "low_near": 11,
+      "max_far": 25,
+      "first_missing": null,
+      "peak_far": [
+        1,
+        5,
+        9,
+        -1
+      ]
+    },
+    "38-75": {
+      "n": 288,
+      "missing_near": 0,
+      "visible_far": 235,
+      "low_near": 9,
+      "max_far": 52,
+      "first_missing": null,
+      "peak_far": [
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    "38-85": {
+      "n": 288,
+      "missing_near": 0,
+      "visible_far": 288,
+      "low_near": 8,
+      "max_far": 32,
+      "first_missing": null,
+      "peak_far": [
+        1,
+        4,
+        4,
+        1
+      ]
+    },
+    "38-90": {
+      "n": 288,
+      "missing_near": 0,
+      "visible_far": 288,
+      "low_near": 7,
+      "max_far": 18,
+      "first_missing": null,
+      "peak_far": [
+        1,
+        2,
+        1,
+        1
+      ]
+    }
+  }
+}

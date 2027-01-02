@@ -1,0 +1,105 @@
+{
+  "source": "6e487869500be31f9913795e7de7a5794a804a53ae78867877f8cae782385911",
+  "views": {
+    "thin-Sweep7-25": {
+      "arm": 2549,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Sweep7-38": {
+      "arm": 2292,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Sweep48-25": {
+      "arm": 768,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Sweep48-38": {
+      "arm": 893,
+      "visible": 0,
+      "examples": []
+    },
+    "tall-Thrust9-25": {
+      "arm": 2025,
+      "visible": 0,
+      "examples": []
+    },
+    "tall-Thrust9-38": {
+      "arm": 1764,
+      "visible": 0,
+      "examples": []
+    },
+    "tall-Thrust10-25": {
+      "arm": 1748,
+      "visible": 2,
+      "examples": [
+        [
+          168,
+          174,
+          2441
+        ],
+        [
+          169,
+          173,
+          2444
+        ]
+      ]
+    },
+    "tall-Thrust10-38": {
+      "arm": 1559,
+      "visible": 0,
+      "examples": []
+    },
+    "tall-Thrust20-25": {
+      "arm": 2422,
+      "visible": 2,
+      "examples": [
+        [
+          167,
+          175,
+          2422
+        ],
+        [
+          168,
+          174,
+          2427
+        ]
+      ]
+    },
+    "tall-Thrust20-38": {
+      "arm": 1982,
+      "visible": 7,
+      "examples": [
+        [
+          163,
+          197,
+          2437
+        ],
+        [
+          164,
+          196,
+          2437
+        ],
+        [
+          165,
+          195,
+          2410
+        ]
+      ]
+    },
+    "tall-Rise11-25": {
+      "arm": 1887,
+      "visible": 0,
+      "examples": []
+    },
+    "tall-Rise11-38": {
+      "arm": 1771,
+      "visible": 0,
+      "examples": []
+    }
+  },
+  "arm_probes": 21660,
+  "exposed": 11
+}

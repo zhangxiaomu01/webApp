@@ -1,0 +1,514 @@
+{
+  "source": "79b8eeb52e89f2dbdf571640afaa1894fe13e804808f9b6e45ab6da56af53f96",
+  "views": {
+    "wide-Sweep22-0-38": {
+      "arm": 253,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep22-0-9": {
+      "arm": 801,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep22-45-38": {
+      "arm": 233,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep22-45-9": {
+      "arm": 730,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep22-90-38": {
+      "arm": 240,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep22-90-9": {
+      "arm": 674,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep22-135-38": {
+      "arm": 196,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep22-135-9": {
+      "arm": 592,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep22-180-38": {
+      "arm": 220,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep22-180-9": {
+      "arm": 714,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep22-225-38": {
+      "arm": 272,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep22-225-9": {
+      "arm": 992,
+      "visible": 9,
+      "examples": [
+        [
+          196,
+          201,
+          888
+        ],
+        [
+          197,
+          200,
+          885
+        ],
+        [
+          199,
+          199,
+          884
+        ]
+      ]
+    },
+    "wide-Sweep22-270-38": {
+      "arm": 279,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep22-270-9": {
+      "arm": 931,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep22-315-38": {
+      "arm": 244,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep22-315-9": {
+      "arm": 716,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep39-0-38": {
+      "arm": 246,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep39-0-9": {
+      "arm": 1046,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep39-45-38": {
+      "arm": 230,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep39-45-9": {
+      "arm": 751,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep39-90-38": {
+      "arm": 209,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep39-90-9": {
+      "arm": 586,
+      "visible": 2,
+      "examples": [
+        [
+          53,
+          223,
+          889
+        ],
+        [
+          54,
+          222,
+          892
+        ]
+      ]
+    },
+    "wide-Sweep39-135-38": {
+      "arm": 230,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep39-135-9": {
+      "arm": 809,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep39-180-38": {
+      "arm": 213,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep39-180-9": {
+      "arm": 624,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep39-225-38": {
+      "arm": 161,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep39-225-9": {
+      "arm": 442,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep39-270-38": {
+      "arm": 135,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep39-270-9": {
+      "arm": 388,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep39-315-38": {
+      "arm": 194,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Sweep39-315-9": {
+      "arm": 591,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-0-38": {
+      "arm": 188,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-0-9": {
+      "arm": 509,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-45-38": {
+      "arm": 247,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-45-9": {
+      "arm": 883,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-90-38": {
+      "arm": 240,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-90-9": {
+      "arm": 688,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-135-38": {
+      "arm": 210,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-135-9": {
+      "arm": 608,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-180-38": {
+      "arm": 196,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-180-9": {
+      "arm": 471,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-225-38": {
+      "arm": 255,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-225-9": {
+      "arm": 898,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-270-38": {
+      "arm": 243,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-270-9": {
+      "arm": 650,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-315-38": {
+      "arm": 182,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Thrust27-315-9": {
+      "arm": 432,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-0-38": {
+      "arm": 145,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-0-9": {
+      "arm": 645,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-45-38": {
+      "arm": 217,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-45-9": {
+      "arm": 811,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-90-38": {
+      "arm": 231,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-90-9": {
+      "arm": 797,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-135-38": {
+      "arm": 244,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-135-9": {
+      "arm": 790,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-180-38": {
+      "arm": 214,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-180-9": {
+      "arm": 411,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-225-38": {
+      "arm": 256,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-225-9": {
+      "arm": 934,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-270-38": {
+      "arm": 250,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-270-9": {
+      "arm": 895,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-315-38": {
+      "arm": 150,
+      "visible": 0,
+      "examples": []
+    },
+    "thin-Rise39-315-9": {
+      "arm": 558,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-0-38": {
+      "arm": 205,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-0-9": {
+      "arm": 695,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-45-38": {
+      "arm": 261,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-45-9": {
+      "arm": 882,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-90-38": {
+      "arm": 277,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-90-9": {
+      "arm": 868,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-135-38": {
+      "arm": 258,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-135-9": {
+      "arm": 856,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-180-38": {
+      "arm": 249,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-180-9": {
+      "arm": 694,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-225-38": {
+      "arm": 229,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-225-9": {
+      "arm": 754,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-270-38": {
+      "arm": 196,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-270-9": {
+      "arm": 669,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-315-38": {
+      "arm": 182,
+      "visible": 0,
+      "examples": []
+    },
+    "wide-Thrust27-315-9": {
+      "arm": 561,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-0-38": {
+      "arm": 216,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-0-9": {
+      "arm": 900,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-45-38": {
+      "arm": 207,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-45-9": {
+      "arm": 784,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-90-38": {
+      "arm": 245,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-90-9": {
+      "arm": 771,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-135-38": {
+      "arm": 285,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-135-9": {
+      "arm": 1022,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-180-38": {
+      "arm": 277,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-180-9": {
+      "arm": 821,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-225-38": {
+      "arm": 234,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-225-9": {
+      "arm": 775,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-270-38": {
+      "arm": 212,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-270-9": {
+      "arm": 715,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-315-38": {
+      "arm": 193,
+      "visible": 0,
+      "examples": []
+    },
+    "short-Rise39-315-9": {
+      "arm": 639,
+      "visible": 0,
+      "examples": []
+    }
+  },
+  "arm_probes": 45522,
+  "exposed": 11
+}

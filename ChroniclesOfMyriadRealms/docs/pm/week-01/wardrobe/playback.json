@@ -1,0 +1,39 @@
+{
+  "blend": "79b8eeb52e89f2dbdf571640afaa1894fe13e804808f9b6e45ab6da56af53f96",
+  "browser": "159.0.4402.78",
+  "reports": [
+    {
+      "id": "movie",
+      "duration": 112,
+      "width": 672,
+      "height": 480,
+      "total": 3360,
+      "dropped": 5,
+      "stalls": 0,
+      "samples": 32,
+      "last": 112
+    },
+    {
+      "id": "turn",
+      "duration": 72,
+      "width": 672,
+      "height": 480,
+      "total": 2160,
+      "dropped": 1,
+      "stalls": 0,
+      "samples": 21,
+      "last": 72
+    },
+    {
+      "id": "studio",
+      "duration": 24,
+      "width": 960,
+      "height": 600,
+      "total": 720,
+      "dropped": 0,
+      "stalls": 0,
+      "samples": 7,
+      "last": 24
+    }
+  ]
+}

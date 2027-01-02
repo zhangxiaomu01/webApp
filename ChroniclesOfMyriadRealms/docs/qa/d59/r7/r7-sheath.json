@@ -1,0 +1,242 @@
+{
+ "sha256": "787c3ed24c703d54ba6fb1d5a51c2c5d9a89e7fed3916b3b578f45c4610ec7b6",
+ "poses": 1431,
+ "groups": {
+  "W06-Idle": {
+   "n": 53,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W06-Walk": {
+   "n": 53,
+   "gaps": 35,
+   "max_gap": 0.014797,
+   "peak": 41
+  },
+  "W06-Run": {
+   "n": 37,
+   "gaps": 10,
+   "max_gap": 0.031401,
+   "peak": 5
+  },
+  "W06-Draw": {
+   "n": 22,
+   "gaps": 7,
+   "max_gap": 0.005582,
+   "peak": 8
+  },
+  "W06-Cut": {
+   "n": 73,
+   "gaps": 7,
+   "max_gap": 0.018922,
+   "peak": 26
+  },
+  "W06-Rise": {
+   "n": 70,
+   "gaps": 23,
+   "max_gap": 0.022785,
+   "peak": 15
+  },
+  "W06-Thrust": {
+   "n": 61,
+   "gaps": 20,
+   "max_gap": 0.019538,
+   "peak": 20
+  },
+  "W06-Sweep": {
+   "n": 77,
+   "gaps": 13,
+   "max_gap": 0.020957,
+   "peak": 28
+  },
+  "W06-Return": {
+   "n": 31,
+   "gaps": 10,
+   "max_gap": 0.005728,
+   "peak": 18
+  },
+  "W05-Idle": {
+   "n": 53,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W05-Walk": {
+   "n": 53,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W05-Run": {
+   "n": 37,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W05-Draw": {
+   "n": 22,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W05-Cut": {
+   "n": 73,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W05-Rise": {
+   "n": 70,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W05-Thrust": {
+   "n": 61,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W05-Sweep": {
+   "n": 77,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W05-Return": {
+   "n": 31,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W09-Idle": {
+   "n": 53,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W09-Walk": {
+   "n": 53,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W09-Run": {
+   "n": 37,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W09-Draw": {
+   "n": 22,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W09-Cut": {
+   "n": 73,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W09-Rise": {
+   "n": 70,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W09-Thrust": {
+   "n": 61,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W09-Sweep": {
+   "n": 77,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  },
+  "W09-Return": {
+   "n": 31,
+   "gaps": 0,
+   "max_gap": 0.0,
+   "peak": 0
+  }
+ },
+ "focus": {
+  "W06-Idle7": [
+   30,
+   0.0
+  ],
+  "W06-Idle15": [
+   18,
+   0.0
+  ],
+  "W06-Idle25": [
+   72,
+   0.0
+  ],
+  "W06-Cut7": [
+   0,
+   0.001667
+  ],
+  "W06-Cut15": [
+   232,
+   0.0
+  ],
+  "W06-Cut25": [
+   0,
+   0.018726
+  ],
+  "W05-Idle7": [
+   24,
+   0.0
+  ],
+  "W05-Idle15": [
+   24,
+   0.0
+  ],
+  "W05-Idle25": [
+   24,
+   0.0
+  ],
+  "W05-Cut7": [
+   24,
+   0.0
+  ],
+  "W05-Cut15": [
+   155,
+   0.0
+  ],
+  "W05-Cut25": [
+   23,
+   0.0
+  ],
+  "W09-Idle7": [
+   359,
+   0.0
+  ],
+  "W09-Idle15": [
+   357,
+   0.0
+  ],
+  "W09-Idle25": [
+   342,
+   0.0
+  ],
+  "W09-Cut7": [
+   476,
+   0.0
+  ],
+  "W09-Cut15": [
+   363,
+   0.0
+  ],
+  "W09-Cut25": [
+   73,
+   0.0
+  ]
+ }
+}

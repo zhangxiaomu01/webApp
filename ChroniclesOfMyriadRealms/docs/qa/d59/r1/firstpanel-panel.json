@@ -1,0 +1,250 @@
+{
+  "sha256": "acdd3e746aebc4734e2469bb562f53a63e9c4836cd12a8612faadefaf4703af3",
+  "version": "5.3.0",
+  "errors": [],
+  "frames": {
+    "Return": [
+      0,
+      30,
+      [
+        0.0,
+        30.0
+      ]
+    ],
+    "Run": [
+      0,
+      36,
+      [
+        0.0,
+        36.0
+      ]
+    ],
+    "Walk": [
+      0,
+      52,
+      [
+        0.0,
+        52.0
+      ]
+    ],
+    "Sweep": [
+      0,
+      76,
+      [
+        0.0,
+        76.0
+      ]
+    ],
+    "Rise": [
+      0,
+      69,
+      [
+        0.0,
+        69.0
+      ]
+    ],
+    "Cut": [
+      0,
+      72,
+      [
+        0.0,
+        72.0
+      ]
+    ],
+    "Thrust": [
+      0,
+      60,
+      [
+        0.0,
+        60.0
+      ]
+    ],
+    "Draw": [
+      0,
+      21,
+      [
+        0.0,
+        21.0
+      ]
+    ],
+    "Fit": [
+      0,
+      1,
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "Idle": [
+      0,
+      52,
+      [
+        0.0,
+        52.0
+      ]
+    ]
+  },
+  "views": [
+    [
+      "白芦津",
+      true
+    ],
+    [
+      "侧脸",
+      false
+    ],
+    [
+      "斜面",
+      false
+    ],
+    [
+      "正脸",
+      false
+    ],
+    [
+      "后发",
+      false
+    ],
+    [
+      "全身",
+      false
+    ],
+    [
+      "白芦津",
+      true
+    ],
+    [
+      "全身",
+      false
+    ]
+  ],
+  "embedded_matches_source": true,
+  "embedded_sha256": "8bd5ec964fc3515fc7f19893cce1a72c6fa2a13953e08e30e42d4e2b854bdb25",
+  "operator_sha256": "1a04c5c8496c44218b41c98ab4b3ba4ec34fc5e79683c85fdd58320f2008091a",
+  "missing": [
+    3,
+    6,
+    7,
+    8,
+    9
+  ],
+  "samples": {
+    "1701": {
+      "Face": 1,
+      "FaceType": 3,
+      "Eyes": 1,
+      "Brows": 1,
+      "Nose": 1,
+      "Ears": 1,
+      "Mouth": 2,
+      "Hair": 20,
+      "Build": 1,
+      "Trinket": 0,
+      "Costume": 1
+    },
+    "1702": {
+      "Face": 0,
+      "FaceType": 4,
+      "Eyes": 5,
+      "Brows": 8,
+      "Nose": 2,
+      "Ears": 3,
+      "Mouth": 4,
+      "Hair": 15,
+      "Build": 1,
+      "Trinket": 0,
+      "Costume": 1
+    },
+    "7781": {
+      "Face": 1,
+      "FaceType": 6,
+      "Eyes": 4,
+      "Brows": 4,
+      "Nose": 2,
+      "Ears": 3,
+      "Mouth": 3,
+      "Hair": 19,
+      "Build": 1,
+      "Trinket": 1,
+      "Costume": 4
+    },
+    "45": {
+      "Face": 0,
+      "FaceType": 1,
+      "Eyes": 3,
+      "Brows": 4,
+      "Nose": 2,
+      "Ears": 4,
+      "Mouth": 2,
+      "Hair": 23,
+      "Build": 5,
+      "Trinket": 0,
+      "Costume": 0
+    },
+    "56": {
+      "Face": 0,
+      "FaceType": 5,
+      "Eyes": 10,
+      "Brows": 8,
+      "Nose": 1,
+      "Ears": 4,
+      "Mouth": 4,
+      "Hair": 23,
+      "Build": 5,
+      "Trinket": 1,
+      "Costume": 0
+    },
+    "70": {
+      "Face": 1,
+      "FaceType": 2,
+      "Eyes": 10,
+      "Brows": 3,
+      "Nose": 1,
+      "Ears": 4,
+      "Mouth": 3,
+      "Hair": 8,
+      "Build": 5,
+      "Trinket": 1,
+      "Costume": 0
+    },
+    "72": {
+      "Face": 1,
+      "FaceType": 2,
+      "Eyes": 2,
+      "Brows": 4,
+      "Nose": 1,
+      "Ears": 4,
+      "Mouth": 4,
+      "Hair": 17,
+      "Build": 5,
+      "Trinket": 2,
+      "Costume": 4
+    },
+    "999999": {
+      "Face": 1,
+      "FaceType": 4,
+      "Eyes": 12,
+      "Brows": 5,
+      "Nose": 4,
+      "Ears": 4,
+      "Mouth": 3,
+      "Hair": 18,
+      "Build": 4,
+      "Trinket": 0,
+      "Costume": 5
+    },
+    "1": {
+      "Face": 1,
+      "FaceType": 6,
+      "Eyes": 12,
+      "Brows": 6,
+      "Nose": 4,
+      "Ears": 4,
+      "Mouth": 4,
+      "Hair": 16,
+      "Build": 1,
+      "Trinket": 1,
+      "Costume": 2
+    }
+  }
+}

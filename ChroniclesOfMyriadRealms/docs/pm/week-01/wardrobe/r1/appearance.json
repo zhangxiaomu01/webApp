@@ -1,0 +1,29 @@
+{
+  "blend": "5d9acde68ef4decb1fcab5173c83cc54c733c4de9a2057a459a291940e369719",
+  "glb": "b61aaef5d8868250d9d0c30736a7984a4d3aac6f773079a0b075c762514a0127",
+  "meshes": [
+    "Body",
+    "FaceF",
+    "FaceM",
+    "HairLong",
+    "HairPony",
+    "Pendant",
+    "Sachet",
+    "Scabbard",
+    "Sword",
+    "RobeWhite",
+    "RobeJade",
+    "RobePlum",
+    "RobeNight",
+    "RobePine",
+    "MaleBinding"
+  ],
+  "robes": [
+    "RobeWhite",
+    "RobeJade",
+    "RobePlum",
+    "RobeNight",
+    "RobePine"
+  ],
+  "source": "Human.blend"
+}

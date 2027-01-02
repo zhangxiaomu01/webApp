@@ -1,0 +1,42 @@
+{
+ "H11": {
+  "frames": 48,
+  "pixel_equal": 0,
+  "peak": [
+   4011,
+   "w-h11-s14-90-0"
+  ]
+ },
+ "H19": {
+  "frames": 12,
+  "pixel_equal": 0,
+  "peak": [
+   4291,
+   "w-h19-s18-225-1"
+  ]
+ },
+ "H22": {
+  "frames": 14,
+  "pixel_equal": 14,
+  "peak": [
+   0,
+   "tn-h22-run30-90-0"
+  ]
+ },
+ "H10": {
+  "frames": 8,
+  "pixel_equal": 8,
+  "peak": [
+   0,
+   "h10-draw-9-90"
+  ]
+ },
+ "H21": {
+  "frames": 54,
+  "pixel_equal": 1,
+  "peak": [
+   3178,
+   "h21-Cut26--121-g1"
+  ]
+ }
+}

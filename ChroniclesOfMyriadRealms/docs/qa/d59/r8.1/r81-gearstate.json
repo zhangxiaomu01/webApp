@@ -1,0 +1,17 @@
+{
+ "sha256": "79b8eeb52e89f2dbdf571640afaa1894fe13e804808f9b6e45ab6da56af53f96",
+ "samples": 6048,
+ "errors": [],
+ "changed": {
+  "H11-Cut": 8,
+  "H11-Rise": 8,
+  "H11-Sweep": 8,
+  "H19-Cut": 8,
+  "H19-Rise": 8,
+  "H19-Sweep": 8,
+  "H21-Cut": 32
+ },
+ "checks": 2688,
+ "reference": "0db3aee84b9109d84daf7b62d860ce88af02e271edb6d95edb933a0860add762",
+ "combined": "dcfec45c9e3f8edc556638cadefd8467d926f56d2b899277cc71b0d029cc8be6"
+}
