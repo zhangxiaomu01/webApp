@@ -50,7 +50,7 @@ summary{cursor:pointer}hr{margin:24px 0;border:0;border-top:1px solid #b29d77}
 @media(max-width:800px){main{padding:15px}#collection,#samples{grid-template-columns:repeat(3,1fr)}#one{grid-template-columns:1fr}button{padding:5px 7px}#detail .pair{grid-template-columns:1fr}}
 </style>
 <main><header><div><small>大千录　 /　 人族 · 三维对照</small><h1>白芦津试衣间</h1></div>
-<div class="line"><a href="../costumes-01/Review.html">十套概念定稿</a><a href="README.md">操作说明</a><a href="iterations.md">迭代记录</a></div></header>
+<div class="line"><a href="../brows/Review.html"><strong>原脸 · 眉眼四式</strong></a><a href="../costumes-01/Review.html">十套概念定稿</a><a href="README.md">操作说明</a><a href="iterations.md">迭代记录</a></div></header>
 <nav id="tabs"></nav>
 <div id="clothes">
 <p>点衣装看原画和男女同款，方向键切换款式。桌面宽屏以原始尺寸显示站姿。</p>
@@ -65,6 +65,7 @@ summary{cursor:pointer}hr{margin:24px 0;border:0;border-top:1px solid #b29d77}
 <p><strong>动作对照</strong>　同样六人，按九段动画、八个朝向逐帧取样。常规视距和近景各比较 22,896 张。常规视距的颜色通道最大相差 1 级。近景有 3 个像素相差超过 1 级，都在男修突刺第 31 帧，最大相差 8 级。<a href="iterations.md">复测条件与限制</a></p>
 </div>
 <div id="make" hidden>
+<p>当前眉眼请看<a href="../brows/Review.html">原版脸型与四组新眉眼</a>。旧版五官仅留作对照。</p>
 <h2 id="sampleTitle"></h2><div class="bar" id="variants"></div><p id="sampleNote"></p><div id="samples"></div>
 </div>
 <div id="reel" hidden>
@@ -95,6 +96,7 @@ summary{cursor:pointer}hr{margin:24px 0;border:0;border-top:1px solid #b29d77}
 </div>
 <div id="studies" hidden>
 <h2>Blender 部件近景</h2>
+<p>脸型与眼型为上版存档。<a href="../brows/Review.html">查看新版眉眼近景</a></p>
 <p>每组尽量只换一个部位，点图打开原尺寸。正交镜头下看形体，游戏内的整体效果请切到「发式与五官」或「六组试搭」。</p>
 <div id="parts" class="bar"></div><p id="about"></p><div id="features"></div>
 <p><a href="study/manifest.json">各图的模型、参数与镜头记录</a></p>
@@ -115,7 +117,7 @@ summary{cursor:pointer}hr{margin:24px 0;border:0;border-top:1px solid #b29d77}
 <p>发髻及长辫的局部避让由 Blender 控制。静态导出的试搭网格不包含这一层动画。<a href="Studio.mp4">打开录像</a> · <a href="studio.json">动作参数</a></p>
 </div>
 <div id="seeds" hidden>
-<h2>连续二十四位行人</h2>
+<h2>连续二十四位行人 · 旧版种子存档</h2>
 <p>在 Blender 恢复原作女修、解开所有小锁，输入 2720 至 2743 的任一个种子，再点「按种子搭配」。这里按生成顺序逐个带回同一位置拍摄，身高固定为 100。可以观察连续生成时衣装和脸型的重复程度。</p>
 <div class="bar" id="walkers"></div><div id="roster"></div>
 <p>每格为单独拍摄的角色，不能用来估计同屏人数。<a href="roster/appearance.json">各人参数</a> · <a href="roster/review.log">拍摄日志</a></p>
@@ -123,7 +125,7 @@ summary{cursor:pointer}hr{margin:24px 0;border:0;border-top:1px solid #b29d77}
 <hr>
 <small>实拍说明</small>
 <p>图像来自独立的 Godot 对照工程。Blender 模型临时导入原镇，保留 38° 正交镜头、昼夜光照和服装材质。俯视近景倍率 2.45，跑动与剑式各取一个动作帧。图中按窗口大小等比显示，点击文件链接可看原尺寸。</p>
-<p>衣装和发型使用原版脸。五官组同时变化脸型、眉眼、鼻、嘴与耳，前六组女修，后六组男修。捏脸在 Blender 工程中连续可调。此页展示选定的渲染结果。</p>
+<p>本页保留 R8.1 的搭配记录。新版保留男女原版脸型，改用<a href="../brows/Review.html">四种眉毛与上眼睑搭配</a>。后续角色以制作人审阅结果为准。</p>
 <details><summary>查看源文件和验证记录</summary><p><a href="plates/appearance.json">工程哈希与组合参数</a>　<a href="plates/review.log">采集日志</a>　<a href="../../../qa/d59/README.md">独立 QA</a></p></details>
 </main>
 <dialog id="detail"><div class="line"><button id="prev">← 上一套</button><strong id="label"></strong><button id="next">下一套 →</button><button id="close">关闭 ×</button></div>
@@ -173,7 +175,7 @@ function toggle(i){
 }
 function samples(){
  const faces=style===2
- $('sampleTitle').innerText=faces?'十二组五官搭配':'二十四款发式'
+ $('sampleTitle').innerText=faces?'旧版十二组五官搭配':'二十四款发式'
  $('sampleNote').innerText=faces?'每组是不同的面部组合，编号对应眼型。点开可看原尺寸。':'同一位白衣女修穿月白。切到背面，比较发束数量、发尾长度与背剑的关系。'
  $('samples').innerHTML=Array.from({length:faces?12:24},(_,i)=>faces?tile('plates/Face'+pad(i+1)+'.png','F'+pad(i%6+1)+' · E'+pad(i+1)):tile('plates/H'+pad(i+1)+(style?'-back':'-front')+'.png','H'+pad(i+1)+' '+hair[i])).join('')
 }
@@ -328,7 +330,7 @@ controls('sex',['女修','男修'],i=>{sex=i;list()})
 controls('inspect',['白芦津实拍','Blender 正背近景'],i=>{fit=i;show(active)})
 controls('angles',titles,i=>{view=i;list()})
 controls('toggle',['本轮复拍','指定原图'],toggle)
-controls('variants',['发式 · 正面','发式 · 背面','五官搭配'],i=>{style=i;samples()})
+controls('variants',['发式 · 正面','发式 · 背面','旧版五官'],i=>{style=i;samples()})
 $('prev').onclick=()=>show(active-1);$('next').onclick=()=>show(active+1);$('close').onclick=()=>$('detail').close()
 $('detail').onkeydown=e=>{if(e.key==='ArrowLeft')show(active-1);if(e.key==='ArrowRight')show(active+1)}
 list();toggle(0)

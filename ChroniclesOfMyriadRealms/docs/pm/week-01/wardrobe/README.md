@@ -1,5 +1,7 @@
 # 大千录 · 白芦津试衣间
 
+**更新**　先看 [D61 原脸与四组新眉眼](../brows/Review.html)，也可以[用 Blender 实际切换](../../../tech/d61/README.md)。下文保留 D59 的捏脸和种子试装记录。
+
 [制作人指定参考](../realtime/people.png) · [十套二维定稿](../costumes-01/Review.html) · [白芦津实拍](Review.html) · [逐轮验收](iterations.md) · [独立 QA](../../../qa/d59/README.md)
 
 ## 看哪一份

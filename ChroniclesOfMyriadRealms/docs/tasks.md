@@ -1,5 +1,7 @@
 # 《大千录》任务板
 
+**D61 原脸与眉眼小样待审**　[验收范围](pm/week-01/minutes.md#d61) · [白芦津对照](pm/week-01/brows/Review.html) · [新版 Blender 入口](tech/d61/Open-D61.cmd) · [独立 QA](qa/d61/README.md)。新版只用男女原脸，四组眉眼和原作可切换。D59 旧版五官与种子图片留档。
+
 **D60 三维参考已复拍**　[六人基准](pm/week-01/realtime/people.png) · [执行范围](pm/week-01/minutes.md#d60)。指定六人同机位静帧逐像素一致。新增七套按同角度对照，八向动作单独核验。
 
 **D59 人族和衣装已交验，待制作人审阅**　[决策](pm/week-01/minutes.md#d59) · [十套定稿单文件](pm/week-01/costumes-01/Review.html) · [三维工程](../assets/HumanWardrobe/Human.blend) · [白芦津对照](pm/week-01/wardrobe/Review.html) · [逐轮记录](pm/week-01/wardrobe/iterations.md) · [独立 QA](qa/d59/r8.1/README.md)。北京时间 2027-01-02 14 时交验。R8.1 母版摘要前八位为 79B8EEB5。男女十套、发饰搭配、极端体型、背挂与动作复测已完成，剩余接触问题见独立 QA。保留 D57 R9 试玩。
