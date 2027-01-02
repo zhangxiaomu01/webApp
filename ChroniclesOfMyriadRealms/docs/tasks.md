@@ -1,5 +1,9 @@
 # 《大千录》任务板
 
+**人族眉眼与袖手已迭代五轮，待制作人审阅**　[D51](pm/week-01/minutes.md#d51) · [前后对照](pm/week-01/vroid-refine/Review.html) · [袖手局部](pm/week-01/vroid-refine/Wrists.png)。保留 D50 原始 VRM，静态试装已恢复双手，动态绑定未验证。
+
+**双人静帧待制作人审阅**　[D50](pm/week-01/minutes.md#d50) · [白芦津试装](pm/week-01/vroid-study/Review.html) · [双人 Blender 工程](pm/week-01/vroid-study/Daqianlu-VRoid.blend)。美术与 QA 已复核。原始骨架保留，试装尚未蒙皮，动作与换装待验证。
+
 **VRM 扩展配置完成**　[D49](pm/week-01/minutes.md#d49) · [工具与复装说明](../thirdPartyTool/VRM-Addon-for-Blender/README.md)。临时人形的 VRM 1.0 回读通过，实际 VRoid 角色的动作与材质复核待试。
 
 **人族部件组合初试完成**　[D48](pm/week-01/minutes.md#d48) · [试衣间](pm/week-01/human-kit/Review.html) · [Blender 样件](pm/week-01/human-kit/Daqianlu-Human.blend)。两套衣服共用抬臂姿势，后续需补手部、战斗形变与实景验证。

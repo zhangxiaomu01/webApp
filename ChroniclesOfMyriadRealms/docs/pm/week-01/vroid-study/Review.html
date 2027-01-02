@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大千录 · 白芦津人族试装</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#342b28;font:16px/1.75 "Microsoft YaHei",sans-serif}main{width:min(1120px,94%);margin:2.5em auto}header{border-top:4px solid #226359;border-bottom:1px solid #baaa90;padding:1em 0}header small{color:#97603e;letter-spacing:.19em}h1,h2{font-family:SimSun,serif;margin:.12em 0;color:#164f47}h2{font-size:1.22em}p,figure{margin:0}section{display:grid;grid-template-columns:1.55fr 1fr;gap:1.6em;margin:1.6em 0;align-items:center}img{display:block;max-width:100%;margin:auto}figcaption,footer{color:#6c5d50;font-size:.9em;margin:.5em 0}figure figcaption{text-align:center}nav{display:flex;flex-wrap:wrap;gap:.4em;margin:1em 0}button{font:inherit;color:#195b51;cursor:pointer;padding:.22em .88em;border:1px solid #c7bda7;border-radius:3px;background:transparent}button[aria-pressed=true]{background:#215a50;color:white}a{color:#12645e;text-underline-offset:.25em}article{border-top:1px solid #c9bda7;padding-top:1em}#size{display:flex;align-items:end;justify-content:space-evenly;gap:1em;flex-wrap:wrap;background:#eee8db;padding:1em 0}footer{border-top:1px solid #baa88b;padding:1em 0}#turn{background:#eee8da}#turn img{max-height:580px} @media(max-width:780px){section{grid-template-columns:1fr;gap:.7em}}
+</style>
+<main>
+<header><small>大千录　 /　 D50　 /　 角色试装</small><h1>白芦津 · 两位行者</h1><p>白衣女修与青衣男修　·　VRoid Studio 2.18.1　→　VRM 1.0　→　Blender 5.3</p></header>
+<section>
+<figure><a href="Bailu.png"><img src="Bailu.png" alt="左为新白衣，中央为原画，右为青衣"></a><figcaption>左为白衣试样　·　中间保留原画女修　·　右为青衣试样</figcaption></figure>
+<div><h2>丹房门前，先对照原画</h2><p>把两名模型放到同一高度的石街上，比较发髻、交领、袖口、腰饰与脚下投影。中间人物属于原画。左右两人由 Blender 渲染，尚未接入游戏。</p><p><a href="../figures/bailu-alchemy.png">丹房近景原画</a>　<a href="../figures/bailu-settlement.png">城镇全景原画</a></p></div>
+</section>
+<article>
+<section><div id="turn"><a id="large" href="Pair.png"><img id="portrait" src="Pair.png" alt="白衣与青衣正面"></a></div>
+<div><h2>同一身衣，换个方向看</h2>
+<nav aria-label="观察方位">
+<button aria-pressed="true" data-view="Pair">正面</button><button aria-pressed="false" data-view="Angle">斜侧</button><button aria-pressed="false" data-view="Side">侧面</button><button aria-pressed="false" data-view="Back">背后</button></nav>
+<p id="caption" aria-live="polite">正面俯角 20°。白衣拢袖，青衣单手收在身前。点击图片可看原始分辨率。</p>
+<h2 style="margin-top:1.4em">缩至游戏观察尺寸</h2>
+<div id="size"><figure><img src="Near.png" alt="近景原尺寸"><figcaption>近景约 144 像素</figcaption></figure><figure><img src="Town.png" alt="城镇原尺寸"><figcaption>城镇约 64 像素</figcaption></figure></div>
+<figcaption>浏览器缩放设为 100% 可按原图尺寸观察。远景主要靠白袍红绶与青色披肩辨认。</figcaption>
+</div></section></article>
+<footer><p>两份 VRoid 工程保留基础服装。Blender 里沿用了 D48 衣装，重新适配袖形、发饰、配剑和姿态。原始 VRM 骨架单独保留，试装副本只验证静帧，衣装尚未蒙皮。</p>
+<a href="Daqianlu-VRoid.blend">双人 Blender 工程</a>　白衣 <a href="Bai.vroid">VRoid</a> / <a href="Bai.vrm">VRM</a>　青衣 <a href="Qing.vroid">VRoid</a> / <a href="Qing.vrm">VRM</a>　<a href="README.md">试制记录</a></footer>
+</main>
+<script>
+const text={Pair:document.querySelector('#caption').textContent,Angle:'斜侧 36°。观察刘海对眉眼的遮挡，以及另一侧手掌的厚度。',Side:'侧面 90°。检查后发与剑鞘的前后位置、袖口与躯干的距离。',Back:'后侧 158°。比较女修横簪、长披发与男修束冠的轮廓。'};
+const buttons=document.querySelectorAll('button');
+for(const b of buttons)b.onclick=()=>{for(const t of buttons)t.setAttribute('aria-pressed',String(t===b));const key=b.dataset.view;const pic=document.querySelector('#portrait');pic.src=document.querySelector('#large').href=key+'.png';pic.alt='两人'+b.textContent;document.querySelector('#caption').textContent=text[key]};
+</script></html>

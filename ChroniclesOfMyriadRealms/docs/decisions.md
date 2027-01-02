@@ -53,6 +53,8 @@
 | <a id="d47"></a>[D47](pm/week-01/minutes.md#d47) | 制作人提供动作参考，已整理[长剑续招、收势与攻击位移](pm/week-01/jian-study/combo-notes.md)。供后续设计参考，连段参数待试。 |
 | <a id="d48"></a>[D48](pm/week-01/minutes.md#d48) | 制作人明确共用人体与部件组合。已交付 [Blender 试衣小样](pm/week-01/human-kit/Review.html)及[工具评估](pm/week-01/human-kit/README.md)。正式资产与工具路线待审。 |
 | <a id="d49"></a>[D49](pm/week-01/minutes.md#d49) | 按节点分批提交。VRoid 路径已记录，Blender 从项目 thirdPartyTool 加载 VRM 扩展。[工具配置与回读检查](../thirdPartyTool/VRM-Addon-for-Blender/README.md) |
+| <a id="d50"></a>[D50](pm/week-01/minutes.md#d50) | 制作人要求先试做 VRoid 男女角色，导入 Blender 对照 D12，经内部评审再展示。[静帧对照](pm/week-01/vroid-study/Review.html)待审，未决定量产路线。 |
+| <a id="d51"></a>[D51](pm/week-01/minutes.md#d51) | 制作人要求沿现有路线弱化大眼与同脸感，恢复女修双手，修正男修手袖关系。[五轮静帧](pm/week-01/vroid-refine/Review.html)待审。 |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 

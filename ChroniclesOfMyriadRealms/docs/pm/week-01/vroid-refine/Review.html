@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大千录 · 眉眼与袖手</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1080px,94%);color:#302720;background:#f8f5ec;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+header{margin-top:2rem;padding:.9em 0;border-top:4px solid #21574f}h1,h2{font-family:SimSun,serif;margin:0;color:#214f4d}small{color:#91603d;letter-spacing:.15em}p{margin:.6em 0}
+section{padding:1.3em 0;border-top:1px solid #cabda8}#compare,.lead{display:grid;gap:1rem;grid-template-columns:1fr 1fr;align-items:center}.lead{grid-template-columns:1.7fr 1fr}figure{margin:0;text-align:center}img{display:block;max-width:100%;margin:0 auto}figure img{height:auto}figcaption{font-size:.88rem;color:#6e5b4b;margin:.3em auto}a{color:#205e56;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:.5em;margin:1em 0}
+button{font:inherit;cursor:pointer;padding:.2em .8em;border:1px solid #ad9f85;color:#304c42;background:transparent;border-radius:.25em}button[aria-pressed=true]{background:#20584f;color:white}#view{max-height:630px}details{margin:1em 0}summary{cursor:pointer;color:#20584f}.raw{display:flex;justify-content:space-evenly;align-items:end;flex-wrap:wrap}
+@media(max-width:700px){#compare,.lead{grid-template-columns:1fr}}
+</style>
+<header><small>大千录　·　白芦津　 /　 D51</small><h1>眉眼与袖手</h1>第五轮　·　VRoid 人物底模　 /　 Blender 试装静帧</header>
+<section class="lead"><figure><a href="Bailu.png"><img src="Bailu.png" alt="新白衣、原画和新青衣"></a><figcaption>左为新版白衣，中间保留原画，右为新版青衣。背景来自丹房原画。</figcaption></figure>
+<div><h2>先看游戏里的大小</h2><p>白衣女修用圆脸和弧眉，青衣男修下颌较宽、眉眼偏平。两人都露出双手。场景用于比较尺度，尚未接入游戏。</p>
+<div class="raw"><figure><img src="Near.png" alt="近景"><figcaption>近景</figcaption></figure><figure><img src="Town.png" alt="远景"><figcaption>城镇</figcaption></figure></div></div></section>
+<section><h2>上一版与本轮</h2><div id="compare"><figure><img src="../vroid-study/Pair.png" alt="上一版拢袖"><figcaption>D50　女修拢袖，男修一手收在胸前</figcaption></figure><figure><a href="Pair.png"><img src="Pair.png" alt="新版自然垂手"></a><figcaption>D51　两人自然垂手，袖缘跟随腕部</figcaption></figure></div>
+<details><summary>对照更早的纯 Blender 白衣女修</summary><img src="../human-kit/views/front00000.png" alt="D48 早期比例与眉眼"></details></section>
+<section><h2>细看手腕、眉眼和遮挡</h2>
+<nav><button data-src="Wrists.png" aria-pressed="true">四只手</button><button data-src="Eyes.png">眉眼</button><button data-src="Pair.png">正面</button><button data-src="Left.png">左斜侧</button><button data-src="Angle.png">右斜侧</button><button data-src="Side.png">侧面</button><button data-src="Back.png">后侧</button></nav>
+<figure><a href="Wrists.png" id="full"><img id="view" src="Wrists.png" alt="四只手"></a><figcaption>点击图片查看原尺寸。局部使用单独的正交镜头。</figcaption></figure>
+<details><summary>查看前四轮调整</summary><div class="raw"><figure><a href="rounds/01.png"><img width="470" src="rounds/01.png" alt="恢复原始手部网格，初试小眼"></a><figcaption>01　恢复原始手部网格，初试小眼</figcaption></figure><figure><a href="rounds/02.png"><img width="470" src="rounds/02.png" alt="调整指节和下颌"></a><figcaption>02　调整指节和下颌</figcaption></figure><figure><a href="rounds/03.png"><img width="470" src="rounds/03.png" alt="收整衣褶、眼线和袖口"></a><figcaption>03　收整衣褶、眼线和袖口</figcaption></figure><figure><a href="rounds/04.png"><img width="470" src="rounds/04.png" alt="复核袖缘、发色和拇指"></a><figcaption>04　复核袖缘、发色和拇指</figcaption></figure></div></details>
+</section>
+<section><p>源 VRM 保留两套骨架。试装副本依据原脸轮廓重建面部并单独制作五官，手部从指骨摆好姿势后的网格取样。衣装和新脸尚未绑定。</p>
+<a href="Daqianlu-Rest.blend">打开 Blender 工程</a>　<a href="README.md">试制记录</a>　<a href="../vroid-study/Review.html">上一版</a>　<a href="../human-kit/Review.html">纯 Blender 版</a></section>
+<script>
+const tabs=document.querySelectorAll('button');for(const b of tabs)b.onclick=()=>{for(const t of tabs)t.setAttribute('aria-pressed',String(t===b));const p=document.getElementById('view');p.src=document.getElementById('full').href=b.dataset.src;p.alt=b.textContent}
+</script></html>
