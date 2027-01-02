@@ -31,6 +31,17 @@ public partial class Main : Node2D
     Vector2 Mid(int c) => new(X(c) * S + 18, Y(c) * S + 18);
     Vector2 Project(Vector2 pos) => (pos - camera) * zoom + center;
     static string ActorId(int id) => "npc" + (id % 5 + 1);
+    Window? motionWindow;
+    void WatchFocus()
+    {
+        motionWindow = GetWindow();
+        motionWindow.FocusExited += motionHeld.Clear;
+    }
+    public override void _ExitTree()
+    {
+        if (GodotObject.IsInstanceValid(motionWindow)) motionWindow!.FocusExited -= motionHeld.Clear;
+        motionWindow = null;
+    }
     public override void _Ready()
     {
         if (args.Contains("--selftest"))
@@ -56,7 +67,8 @@ public partial class Main : Node2D
         }
         Reset(World.Create(1701));
         paused = args.Contains("--capture") || args.Contains("--paused");
-        if (args.Contains("--jian-study")) BeginStudy(StudyProfile.Jian);
+        if (args.Contains("--bailu-motion")) BeginBailu();
+        else if (args.Contains("--jian-study")) BeginStudy(StudyProfile.Jian);
         else if (args.Contains("--weapon-study")) BeginStudy(StudyProfile.Weapon);
     }
     void Reset(World world)
@@ -152,6 +164,7 @@ public partial class Main : Node2D
     public override void _Process(double delta)
     {
         if (w == null) return;
+        if (bailu) { ProcessBailu(delta); return; }
         if (IsStudy) { ProcessStudy(delta); return; }
         clock += delta; step -= delta; notice -= delta; walk -= delta; flash -= delta;
         if (args.Contains("--capture")) Capture();
@@ -202,6 +215,7 @@ public partial class Main : Node2D
     public override void _Input(InputEvent e)
     {
         if (w == null) return;
+        if (bailu) { InputBailu(e); return; }
         if (IsStudy) { InputStudy(e); return; }
         if (e is InputEventKey k && k.Pressed && !k.Echo)
         {

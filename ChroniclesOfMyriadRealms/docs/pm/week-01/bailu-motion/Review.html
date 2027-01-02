@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白芦津 · 八向走剑 | 大千录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#142120;color:#f6ebd5;font:15px/1.5 "Microsoft YaHei",sans-serif}
+main{max-width:1480px;margin:auto;padding:14px 20px}header,nav,.tabs,.foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header,.foot{justify-content:space-between}
+h1{font:600 25px "STKaiti","KaiTi",serif;margin:5px 12px 5px 0;letter-spacing:.08em}small,.foot{color:#becac0;font-size:14px}
+button,a,select{font:inherit;color:inherit;background:#20312e;border:1px solid #455953;border-radius:5px;padding:7px 12px;cursor:pointer;text-decoration:none}
+button:hover,button.on,a:hover{background:#e9cf98;color:#222f28;border-color:#e9cf98}
+section{position:relative;display:grid;place-items:center;margin:12px auto;overflow:hidden}
+section>*{max-width:100%;max-height:calc(100vh - 186px);display:block;object-fit:contain}
+[hidden]{display:none}video{background:#0a1615}nav{justify-content:center}nav button{font-size:14px}
+.foot{margin-top:12px;border-top:1px solid #394f4b;padding-top:10px}
+#state{color:#efd39d}#stage.actual{display:block;overflow:auto}#stage.actual>*{max-width:none;max-height:none;margin:auto}
+@media(max-width:800px){main{padding:10px}button,select,a{font-size:13px;padding:6px 8px}}
+</style>
+<main>
+<header><div class="tabs"><h1>大千录 · 白芦津</h1><small>桥西　/　八向走剑</small></div>
+<div class="tabs" id="tabs"><button class="on">实机录像</button><button>新女修</button><button>原主角</button><button>定稿全景</button><button>定稿近景</button></div></header>
+<section id="stage">
+<video src="Bailu.mp4" autoplay muted playsinline loop controls preload="auto"></video>
+<img hidden src="Bailu.png" alt="白衣女修实机"><img hidden src="Original.png" alt="原版角色实机">
+<img hidden src="../figures/bailu-settlement.png" alt="定稿全景"><img hidden src="../figures/bailu-alchemy.png" alt="定稿丹房近景">
+</section>
+<nav id="nav"></nav>
+<div class="foot"><span id="state"></span><div class="tabs"><select aria-label="速度" id="rate"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select>
+<button id="size">原始像素</button><a href="Bailu.mp4">打开视频</a></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),stage=$('stage'),movie=stage.children[0]
+const starts=[0,74,147,215,291,365,438,506], names=['东 · 挥砍','西 · 上挑','南 · 刺击','北 · 横劈','东南 · 挥砍','西北 · 上挑','西南 · 刺击','东北 · 横劈']
+let tab=0
+function toggle(parent,i){Array.from(parent.children).forEach((e,j)=>e.classList.toggle('on',j===i))}
+function update(){
+ if(tab!==0)return
+ let frame=Math.floor(movie.currentTime*30+.01),i=starts.findLastIndex(n=>n<=frame)
+ toggle($('nav'),i)
+ $('state').textContent=names[i]+'　 /　 1440 × 840　 ·　 游戏默认缩放 0.87　 ·　 桥西金圈内为主角'
+}
+function select(i){
+ tab=i;toggle($('tabs'),i)
+ Array.from(stage.children).forEach((e,j)=>e.hidden=j!==i)
+ if(i===0){movie.play().catch(()=>{});update()}
+ else{movie.pause();toggle($('nav'),-1);$('state').textContent=i<3?'同位置、同一时刻、同一脚圈。点「新女修」和「原主角」对照。':'D12 画风参考图　/　和实机场景的构图、人物尺寸有差异。'}
+}
+names.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{movie.currentTime=starts[i]/30;select(0)};$('nav').append(b)})
+Array.from($('tabs').children).forEach((el,i)=>el.onclick=()=>select(i))
+$('rate').onchange=e=>movie.playbackRate=Number(e.target.value)
+$('size').onclick=e=>{let full=stage.classList.toggle('actual');e.target.textContent=full?'适应窗口':'原始像素';if(full)stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2}
+movie.ontimeupdate=update;update()
+</script></html>

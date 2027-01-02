@@ -1,5 +1,7 @@
 # 《大千录》任务板
 
+**白芦津八向实景待制作人审阅**　[D54](pm/week-01/minutes.md#d54) · [录像和定稿对照](pm/week-01/bailu-motion/Review.html) · [试玩](../Play-BailuMotion.cmd) · [键位与复测](pm/week-01/bailu-motion/README.md)。主程序接入独立演示模式，QA 复核八方向和四剑式。正南、正北刺击遮挡和白衣明暗层次待审。
+
 **人族动作模板初版待制作人审阅**　[D53](pm/week-01/minutes.md#d53) · [同招换装](pm/week-01/human-motion/Review.html) · [Blender 工程](pm/week-01/human-motion/Daqianlu-Human.blend) · [操作与复测](pm/week-01/human-motion/README.md)。PM 已用一副骨架完成两套衣装的行走和单手剑四式。美术复核握持关键帧，QA 回读两套各 491 帧总览。跨体型迁移、拔收剑过渡和游戏集成尚未验证。
 
 **角色工具与发型评估**　[D52](pm/week-01/minutes.md#d52) · [三版比较](pm/week-01/hair-study/Compare.png) · [独立静态样件](pm/week-01/hair-study/Bai.blend)。默认 Blender 配置复渲通过，底模来源与动画制作方案待定。

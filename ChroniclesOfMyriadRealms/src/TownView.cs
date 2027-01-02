@@ -215,7 +215,7 @@ public partial class Main
         Landmark(19, 64, 2, 88); Landmark(21, 89, 3, 154); Landmark(58, 87, 1, 127);
 
         foreach (int c in path) DrawCircle(Mid(c), 2, Gold);
-        if (study == null && !hideUi && !bird && Tile(GetLocalMousePosition()) is int hover && hover >= 0) DrawRect(new Rect2(Mid(hover) - new Vector2(17, 17), new(34, 34)), new Color("ffe8ac70"), false);
+        if (!bailu && study == null && !hideUi && !bird && Tile(GetLocalMousePosition()) is int hover && hover >= 0) DrawRect(new Rect2(Mid(hover) - new Vector2(17, 17), new(34, 34)), new Color("ffe8ac70"), false);
         for (int i = 0; i < Local; i++)
         {
             var s = w.Locals[i]; var p = Citizen(i); bool moving = w.Now < s.Arrive && !s.Blocked, active = !moving && !s.Blocked;
@@ -274,7 +274,8 @@ public partial class Main
             DrawEllipse(visual + new Vector2(0, 11), 16, 6, new Color("160c0580"));
             DrawEllipse(visual + new Vector2(0, 11), 18, 7, Gold, false, 1.8f);
             int pose = flash > 0 ? 3 : walk > 0 ? new[] { 0, 1, 0, 2 }[(int)(clock * 13) % 4] : 0;
-            StampArt("hero_hd", face * 4 + pose, visual + new Vector2(0, 14), 64);
+            if (bailu) DrawBailuActor();
+            else StampArt("hero_hd", face * 4 + pose, visual + new Vector2(0, 14), 64);
         }
         if (flash > 0 && attack >= 0) DrawArc(Mid(Sites[attack]), (float)(21 + 38 * flash), .3f, 4.4f, 20, Gold, 3);
         DrawSetTransform(Vector2.Zero);
@@ -296,7 +297,7 @@ public partial class Main
                 }
             }
         }
-        if (hideUi || study != null) return;
+        if (hideUi || study != null || bailu) return;
         int at = TargetAt(Tile(GetLocalMousePosition()));
         for (int i = 0; i < Sites.Length; i++) if ((showLabels || i == at || i == structure) && w.Durability[i] > 0)
         {

@@ -57,6 +57,7 @@
 | <a id="d51"></a>[D51](pm/week-01/minutes.md#d51) | 制作人要求沿现有路线弱化大眼与同脸感，恢复女修双手，修正男修手袖关系。[五轮静帧](pm/week-01/vroid-refine/Review.html)待审。 |
 | <a id="d52"></a>[D52](pm/week-01/minutes.md#d52) | 制作人要求评估 VRoid 的必要性，参考《无径之林》看发型和衣装密度。[三版对照](pm/week-01/hair-study/README.md)仅供讨论，尚未变更工具路线。 |
 | <a id="d53"></a>[D53](pm/week-01/minutes.md#d53) | 制作人指定 B 发型、C 局部衣饰，先用纯 Blender 试制人族模板。以白衣女修验证一副骨架、两身衣服、行走与单手剑四式。[双衣动作预览](pm/week-01/human-motion/Review.html)待审。 |
+| <a id="d54"></a>[D54](pm/week-01/minutes.md#d54) | 制作人要求在白芦津正常镜头、人物大小下检查多方向行走与出剑。[实机对照](pm/week-01/bailu-motion/Review.html)单独试用，保留 D12 画风和原版主角。 |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 
