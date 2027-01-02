@@ -65,6 +65,7 @@
 | <a id="d59"></a>[D59](pm/week-01/minutes.md#d59) | 制作人认可 D58 方向，先汇编[十套衣装正背面定稿](pm/week-01/costumes-01/Review.html)，再直接用 Blender 制作人族与可换衣装，至北京时间 1 月 2 日 14 时多轮迭代，逐轮独立质检。 |
 | <a id="d60"></a>[D60](pm/week-01/minutes.md#d60) | 制作人指定[男女六人实机图](pm/week-01/realtime/people.png)为 3D 首要参考。前三套沿用 R9，七套新衣按相同比例、视角和光影复核。 |
 | <a id="d61"></a>[D61](pm/week-01/minutes.md#d61) | 制作人反馈多脸型和眼型不自然。先回到 D60 男女原脸，弱化眼睛外轮廓，靠眉毛与上眼睑区分气质。[四款三维小样](pm/week-01/brows/Review.html)待审。 |
+| <a id="d62"></a>[D62](pm/week-01/minutes.md#d62) | 制作人认为眼睛改善，女修下巴仍太尖。区分 [D52 右侧 C 的早期脸型](pm/week-01/hair-study/Compare.png)和 D60 实时版脸型。新脸型待审。 |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 
