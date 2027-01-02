@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大千录 · 白衣女修 | 动作对照</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f4eb;color:#243f3c;font:15px/1.5 "Microsoft YaHei",sans-serif;margin:0}
+main{max-width:1160px;padding:24px 20px;margin:auto}header,nav,.row,.group,.status{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,nav,.row,.status{justify-content:space-between}
+header{border-bottom:1px solid #d4cab7;padding-bottom:15px}h1{font:600 clamp(23px,3.3vw,36px)/1.45 "STKaiti","KaiTi",serif;letter-spacing:.09em;margin:0}
+small,.hint{font-size:13px;color:#566d63;letter-spacing:.05em}a{color:#974c31;text-decoration:underline;text-underline-offset:5px}nav{margin:18px 0 12px}
+button,select{cursor:pointer;border:1px solid #c7c8b7;border-radius:6px;color:inherit;background:none;padding:8px 15px;font:inherit}
+button:hover,select:hover{border-color:#355c54}button[aria-pressed=true],#play{background:#25554c;border-color:#25554c;color:white}
+section{overflow:hidden;border:1px solid #d8cebb;background:#eee7d8;border-radius:9px}
+.labels{display:grid;grid-template-columns:1fr 1fr;text-align:center;letter-spacing:.12em;padding:12px 0 4px;color:#4b6057;font-weight:bold}
+figure{margin:0;position:relative}figure:after{content:"";position:absolute;left:50%;top:2%;height:95%;border-left:1px solid #d4cab7}
+canvas{width:100%;display:block}#load{position:absolute;inset:0;display:grid;place-items:center;background:#eee7d8;z-index:1}#load[hidden]{display:none}
+.controls{padding:14px 18px;background:#fffdf7;border-top:1px solid #d8cebb}
+input{display:block;width:100%;accent-color:#a65a39;margin:12px 0 16px;cursor:pointer}output{font:14px monospace}
+.hint{margin:14px 0}#phase{color:#914825;font-weight:bold}.group{gap:6px}
+@media(max-width:740px){main{padding:14px 10px}button,select{padding:6px 9px}.controls{padding:12px}.labels{font-size:13px}.hint{line-height:1.9}}
+</style>
+<main>
+<header><div><small>大千录　 /　人族模板　 01</small><h1>白衣女修 · 同招换装</h1></div>
+<div class="group"><a href="Pair.gif">看全部动作</a>　 <a href="Daqianlu-Human.blend" download>Blender 工程 ↗</a></div></header>
+<nav><div id="moves" class="group"></div><div class="group" id="views"><button>斜前</button><button>背面俯视</button></div></nav>
+<section><div class="labels"><span>白袍 · 宽袖</span><span>青衣 · 窄袖</span></div>
+<figure><canvas width="1120" height="432" aria-label="同一骨架，两套衣装同步播放"></canvas><span id="load">正在读取动作…</span></figure>
+<div class="controls">
+<div class="status"><span id="phase"></span><output></output></div>
+<input id="bar" type="range" min="0" aria-label="动作帧">
+<div class="row"><div class="group"><button id="play">暂停</button><button id="prev">上一帧</button><button id="next">下一帧</button>
+<select id="speed" aria-label="播放速度"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option value="1" selected>1 ×</option></select></div>
+<span id="note"></span></div></div></section>
+<p class="hint">空格播放或暂停，方向键逐帧查看。换视角时保留当前帧。剑招之间留有短暂停顿，分段提示仅供审动作，未设命中判定。</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),ctx=document.querySelector('canvas').getContext('2d')
+const clips=[
+ ['静立','idle',52,0,0,'看双层交领、鬓角和腰佩'],
+ ['行走','walk',52,0,0,'看左右换重与鞋尖，工程另有前进版'],
+ ['挥砍','cut',72,23,38,'看过顶时的腕口和下劈落点'],
+ ['上挑','rise',69,23,38,'看压低重心后剑尖的上行轨迹'],
+ ['刺击','thrust',60,19,33,'看后脚支撑、肘腕伸展和剑尖高度'],
+ ['横劈','sweep',76,26,42,'看转腰时的肩袖和拇指握柄']]
+let index=1,view=0,t=0,playing=true,images=null,request=0,last=0
+const bar=$('bar'),out=document.querySelector('output')
+function draw(){
+ let [name,k,end,a,b]=clips[index],n=Math.min(end,Math.floor(t))
+ bar.value=n
+ out.textContent='F '+String(n).padStart(2,'0')+' / '+end+'   ·   '+(n/60).toFixed(2)+' s'
+ $('phase').textContent=name+'　/　'+(index===0?'呼吸':index===1?(n<26?'右脚支撑':'左脚支撑'):n<a?'前摇':n<b?'出剑':t>end?'停顿':'回收')
+ if(images)images.forEach((im,c)=>ctx.drawImage(im,n%8*560,Math.floor(n/8)*432,560,432,c*560,0,560,432))
+}
+async function pick(i,v){
+ if(i!==index)t=0
+ index=i;view=v;const id=++request;images=null
+ const [,k,end,,,note]=clips[i];bar.max=end;$('note').textContent=note
+ for(const [group,active] of [['moves',i],['views',v]])Array.from($(group).children).forEach((btn,n)=>btn.setAttribute('aria-pressed',n===active))
+ $('load').textContent='正在读取动作…';$('load').hidden=false;draw()
+ try{
+  const pair=await Promise.all([0,1].map(async c=>{let im=new Image();im.src='sheets/'+(v?'high':'main')+'-'+k+'-'+c+'.webp';await im.decode();return im}))
+  if(request!==id)return
+  images=pair;$('load').hidden=true;last=performance.now();draw()
+ }catch(e){if(request===id)$('load').textContent='读取失败，请保留同目录 sheets 文件夹或打开上方动图。'}
+}
+function tick(now){
+ if(images&&playing){
+  t=(t+Math.max(0,Math.min(100,now-last))*.06*Number($('speed').value))%(clips[index][2]+(index>1?18:0));draw()
+ }
+ last=now;requestAnimationFrame(tick)
+}
+function play(p){playing=p;$('play').textContent=p?'暂停':'播放'}
+function step(d){play(false);const n=clips[index][2]+1;t=(Number(bar.value)+d+n)%n;draw()}
+clips.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>pick(i,view);$('moves').append(b)})
+Array.from($('views').children).forEach((b,v)=>b.onclick=()=>pick(index,v))
+bar.oninput=()=>step(0);$('play').onclick=()=>play(!playing);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+document.onkeydown=e=>{
+ if(e.target.tagName==='SELECT'||e.ctrlKey||e.altKey)return
+ if(['Space','ArrowLeft','ArrowRight'].includes(e.code)){
+  e.preventDefault();if(e.code==='Space')play(!playing);else step(e.code==='ArrowRight'?1:-1)
+ }
+}
+pick(index,view);requestAnimationFrame(tick)
+</script></html>

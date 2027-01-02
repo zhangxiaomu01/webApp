@@ -1,5 +1,7 @@
 # 《大千录》任务板
 
+**人族动作模板初版待制作人审阅**　[D53](pm/week-01/minutes.md#d53) · [同招换装](pm/week-01/human-motion/Review.html) · [Blender 工程](pm/week-01/human-motion/Daqianlu-Human.blend) · [操作与复测](pm/week-01/human-motion/README.md)。PM 已用一副骨架完成两套衣装的行走和单手剑四式。美术复核握持关键帧，QA 回读两套各 491 帧总览。跨体型迁移、拔收剑过渡和游戏集成尚未验证。
+
 **角色工具与发型评估**　[D52](pm/week-01/minutes.md#d52) · [三版比较](pm/week-01/hair-study/Compare.png) · [独立静态样件](pm/week-01/hair-study/Bai.blend)。默认 Blender 配置复渲通过，底模来源与动画制作方案待定。
 
 **人族眉眼与袖手已迭代五轮，待制作人审阅**　[D51](pm/week-01/minutes.md#d51) · [前后对照](pm/week-01/vroid-refine/Review.html) · [袖手局部](pm/week-01/vroid-refine/Wrists.png)。保留 D50 原始 VRM，静态试装已恢复双手，动态绑定未验证。
