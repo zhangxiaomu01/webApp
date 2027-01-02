@@ -1,0 +1,149 @@
+using Godot;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+internal readonly record struct CrowdLook(int Person, bool Male, int Face, int Brow, int Hair, int Robe)
+{
+    internal static readonly string[] Robes =
+        ["White","Jade","Plum","Wind","Night","Pine","Herb","Rain","Guard","Ferry"];
+    internal static readonly string[] RobeLabels =
+        ["月白","青玉","墨梅","逐风","藏夜","松岭","青囊","听雨","镇关","渡川"];
+    internal static readonly string[] BrowLabels = ["清和","英气","温柔","沉静"];
+    public string HeadId => $"{(Male ? 'M':'F')}{Face:00}L{Brow}";
+    public string HairId => $"Hair{Hair:00}";
+    public string RobeId => "Robe" + Robes[Robe-1];
+    public string Code => $"{HeadId} · H{Hair:00} · W{Robe:00}";
+}
+
+// Deterministic shuffled decks. A person's index is independent of the order in
+// which they enter view, of their home/work slot and of the simulation clock.
+internal sealed class CrowdCatalog(int world, int seed)
+{
+    readonly Dictionary<(int,int,int), int[]> decks = new();
+    readonly List<CrowdLook> people = new();
+    readonly int[] ranks = [0,0];
+    int Draw(int count,int rank,int salt)
+    {
+        int group = rank / count;
+        if (!decks.TryGetValue((count,group,salt), out var cards))
+        {
+            cards=Enumerable.Range(0,count).ToArray();
+            for(int i=count-1;i>0;i--)
+            {
+                int j=World.Hash(seed ^ world * 97,group * 101+i,salt)%(i+1);
+                (cards[i],cards[j])=(cards[j],cards[i]);
+            }
+            decks.Add((count,group,salt),cards);
+        }
+        return cards[rank%count];
+    }
+    public CrowdLook For(int person)
+    {
+        while (people.Count<=person)
+        {
+            int id=people.Count;
+            int sex=World.Hash(world,id,670)%2;
+            int face=Draw(sex==1?24:28,ranks[sex]++,671+sex);
+            // Independent deck streams chosen to avoid same-colour clusters
+            // in the opening bridge view. No slot or location overrides.
+            int hair=Draw(20,id,741)+1, robe=Draw(10,id,8900)+1;
+            var look=new CrowdLook(id,sex==1,face/4+1,face%4+1,hair,robe);
+            // Avoid a matching head AND hair within the current cohort.
+            for (int j=id/64*64; j<id; j++)
+            {
+                var other=people[j];
+                if (other.Male==look.Male&&other.Face==look.Face&&other.Brow==look.Brow&&other.Hair==look.Hair)
+                    look=look with { Hair=look.Hair%20+1 };
+            }
+            people.Add(look);
+        }
+        return people[person];
+    }
+}
+
+internal sealed partial class HumanRig
+{
+    HumanRig? library;
+    // Add small upper-body gestures to the neutral pose without replacing
+    // locomotion, changing a waypoint, or carrying a rotation across jobs.
+    readonly List<(int Bone,Quaternion Original)> accents = new(4);
+    public void RestoreTaskPose()
+    {
+        foreach(var bone in accents)Skeleton.SetBonePoseRotation(bone.Bone,bone.Original);
+        accents.Clear();
+    }
+    public void TaskPose(int stage,int job,double offset,double time)
+    {
+        bool dine=stage is 0 or 2 or 5;
+        if(!dine&&stage is not (1 or 4))return;
+        double t=time*(dine?2.1:2.3+(job%5)*.47)+offset*6.28;
+        float stroke=.5f+.5f*(float)Math.Sin(t);
+        void Lean(string name,float pitch,float yaw)
+        {
+            int b=Skeleton.FindBone(name);
+            var rest=Skeleton.GetBonePoseRotation(b);
+            accents.Add((b,rest));
+            TurnBone(b,rest,new Quaternion(Vector3.Up,yaw)*new Quaternion(Vector3.Right,pitch));
+        }
+        float bend=job is 2 or 3 or 4 or 8?.17f:.055f;
+        Lean("chest",dine?.12f*stroke:bend*stroke,.075f*(float)Math.Cos(t));
+        Lean("neck",dine?.12f*(1-stroke):.055f*stroke,.035f*(float)Math.Sin(t*.51));
+        Lean("upper_R",dine?-.23f*stroke:-stroke*(job is 2 or 4?.36f:.19f),.055f*stroke);
+        Lean("upper_L",dine?-.17f*stroke:-.125f*(1-stroke),-.03f);
+    }
+    static bool IsHead(string s)=>s.Length==5 && s[0] is 'F' or 'M' && s[3]=='L';
+    Node CloneModel()
+    {
+        // Strip unused slot meshes BEFORE attachment so there is no private
+        // copy of the entire skinned wardrobe on the GPU per resident.
+        var model=actor.GetChild(0).Duplicate();
+        foreach(var node in model.FindChildren("*","MeshInstance3D",true,false))
+            if(node.Name.ToString() is not ("Body" or "MaleBinding" or "RobeWhite" or "Hair01" or "F01L1"))
+                node.Free();
+        return model;
+    }
+    void InitCrowdParts(HumanRig? source)
+    {
+        library=source;
+        if(source!=null)return;
+        void Need(string name)
+        {
+            if(!parts.TryGetValue(name,out var piece)||piece.Mesh==null||piece.Skin==null||
+                piece.GetNodeOrNull<Skeleton3D>(piece.Skeleton)!=Skeleton)
+                throw new InvalidDataException("缺少共用骨架部件 · "+name);
+        }
+        foreach(string key in new[]{"Body","MaleBinding","Sword","Scabbard"}) Need(key);
+        foreach(string id in CrowdLook.Robes)Need("Robe"+id);
+        for(int h=1;h<=20;h++)Need($"Hair{h:00}");
+        for(int s=0;s<2;s++)for(int f=1;f<=7-s;f++)for(int b=1;b<=4;b++)
+            Need(new CrowdLook(0,s==1,f,b,1,1).HeadId);
+    }
+    public void Apply(CrowdLook look)
+    {
+        var source=library??this;
+        string body=look.Robe==10&&source.parts.ContainsKey("BodyFerry")?"BodyFerry":"Body";
+        if(library==null)
+        {
+            foreach (var pair in parts)
+                pair.Value.Visible=pair.Key==body||pair.Key==look.HeadId||pair.Key==look.HairId||
+                    pair.Key==look.RobeId||pair.Key=="MaleBinding"&&look.Male&&look.Robe<=3;
+            return;
+        }
+        void Part(string key,string id)
+        {
+            var from=library.parts[id];
+            var to=parts[key];
+            to.Mesh=from.Mesh;to.Skin=from.Skin;to.Name=id;to.Visible=true;
+        }
+        Part("Body",body);Part("F01L1",look.HeadId);Part("RobeWhite",look.RobeId);Part("Hair01",look.HairId);
+        parts["MaleBinding"].Visible=look.Male&&look.Robe<=3;
+    }
+    public void Weapon(bool visible)
+    {
+        parts["Sword"].Visible=visible;
+        parts["Scabbard"].Visible=visible;
+    }
+}
+

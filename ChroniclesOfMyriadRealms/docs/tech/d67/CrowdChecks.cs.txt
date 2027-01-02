@@ -1,0 +1,88 @@
+using Godot;
+using System;
+using System.Linq;
+using System.IO;
+using static World;
+public partial class Main
+{
+    int shot;
+    void CaptureCrowd()
+    {
+        if(++shot%6!=0)return;
+        int index=shot/6-1;
+        using var im=GetViewport().GetTexture().GetImage();
+        im.SavePng(ProjectSettings.GlobalizePath($"res://../street-{index}.png"));
+        GD.Print($"capture {index} / {present.Count}");
+        if(index==0)hideUi=true;
+        else if(index==1){hideUi=false;PickSlot(shown.OrderBy(i=>Citizen(i).DistanceTo(visual)).First());}
+        else if(index==2)ToggleLineup();
+        else if(index==3)NewLooks(1702);
+        else if(index==4){ToggleLineup();PickSlot(-1);zoom=aim=1.15f;LightCycle();LightCycle();}
+        else if(index==5){NewLooks(1701);hideUi=true;zoom=aim=2.2f;LightCycle();camera=Mid(Cell(62,49));}
+        else if(index==6){camera=Mid(Cell(71,49));}
+        else if(index==7){camera=Mid(Cell(62,49));w.AdvanceMinutes(1074-w.Minute);}
+        else GetTree().Quit();
+    }
+    void VerifyCrowd()
+    {
+        foreach(int x in new[]{63,69})
+        for(int y=48;y<=51;y++)
+        {
+            var p=Mid(Cell(x,y));
+            if(BridgePosition(p)!=p)throw new Exception($"bank projected onto bridge at {x},{y}");
+        }
+        var all=Enumerable.Range(0,Local).Select(LookAtSlot).ToArray();
+        foreach (int index in shown)GD.Print($"street {index} {Project(Citizen(index))} {all[index].Code}");
+        GD.Print($"D67 startup {present.Count} visible, {all.DistinctBy(s=>s.HeadId).Count()} heads, {all.DistinctBy(s=>s.Hair).Count()} hair, {all.DistinctBy(s=>s.Robe).Count()} robes");
+        if(all.DistinctBy(a=>a.Code).Count()!=Local)throw new Exception("duplicate appearance");
+        if(all.Select(a=>a.HeadId).Distinct().Count()!=52 || all.Select(a=>a.Robe).Distinct().Count()!=10 ||
+           all.Select(a=>a.Hair).Distinct().Count()!=20)throw new Exception("incomplete catalog");
+        void Press(Key k)
+        {
+            using var ev=new InputEventKey {Keycode=k,Pressed=true};
+            InputCrowd(ev);
+            ev.Pressed=false;InputCrowd(ev);
+        }
+        Press(Key.M); UpdateCrowd(0);
+        if(!lineup || present.Count!=20 || !gallery.Select(i=>LookAtSlot(i).Hair).SequenceEqual(Enumerable.Range(1,20)))
+            throw new Exception("incomplete gallery");
+        Press(Key.R); UpdateCrowd(0);
+        for(int i=0;i<Local;i++)
+            if(all[i].Male!=LookAtSlot(i).Male||all[i].Person!=LookAtSlot(i).Person)throw new Exception("identity changed");
+        Press(Key.B);UpdateCrowd(0);
+        if(!all.SequenceEqual(Enumerable.Range(0,Local).Select(LookAtSlot)))throw new Exception("unstable identity");
+        Press(Key.M);
+        for(int i=0;i<Local;i++)
+        {
+            Press(Key.Tab);UpdateCrowd(0);
+            var a=present[i].Rig;
+            var live=a.Target.FindChildren("*","MeshInstance3D",true,false).OfType<MeshInstance3D>()
+                .Where(p=>p.Visible).Select(p=>p.Name.ToString()).ToArray();
+            if(crowdSlot!=i||!live.Contains(all[i].HeadId)||!live.Contains(all[i].HairId)||
+               !live.Contains(all[i].RobeId)||a.Skeleton.GetBoneCount()!=74)
+                throw new Exception("wrong outfit: "+i);
+        }
+        Press(Key.Home);
+        UpdateCrowd(0);
+        int mark=w.Now;
+        var tracked=present[60].Rig;
+        Vector2 begin=Citizen(60);
+        double hair=0,hem=0;
+        var cycles=present.Values.Where(v=>v.Rig.Clip==1).Select(v=>v.Rig.Player.CurrentAnimationPosition).Distinct().Count();
+        if(cycles<4)throw new Exception("synchronised walking");
+        for(int frame=0;frame<121;frame++)
+        {
+            AdvanceRealtime(1.0/60);UpdateCrowd(1.0/60);
+            hair=Math.Max(hair,tracked.JointAngle("hairTip_C").Length());
+            hem=Math.Max(hem,tracked.JointAngle("frontHem_L").Length());
+        }
+        GD.Print($"Resident movement: {cycles} walk phases, sole {Citizen(60)-begin}, hair/hem {hair}/{hem}");
+        if(hair<.0001||hem<.0001||Citizen(60)==begin||w.Now!=mark+1)throw new Exception("motion or timeline");
+        Press(Key.Space);
+        if(!rig.IsVisible("Sword"))throw new Exception("no blade");
+        for(int t=0;t<160;t++)AdvanceRealtime(1.0/60);
+        SyncWeapon();
+        if(rig.IsVisible("Sword"))throw new Exception("failed sheathing");
+        GD.Print($"D67 PASS: 64 viewed, {present.Count+spare.Count} resident rigs allocated.");
+    }
+}

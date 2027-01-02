@@ -1,0 +1,152 @@
+{
+ "model": "36c6d0f676d34e8db12eab7eb551d9f2f5ec56ffb9445b499ebe884e8b4f2228",
+ "people": 128,
+ "views": 14,
+ "residuals": {
+  "bridge": {
+   "count": 9,
+   "bridge": [
+    [
+     20,
+     -45.266
+    ],
+    [
+     28,
+     -45.266
+    ],
+    [
+     49,
+     -69.835
+    ]
+   ],
+   "maxX": 1.9999999921083145e-05,
+   "maxYOutsideBridge": 2.0000000006348273e-05,
+   "pixelsAbove12": 32563
+  },
+  "wide": {
+   "count": 27,
+   "bridge": [
+    [
+     20,
+     -17.901
+    ],
+    [
+     28,
+     -17.901
+    ],
+    [
+     49,
+     -27.617
+    ]
+   ],
+   "maxX": 9.999999997489795e-05,
+   "maxYOutsideBridge": 2.999999992425728e-05,
+   "pixelsAbove12": 16859
+  },
+  "clinic": {
+   "count": 7,
+   "bridge": [],
+   "maxX": 2.0000000034769982e-05,
+   "maxYOutsideBridge": 1.0000000003174137e-05,
+   "pixelsAbove12": 31137
+  },
+  "inn": {
+   "count": 10,
+   "bridge": [],
+   "maxX": 3.9999999984274837e-05,
+   "maxYOutsideBridge": 2.0000000006348273e-05,
+   "pixelsAbove12": 37964
+  },
+  "wharf": {
+   "count": 7,
+   "bridge": [],
+   "maxX": 5.000000010113581e-05,
+   "maxYOutsideBridge": 5.000000010113581e-05,
+   "pixelsAbove12": 28318
+  },
+  "evening": {
+   "count": 10,
+   "bridge": [
+    [
+     20,
+     -43.209
+    ],
+    [
+     28,
+     -43.209
+    ],
+    [
+     49,
+     -66.661
+    ]
+   ],
+   "maxX": 2.0000000006348273e-05,
+   "maxYOutsideBridge": 1.0000000003174137e-05,
+   "pixelsAbove12": 27507
+  },
+  "lamp": {
+   "count": 10,
+   "bridge": [
+    [
+     20,
+     -43.209
+    ],
+    [
+     28,
+     -43.209
+    ],
+    [
+     49,
+     -66.661
+    ]
+   ],
+   "maxX": 2.0000000006348273e-05,
+   "maxYOutsideBridge": 1.0000000003174137e-05,
+   "pixelsAbove12": 26733
+  }
+ },
+ "snapshots": {
+  "v0-side0": {
+   "count": 64,
+   "unique": 64,
+   "minMargins": [
+    61,
+    41,
+    61,
+    37
+   ]
+  },
+  "v0-side1": {
+   "count": 64,
+   "unique": 63,
+   "minMargins": [
+    61,
+    101,
+    61,
+    48
+   ]
+  },
+  "v1-side0": {
+   "count": 64,
+   "unique": 64,
+   "minMargins": [
+    61,
+    41,
+    61,
+    37
+   ]
+  },
+  "v1-side1": {
+   "count": 64,
+   "unique": 64,
+   "minMargins": [
+    61,
+    101,
+    61,
+    48
+   ]
+  }
+ },
+ "contacts": 160,
+ "bundle": "015ddbedefac5c50bd104a0fe909d640689c07ee3008976805c7b643e9e400aa"
+}

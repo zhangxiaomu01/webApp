@@ -1,0 +1,666 @@
+{
+ "D59": "79b8eeb52e89f2dbdf571640afaa1894fe13e804808f9b6e45ab6da56af53f96",
+ "D61": "2ab68ab9291dfccd6a89e925ea4d806c71a76ad5e9cd52c4647cc107037eeb52",
+ "D67": "3c56894f5ac3bb8d20f3285843e4700f5fc6a9c3d500e75e3c3f3c6995bd198d",
+ "outfits": {
+  "Hair01": {
+   "name": "HairLong",
+   "vertices": 13672,
+   "triangles": 26816,
+   "signature": "4201ae69ec97f50ed8f66df4158a4664381dfe5e825ae39f56e6aedb6b626c3f",
+   "topology": "6ddf0144d1bb4797608a246da4caf6bae05972830e82d1981fb8c457b121fb3c",
+   "bounds": [
+    1.107300043106079,
+    1.180209994316101,
+    2.320889949798584
+   ]
+  },
+  "Hair02": {
+   "name": "H02 · 中分直披",
+   "vertices": 7676,
+   "triangles": 14948,
+   "signature": "42e4474b278dc8041ec580edd6e13f7f2da04e2fdf82e92b7d3c08fe07c62e60",
+   "topology": "f2e8b4a20bf030c643505a450bc32affc95825a5b1217d4e61d4734e25443447",
+   "bounds": [
+    1.0382699966430664,
+    1.1028900146484375,
+    1.9548399448394775
+   ]
+  },
+  "Hair03": {
+   "name": "H03 · 侧分披肩",
+   "vertices": 7856,
+   "triangles": 15308,
+   "signature": "84d7a8e60d1c6ce09b2edd9b5cead2b97ec88123f4af54ed3faebe5a57589d40",
+   "topology": "ff8f53bc0aaf8f37532b3f847c9c50d18007a570be215a07492585f3faf2d4ca",
+   "bounds": [
+    1.0186400413513184,
+    1.2766400575637817,
+    1.4596600532531738
+   ]
+  },
+  "Hair04": {
+   "name": "H04 · 半束高髻",
+   "vertices": 10713,
+   "triangles": 20934,
+   "signature": "6ff3fc419f480d786161521a89726f5a21bbd6086ddb42171c1140256f4b303e",
+   "topology": "0d2ee8c88cb4d4be3a58ca94d45e4d189b07c0f519ac826e2ade568d8496a2f5",
+   "bounds": [
+    1.1025199890136719,
+    1.10139000415802,
+    2.076900005340576
+   ]
+  },
+  "Hair05": {
+   "name": "H05 · 低束散发",
+   "vertices": 9280,
+   "triangles": 18092,
+   "signature": "6d517d3432f96f4eb774b902a0d0434f6d6aa73ceadb2dd984e2da4c60564ba5",
+   "topology": "5126297aa9cc02ea903ba8780d5a74595cfafea711bebff0bae99b41f6c72652",
+   "bounds": [
+    1.0382699966430664,
+    1.1549999713897705,
+    2.062839984893799
+   ]
+  },
+  "Hair06": {
+   "name": "H06 · 云鬓侧披",
+   "vertices": 7568,
+   "triangles": 14752,
+   "signature": "501b7044912227a68a755c4b8eb54ddde3ac086f2ebfc6f0704aed41d25371ff",
+   "topology": "b359d3f131827f22ae6ec2b382c08b8ec6d7cc7203bbb4737dc6eca6054da3d9",
+   "bounds": [
+    1.117169976234436,
+    1.0973800420761108,
+    1.4093600511550903
+   ]
+  },
+  "Hair07": {
+   "name": "HairPony",
+   "vertices": 8629,
+   "triangles": 16902,
+   "signature": "e54fec85f821c3390eccf9f436e59fbae92877030a65123772e5bf16dbf1f64f",
+   "topology": "144be32cb7dac3c749d688414219f2cdb1f20745b312beffeac5707d0055bb72",
+   "bounds": [
+    0.9093800187110901,
+    1.1878000497817993,
+    1.9887200593948364
+   ]
+  },
+  "Hair08": {
+   "name": "H08 · 低马尾",
+   "vertices": 7145,
+   "triangles": 13926,
+   "signature": "31ab119bc394c268a29e53a1d747c6e7c4fdbeed2a57d7d2375809de7e7757ef",
+   "topology": "997277e8c40e428f7967b15833d098f628ceca4a82c35cd29a67ac78ace5cb7e",
+   "bounds": [
+    1.0382699966430664,
+    1.214460015296936,
+    2.274590015411377
+   ]
+  },
+  "Hair09": {
+   "name": "H09 · 短束冲天",
+   "vertices": 8752,
+   "triangles": 17040,
+   "signature": "724dd412c42fc052fd3daffb20cd4a7a1d71f400254ba49d2ef4440a33baea16",
+   "topology": "d1a5cbb008e561dd9d69c5a67b034c738debf36faf19a2d4bb6c62e00aceb98f",
+   "bounds": [
+    1.0382699966430664,
+    1.0080699920654297,
+    1.3912500143051147
+   ]
+  },
+  "Hair10": {
+   "name": "H10 · 双高束",
+   "vertices": 10338,
+   "triangles": 20200,
+   "signature": "b18dcd87227c4af62c1bda0294f6d588437a561ad5324184107bf16031165cd5",
+   "topology": "854bdf49f0c63ba41aad65bba5114d960d8eea50f6d65d862fd22505485670bf",
+   "bounds": [
+    1.56413996219635,
+    1.0322799682617188,
+    1.4540400505065918
+   ]
+  },
+  "Hair11": {
+   "name": "H11 · 双低束",
+   "vertices": 9048,
+   "triangles": 17644,
+   "signature": "f9e4bafb8b4267f9d37837ba9e70ee63e6e9fa0b7c83ba5b428fa94d8e5e2903",
+   "topology": "5efd64d86edc967dd5b8d288d36d96fa61f4bd8ef0a38162c74a5237d55370f1",
+   "bounds": [
+    1.0382699966430664,
+    1.0503699779510498,
+    1.9163600206375122
+   ]
+  },
+  "Hair12": {
+   "name": "H12 · 节束长尾",
+   "vertices": 10401,
+   "triangles": 20342,
+   "signature": "6e67ab041404e0c1653ac8ccee24471d6ca407f5f699518c2300df77777d7da2",
+   "topology": "99fb618ccc05e8a3a7f176b68fdb446ab044e5f4ad94287a7b434fb4f124f5b2",
+   "bounds": [
+    1.0382699966430664,
+    1.297569990158081,
+    2.2024800777435303
+   ]
+  },
+  "Hair13": {
+   "name": "H13 · 道髻",
+   "vertices": 5980,
+   "triangles": 11620,
+   "signature": "7a7fe82b15eb50c7d81b348b386fb1c6125e508c1dea227fc2cc85f588093a10",
+   "topology": "8aeabbb6f916a6529c6c23b40d33b2c69b1d239724e4c1ca8c2f02f348f06d45",
+   "bounds": [
+    1.0382699966430664,
+    0.9180499911308289,
+    1.2408000230789185
+   ]
+  },
+  "Hair14": {
+   "name": "H14 · 低盘髻",
+   "vertices": 8875,
+   "triangles": 17322,
+   "signature": "35f24a048b4080d35debdc693cb39d931253f9c1e5580ace4f2e469216f52428",
+   "topology": "172a0218ecb83ff72fd09dcae8864044059fd4095170f088127df84e7cc73f86",
+   "bounds": [
+    1.0382699966430664,
+    1.2503900527954102,
+    0.925029993057251
+   ]
+  },
+  "Hair15": {
+   "name": "H15 · 双环髻",
+   "vertices": 12578,
+   "triangles": 24560,
+   "signature": "30fb1bca10065d8db7355af6016a9534dfb3b0d469b1d257c8cdbc068806bf36",
+   "topology": "312cfd53ff42e66a57520eb8453a4da8d90c2cf4b426afa177477581bc29bfa2",
+   "bounds": [
+    1.3137400150299072,
+    1.0155099630355835,
+    1.0321199893951416
+   ]
+  },
+  "Hair16": {
+   "name": "H16 · 飞天髻",
+   "vertices": 9378,
+   "triangles": 18284,
+   "signature": "5603ad65bc441d9c3cf57e3b3e5838233dd96b399f8fd5a957fc9ac4ed2574b0",
+   "topology": "093734061f00effeac6b0b99da95bb3d1bcc21dd5cc941cdad3e28ba9ddfaa40",
+   "bounds": [
+    1.0382699966430664,
+    1.0474300384521484,
+    1.4580700397491455
+   ]
+  },
+  "Hair17": {
+   "name": "H17 · 偏云髻",
+   "vertices": 6808,
+   "triangles": 13248,
+   "signature": "94447bc8233d28f9d2fd03143938a80530900eaf695ff59697bbce05c734af96",
+   "topology": "e48c844e1556439dae3b59f5795075941a507518e02a3042f186610255a034b7",
+   "bounds": [
+    1.1431399583816528,
+    1.087090015411377,
+    1.2486499547958374
+   ]
+  },
+  "Hair18": {
+   "name": "H18 · 螺髻",
+   "vertices": 10522,
+   "triangles": 20568,
+   "signature": "61539f5319ee7c6b1acfcfb4bc51995e997e3ab252ba67e6421b7accbdb21db5",
+   "topology": "5fa7e7865bf8c1eb33dee0786dcae78253bad266fd15dd709f480fc19ad37c83",
+   "bounds": [
+    1.0382699966430664,
+    1.013200044631958,
+    1.4105199575424194
+   ]
+  },
+  "Hair19": {
+   "name": "H19 · 单长辫",
+   "vertices": 9237,
+   "triangles": 18038,
+   "signature": "08ca39908ff68c2472f7d105dea319363c75face5452e53a4f1ce65f8c8f57bd",
+   "topology": "fb51f829ec683da5094a6ec00a34c873fd4109ad606c7f4734f8996574c503e7",
+   "bounds": [
+    1.0382699966430664,
+    1.241379976272583,
+    2.231529951095581
+   ]
+  },
+  "Hair20": {
+   "name": "H20 · 双垂辫",
+   "vertices": 10778,
+   "triangles": 21096,
+   "signature": "180cadf593dd613acc338b1ab550c6b03134900b22f9609e4095617e6ff4427c",
+   "topology": "b844562e3138883ea8582e051ce478c67453cc500a9048a17aeb0a5bd7aa06be",
+   "bounds": [
+    1.0382699966430664,
+    1.061310052871704,
+    1.4925299882888794
+   ]
+  },
+  "RobeWhite": {
+   "vertices": 8828,
+   "triangles": 15376,
+   "signature": "f1d4c556a18fc8d3cded14b3939ee43cd19d2800560b56761ade97768f73b746",
+   "topology": "42e933f09514f1f4215a5528132a9f063baff736f3b540eba5c96f3f398f60a4"
+  },
+  "RobeJade": {
+   "vertices": 8012,
+   "triangles": 14552,
+   "signature": "903dea8f881a6da69cdd2241146e0410fb752d0032fbd883a55c4306d13fef74",
+   "topology": "9fcf36abbcd76f24f4ae9b79c2728f2311c71d10ddf251fcdee07a531898ad53"
+  },
+  "RobePlum": {
+   "vertices": 12812,
+   "triangles": 23320,
+   "signature": "4ff983dbc353587aca63ad8a08979645cb3ec8810d2f5a27e46eaefcb19662be",
+   "topology": "b0d199d41e095dc6a14a16dafea784269a86f4a36ce4a6acf781f0a23cdfb8dc"
+  },
+  "RobeWind": {
+   "vertices": 9727,
+   "triangles": 18122,
+   "signature": "1a17f97d2dac7f640d9692a1bdd59ec68e783b6028528cfdc2f510c042f90320",
+   "topology": "b2e1c4f6dcc0d081d7fcbece699f21b207daf036fd89497c7804d2b869cb08a6"
+  },
+  "RobeNight": {
+   "vertices": 10729,
+   "triangles": 19796,
+   "signature": "c6c547a55f12f7ada0e25a4fb55dfdd082fd3e56f58b86efe858b4ee52b4581e",
+   "topology": "dff2a4265fd94f9b597859314b13fd96108ed7abf1df21fe3897d9db8008a31c"
+  },
+  "RobePine": {
+   "vertices": 22639,
+   "triangles": 36956,
+   "signature": "67d17b0a9f49c287476e7ae120bcd8053b876cea50bc606b60bbacdf6e714d56",
+   "topology": "70575dbf2ba2471b73942a986757c9176f7d3caf3fcd13834b94e506cc048c14"
+  },
+  "RobeHerb": {
+   "vertices": 12854,
+   "triangles": 23406,
+   "signature": "f3d4ebc2fcbdbd2ff137f26bb0ebab2ee83034ee7b96fc2643673e83a61fe438",
+   "topology": "8f346967b956993a23c8d8e9d4ffe554e5194c1298bdf6c834906b24407b3a26"
+  },
+  "RobeRain": {
+   "vertices": 7534,
+   "triangles": 13408,
+   "signature": "60481c1fd252ff5758b592e75d7b18b245aedb5be779a8c4db0e47a8b7c32763",
+   "topology": "34aebbf007ef69642251f887ef15b17f1989cd00c456d223696beb4b74399196"
+  },
+  "RobeGuard": {
+   "vertices": 21558,
+   "triangles": 30668,
+   "signature": "206a9a884fb3e374c2de7ea72730948ac266e761fc7ba80aea8ed6df5b60f494",
+   "topology": "84db62feee7e5f26cfc479975b552b37c2f2af8cdd8aaabf69f79cba5474dc36"
+  },
+  "RobeFerry": {
+   "vertices": 15690,
+   "triangles": 29142,
+   "signature": "0a1195a53262db11b7b84fbdaafa49d2318623eab50c5d1ce1afce8060e24786",
+   "topology": "f6bec240f29709929d47efd290627742dfeeab96dd91f44e43359fc008483e5d"
+  }
+ },
+ "headcodes": {
+  "F01": "3cc51f6dc4ffe00a7c656230174e037f8249a56da47224163a1d04c7a2b9afe7",
+  "F02": "b6c853a897adedf916a6b4e60290dd1ff5b54c4c9fc7dbba91375593335e266b",
+  "F03": "f713448e9a1496c0f478a357be20ce0362ae037fa9198ae1f6ebc8a2d347810c",
+  "F04": "f9923a1bb4d6875cc64756f34e2ef9405b656b2a51d6966f4d55ab05c8d9f055",
+  "F05": "3563f2cbdcc18b542a69680b59aeab8dd4d2aaf5ed62b429a9ae890cd9a6447d",
+  "F06": "6917a12290520ba0c96a058e4814dc7eef67e1dfdbf2715ac7cfb0fc0726292d",
+  "F07": "0e2a49db37a529f67d7b45ec9703e4df879b49592b44fe660c965429a3b79206",
+  "M01": "117190428785673592d9947c6629410cdd7e7b6ce38607dd9f6574b0a2d6a964",
+  "M02": "5c3be6168267036ce263094f5f2e7c38d713ca3607117c74df126a88b0409dc8",
+  "M03": "4e9086a57adb38aef25c1666a8c613de373fb1eb63f86cb434a2d2b39c5bafe2",
+  "M04": "533f26919c09ac6e9048cee3cfd8ddc25b5c61daf43b5d7ff065285af82414a1",
+  "M05": "16bc2125745daf093c4492ab03e358c31b016b470690c360d87be3dd205c8904",
+  "M06": "725a6b6b641db41ce27709378076dda9566c7fa0991a9b3c0971a0d64e694b3d"
+ },
+ "match": {
+  "F01L1": "2a03f7e5dd7e283a0c440a44f6204c13cbb8ed468b5d588b3f5810ba07e20295",
+  "F01L2": "73c91c77ebf55dec021404421669d8e1877cc8ec7600ce11f2c3ad48bd2e8eb7",
+  "F01L3": "26aaed1d23301c8631c723a2aec42cf2f0806fbfb46e11b1e7b2d1db9746650a",
+  "F01L4": "20e31eecb5986f6df59a87a5a4d4426475137dec940d91e92fff93dfa59b8694",
+  "F02L1": "00503b60a42adac7036ffa8fa338a005975dcfd1965c38440c7e459b3fb0f9bf",
+  "F02L2": "f40cb86aec48c88ae50a554d93b567ac9257cbe3e55c0b0ceb24ff7837f82338",
+  "F02L3": "649f4917c3b0571de229d5585353c6dbd7546875b176c71350c9a795f7d462a1",
+  "F02L4": "8a92ce187053169b14081089896ab2d126e2e14f1e2fe805c10e81fddd68c710",
+  "F03L1": "fa1cdd6e5f419ad050c12927769ffabac465b8e849389230cdd56ff6b6f11e6f",
+  "F03L2": "50af95142d965794782225c5d0e75557070ff600eb9b3d26892ae951e387dd02",
+  "F03L3": "f48a49cdbe60f356aac6253adac6740d4c2e8166ca419d634e42de68940ec858",
+  "F03L4": "1168394f9270de398d08947d9f034790508939b71015d239b5b5e5c5582a4ef8",
+  "F04L1": "610214628237caead0ed3c83035c6246f07d08399616012441e689a4e26363ca",
+  "F04L2": "6362ef7cd0a1e39b429ba4ca2187f87e6df9994d391dc1030a08d66212063d4b",
+  "F04L3": "cd9bf8e01a5579c55bb98ccec76334f4db82f930c77c7955103079c532d8a2af",
+  "F04L4": "04532e09b0fc01b84d9f8162b5ce9fdecdbece71146b6388aae0d1b16ea87a03",
+  "F05L1": "cfd8b941aa4803c6ad47e3d09e60edd80a135d7f971687ce4e94e0617854a69e",
+  "F05L2": "00939cb4e4f987caecd5bc1ad150906fd5c196de0d7125a9966f7d9195f3d8f6",
+  "F05L3": "54bf1145eefd35f50adb78c1bef1d51a148ab2946039bc1b070d79f46e455726",
+  "F05L4": "216691cc4caabf65e580b386fb59f76b05bcb5fa22fe428a114b1c3f539d61c4",
+  "F06L1": "287bd4caeeff7f89be912642f6186f9ac7248e0dbf16b22dfa4ebcee082a372e",
+  "F06L2": "50a309544cbe717b2ee8b0c9457acea22a0b931a0846d45b1a7337b2b9892f91",
+  "F06L3": "8b1102834776df98ae3d993ad5e9d3a04ad186129164bf091ee9ffd6dd55d8a3",
+  "F06L4": "e24fdd802413c96060e4a0d23291f31c8f28b14d9f5c7c5dc5918db03b858063",
+  "F07L1": "cb940fb747b846226055a9d8db97857af3a4abb86b9e12615b22884dc46d72cd",
+  "F07L2": "03b8b80f5e88e32762af5e4308c4a4eb1869f74379b908f37c9caff04039bbb4",
+  "F07L3": "5320f65ffda0c724b433c713b3e3da2d81f0dcb5fa4ca574d60851f2c9a74aba",
+  "F07L4": "6a22d2271afe3d8970ee38e5ede77d7b44d4b2485ffdc0ed01a18dc29ec3ab20",
+  "M01L1": "ee7055ab4f7015c5a8c726d9eacdcaf201e5b1853155a40f9b489762b89a9ba8",
+  "M01L2": "d479acd1b53e5657ea75106f3c5c29a031ef5141b613d55873b399906cc10669",
+  "M01L3": "c982b0c334f92b7b6edff01382a1a03852070f86f7f1509d872615c3540f3f49",
+  "M01L4": "b082424dd23af9da607d7cf46e2598a70acb622be8c53ca16abcb37db527aedd",
+  "M02L1": "329b466a059bad566335ea444a791132a12287d2ab63acd8f8417fdf200be6c9",
+  "M02L2": "499d8fb4f8ce9739991c9a3d4e7e96e5f4b5343bba95dda1e99ff190e62d9600",
+  "M02L3": "387f64db1365a64e4e6fd83e60879b5e7ee9982c7f5913d5122ab3416dd94a0c",
+  "M02L4": "e6d25c3e9b0262cca7d7d2780fd79f0a3701c3a4e09ffb6e33f023b48ee6b244",
+  "M03L1": "503982c30463181ff2078c81b7851e2be1d2693f97c35e7f912c509098a82767",
+  "M03L2": "96d362e752fb8091b2039ce46728ea532139c98a5551b9aca4abbf5371eeca96",
+  "M03L3": "c396fe6f7e35b2b4d20602525b5e73365f27553f659fcec0fbbdb6b934c78212",
+  "M03L4": "b4266f4912fc06cabfc889165347d3c995e38278af6a0921ce57a714c8853ff9",
+  "M04L1": "cb64509483882c4df5b2f37aff76cdb1ece8947b94b6507f838a0647e8bad0ac",
+  "M04L2": "da78a72ce73ff0e0a11d0c5834d69ecc81fb52cfec8bf047e910447327b305bc",
+  "M04L3": "09fe28121ea033bd694aa388efde7904e26ff90431c73bea8241492d0ace4bd8",
+  "M04L4": "6fa776c2b0286a988faca413453cf226fcca3ce32e93d008a8ddfaabf9dd315c",
+  "M05L1": "5ea4e5c4209c6f87fc213c3c6adae8e9939aac566e2105f4bea6029b720ee1c0",
+  "M05L2": "917facb7e67cf5d70a25ebdf96365e80a18ed8c530b0cece7f88ea8d1d39636c",
+  "M05L3": "b5c8c3f9c51aca6ee5062039aedfc5ce5e5f8e41e580b9d8198152134770af01",
+  "M05L4": "6ebec008ce53906456646d8f3050ae00b945ae546a4d80b9bb860334f7d88b2e",
+  "M06L1": "bf6116d5e4c586cff812a906b4bf48ed96f26dd4e988924b58b75745200d4e9a",
+  "M06L2": "f13b7c8ea1c0728c64f9fa3067a65368116a502bb7fe0e470861daba8bd9fa1f",
+  "M06L3": "80e4513b69b3c4fb53bcca5fdacbd128dae10781e7338ec27f176e8717908531",
+  "M06L4": "ac1f68dc32973925eef536974736828182e86d14ac997c7ab4ce0990f3ad57cc"
+ },
+ "counts": {
+  "faceHair": 1040,
+  "faceOutfit": 136
+ },
+ "featureHairMaxByMaterial": {
+  "F1/Hair03": {
+   "brow": 68
+  },
+  "F1/Hair04": {
+   "brow": 34
+  },
+  "F1/Hair05": {
+   "brow": 34
+  },
+  "F1/Hair06": {
+   "brow": 70
+  },
+  "F1/Hair10": {
+   "brow": 34
+  },
+  "F1/Hair11": {
+   "brow": 67
+  },
+  "F1/Hair12": {
+   "brow": 34
+  },
+  "F1/Hair15": {
+   "brow": 34
+  },
+  "F1/Hair17": {
+   "brow": 70
+  },
+  "F1/Hair18": {
+   "brow": 38
+  },
+  "F1/Hair20": {
+   "brow": 67
+  },
+  "F2/Hair02": {
+   "brow": 36
+  },
+  "F2/Hair03": {
+   "brow": 70
+  },
+  "F2/Hair04": {
+   "brow": 72
+  },
+  "F2/Hair05": {
+   "brow": 70
+  },
+  "F2/Hair06": {
+   "brow": 70
+  },
+  "F2/Hair10": {
+   "brow": 73
+  },
+  "F2/Hair11": {
+   "brow": 68
+  },
+  "F2/Hair12": {
+   "brow": 70
+  },
+  "F2/Hair15": {
+   "brow": 73
+  },
+  "F2/Hair17": {
+   "brow": 70
+  },
+  "F2/Hair18": {
+   "brow": 75
+  },
+  "F2/Hair19": {
+   "brow": 33
+  },
+  "F2/Hair20": {
+   "brow": 68
+  },
+  "F3/Hair03": {
+   "brow": 64
+  },
+  "F3/Hair05": {
+   "brow": 16
+  },
+  "F3/Hair06": {
+   "brow": 66
+  },
+  "F3/Hair11": {
+   "brow": 36
+  },
+  "F3/Hair12": {
+   "brow": 16
+  },
+  "F3/Hair17": {
+   "brow": 66
+  },
+  "F3/Hair20": {
+   "brow": 36
+  },
+  "F4/Hair03": {
+   "brow": 68
+  },
+  "F4/Hair04": {
+   "brow": 16
+  },
+  "F4/Hair05": {
+   "brow": 25
+  },
+  "F4/Hair06": {
+   "brow": 68
+  },
+  "F4/Hair10": {
+   "brow": 16
+  },
+  "F4/Hair11": {
+   "brow": 50
+  },
+  "F4/Hair12": {
+   "brow": 25
+  },
+  "F4/Hair15": {
+   "brow": 16
+  },
+  "F4/Hair17": {
+   "brow": 68
+  },
+  "F4/Hair18": {
+   "brow": 16
+  },
+  "F4/Hair20": {
+   "brow": 50
+  },
+  "M1/Hair02": {
+   "brow": 50
+  },
+  "M1/Hair03": {
+   "brow": 68
+  },
+  "M1/Hair04": {
+   "brow": 68
+  },
+  "M1/Hair05": {
+   "brow": 68
+  },
+  "M1/Hair06": {
+   "brow": 70
+  },
+  "M1/Hair10": {
+   "brow": 68
+  },
+  "M1/Hair11": {
+   "brow": 74
+  },
+  "M1/Hair12": {
+   "brow": 68
+  },
+  "M1/Hair15": {
+   "brow": 68
+  },
+  "M1/Hair17": {
+   "brow": 70
+  },
+  "M1/Hair18": {
+   "brow": 66
+  },
+  "M1/Hair19": {
+   "brow": 29
+  },
+  "M1/Hair20": {
+   "brow": 74
+  },
+  "M2/Hair02": {
+   "brow": 70
+  },
+  "M2/Hair03": {
+   "brow": 72
+  },
+  "M2/Hair04": {
+   "brow": 72
+  },
+  "M2/Hair05": {
+   "brow": 72
+  },
+  "M2/Hair06": {
+   "brow": 72
+  },
+  "M2/Hair09": {
+   "brow": 53
+  },
+  "M2/Hair10": {
+   "brow": 74
+  },
+  "M2/Hair11": {
+   "brow": 72
+  },
+  "M2/Hair12": {
+   "brow": 72
+  },
+  "M2/Hair13": {
+   "brow": 21
+  },
+  "M2/Hair15": {
+   "brow": 74
+  },
+  "M2/Hair17": {
+   "brow": 72
+  },
+  "M2/Hair18": {
+   "brow": 70
+  },
+  "M2/Hair19": {
+   "brow": 71
+  },
+  "M2/Hair20": {
+   "brow": 72
+  },
+  "M3/Hair03": {
+   "brow": 70
+  },
+  "M3/Hair04": {
+   "brow": 66
+  },
+  "M3/Hair05": {
+   "brow": 69
+  },
+  "M3/Hair06": {
+   "brow": 70
+  },
+  "M3/Hair10": {
+   "brow": 50
+  },
+  "M3/Hair11": {
+   "brow": 68
+  },
+  "M3/Hair12": {
+   "brow": 69
+  },
+  "M3/Hair15": {
+   "brow": 50
+  },
+  "M3/Hair17": {
+   "brow": 70
+  },
+  "M3/Hair18": {
+   "brow": 71
+  },
+  "M3/Hair20": {
+   "brow": 68
+  },
+  "M4/Hair02": {
+   "brow": 16
+  },
+  "M4/Hair03": {
+   "brow": 74
+  },
+  "M4/Hair04": {
+   "brow": 71
+  },
+  "M4/Hair05": {
+   "brow": 69
+  },
+  "M4/Hair06": {
+   "brow": 72
+  },
+  "M4/Hair10": {
+   "brow": 64
+  },
+  "M4/Hair11": {
+   "brow": 68
+  },
+  "M4/Hair12": {
+   "brow": 69
+  },
+  "M4/Hair15": {
+   "brow": 64
+  },
+  "M4/Hair17": {
+   "brow": 72
+  },
+  "M4/Hair18": {
+   "brow": 73
+  },
+  "M4/Hair20": {
+   "brow": 68
+  }
+ },
+ "featureHairGroupCount": 600,
+ "headClothing": {
+  "M04/RobeNight": 53,
+  "M05/RobeNight": 95
+ }
+}

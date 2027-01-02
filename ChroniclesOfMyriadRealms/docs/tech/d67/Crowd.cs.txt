@@ -1,0 +1,186 @@
+using Godot;
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using static World;
+
+public partial class Main
+{
+    sealed class ResidentView(HumanRig actor)
+    {
+        internal readonly HumanRig Rig=actor;
+        public CrowdLook Outfit;
+        public bool Sleeping, Eating;
+        public bool Gallery;
+        public int LastMinute=-1, Light=-1;
+        public double LastClock=-1;
+        public Vector2I Pixels;
+    }
+    readonly Dictionary<int,ResidentView> present=new();
+    readonly Stack<ResidentView> spare=new();
+    readonly List<int> shown=new();
+    readonly int[] gallery=new int[20];
+    int crowdSeed=1701,crowdSlot=-1;
+    bool lineup,crowdCapture,showWeapon,weaponOn;
+    void SyncWeapon()
+    {
+        bool next=showWeapon||motionClip>=2;
+        if(weaponOn!=next)rig.Weapon(weaponOn=next);
+    }
+    CrowdCatalog catalog=null!;
+    internal CrowdLook LookAtSlot(int slot)=>catalog.For(w.People[w.Locals[slot].Person].Id);
+    internal void Outfit(HumanRig actor,CrowdLook style)=>actor.Apply(style);
+
+    void NewLooks(int seed)
+    {
+        crowdSeed=seed;
+        catalog=new CrowdCatalog(w.Seed,crowdSeed);
+        RefreshGallery();
+    }
+    void RefreshGallery()
+    {
+        var examples=Enumerable.Range(0,Local).GroupBy(i=>LookAtSlot(i).Hair)
+            .OrderBy(g=>g.Key).Select(g=>g.First()).ToList();
+        // Keep real residents in the sheet even after a generational change.
+        for (int slot=0;examples.Count<20;slot++) if(!examples.Contains(slot))examples.Add(slot);
+        examples.CopyTo(gallery);
+    }
+    void BeginCrowd()
+    {
+        crowdCapture=args.Contains("--crowd-capture");
+        bool verify=args.Contains("--crowd-verify");
+        try
+        {
+            BeginRealtime();
+            if(motionError!="")throw new InvalidDataException(motionError);
+            GetWindow().Title="大千录  ·  白芦津百相";
+            NewLooks(1701);
+            Outfit(rig,new CrowdLook(-1,false,1,1,1,1));
+            rig.Target.Name="HeroViewport";
+            zoom=aim=2.2f;rig.FrameForZoom(zoom);
+            UpdateCrowd(0);
+            if(verify){VerifyCrowd();GetTree().Quit();}
+            if(crowdCapture)paused=true;
+        }
+        catch(Exception ex)
+        {
+            motionError=ex.Message; GD.PrintErr(ex);
+            if(verify||crowdCapture)GetTree().Quit(1);
+        }
+    }
+    void ReleaseCrowd()
+    {
+        foreach(var v in present.Values)v.Rig.Dispose();
+        foreach(var v in spare)v.Rig.Dispose();
+        present.Clear();spare.Clear();
+    }
+    void ProcessCrowd(double delta)
+    {
+        if(motionError!=""){QueueRedraw();return;}
+        double prev=clock;
+        if(!lineup)ProcessRealtime(delta);
+        else QueueRedraw();
+        if(crowdCapture)CaptureCrowd();
+        SyncWeapon();
+        UpdateCrowd(clock-prev);
+    }
+    void UpdateCrowd(double dt)
+    {
+        shown.Clear();
+        if(lineup)shown.AddRange(gallery);
+        else for(int i=0;i<Local;i++)
+        {
+            Vector2 p=Project(BridgePosition(Citizen(i)));
+            if(p.X>=-38*zoom&&p.X<=1440+38*zoom&&p.Y>=-40*zoom&&p.Y<=840+70*zoom)shown.Add(i);
+        }
+        foreach(var slot in present.Keys.ToArray())
+        {
+            if(shown.Contains(slot))continue;
+            var view=present[slot];
+            view.Rig.Target.RenderTargetUpdateMode=SubViewport.UpdateMode.Disabled;
+            view.Rig.Target.Size=new Vector2I(128,128);
+            view.Rig.Target.Name="Reserve"+view.Rig.Target.GetInstanceId();
+            present.Remove(slot);spare.Push(view);
+        }
+        foreach(int slot in shown)
+        {
+            bool created=!present.TryGetValue(slot,out var view);
+            if(view==null)
+            {
+                if(!spare.TryPop(out view))view=new ResidentView(new HumanRig(this,rig));
+                present.Add(slot,view);
+                view.Rig.Target.RenderTargetUpdateMode=SubViewport.UpdateMode.Always;
+                view.Rig.Target.Name=$"Resident{slot:00}";
+                view.Rig.ResetSwing();
+            }
+            var a=view.Rig;
+            var look=LookAtSlot(slot);
+            bool changed=created||view.Outfit!=look;
+            if(changed)
+            {
+                Outfit(a,look);view.Outfit=look;
+                a.Target.SetMeta("look",look.Code);
+                a.Target.SetMeta("person",look.Person);
+            }
+            a.FrameForZoom(lineup?2.2f:zoom);
+            if(!changed && view.Gallery==lineup && view.LastMinute==w.Now && view.LastClock==clock &&
+                view.Light==lighting && view.Pixels==a.Target.Size)continue;
+            view.LastMinute=w.Now;view.LastClock=clock;view.Light=lighting;
+            view.Gallery=lineup;view.Pixels=a.Target.Size;
+            // Once is consumed by the renderer after this frame. A paused
+            // resident's last texture stays available without a scene redraw.
+            a.Target.RenderTargetUpdateMode=SubViewport.UpdateMode.Once;
+            var p=BridgePosition(Citizen(slot));
+            if(lineup)a.Light(0,0,0,0,Vector2.Zero);
+            else LightAt(a,p+new Vector2(0,14));
+            var s=w.Locals[slot];
+            bool walking=!lineup&&!s.Blocked&&w.Now<s.Arrive;
+            view.Sleeping=!lineup&&!walking&&!s.Blocked&&s.Phase==7;
+            view.Eating=!lineup&&!walking&&!s.Blocked&&s.Phase is 0 or 2 or 5;
+            int id=look.Person;
+            int dir=0;
+            if(walking)
+            {
+                int j=(w.Now-s.Start)*2+(pass>=.5?1:0);
+                if(j<s.Steps.Length)
+                    dir=(s.Steps[j]-(j==0?s.From:s.Steps[j-1])) switch{1=>6,-1=>2,W=>0,_=>4};
+            }
+            else if(!lineup&&!view.Sleeping)
+                dir=(7+Hash(w.Seed,id,678)%3)%8;
+            int clip=walking?1:0;
+            double phase=(Hash(w.Seed,id,675)%1009)/1009d;
+            double cadence=walking?36d/Stride: .69+(Hash(w.Seed,id,676)%65)/100d;
+            double t=(phase+clock*cadence)%1;
+            a.RestoreTaskPose();
+            a.Pose(dir,clip,dt,false,!lineup,t*a.Duration(clip));
+            if(!lineup&&!walking&&!s.Blocked)
+                a.TaskPose(s.Phase,w.People[s.Person].Job,phase,clock);
+        }
+        if(!lineup)UpdateEnvironment();
+    }
+
+    void DrawResident(int slot)
+    {
+        if(!present.TryGetValue(slot,out var view))return;
+        var p=BridgePosition(Citizen(slot));
+        var a=view.Rig;
+        if(crowdSlot==slot&&!hideUi)DrawEllipse(p+new Vector2(0,10),19,8,Jade,false,Math.Max(.6f,1.65f/zoom));
+        DrawEllipse(p+new Vector2(0,11),13,5,new Color("16141265"));
+        var feet=p+new Vector2(view.Sleeping?(slot%16<8?4:-4):0,view.Sleeping?31:view.Eating?19:14);
+        var rect=a.At(feet);
+        float pen=Math.Max(.43f,.67f/zoom);
+        foreach(var axis in Contour)
+            DrawTextureRect(a.Texture,new Rect2(rect.Position+axis*pen,rect.Size),false,new Color("291f1e92"));
+        DrawTextureRect(a.Texture,rect,false);
+        if(view.Sleeping)
+        {
+            int fabric=Courts[w.Locals[slot].House].Index;
+            var uv=new Rect2(108+768*(fabric%2),159+512*(fabric/2),77,88);
+            DrawTextureRectRegion(tex["homes"],new Rect2(feet.X-20,p.Y-5,40,45),uv);
+        }
+        else if(view.Eating)StampArt("wares",0,p,12);
+    }
+    static readonly Vector2[] Contour=[Vector2.Left,Vector2.Right,Vector2.Up,Vector2.Down];
+}
+

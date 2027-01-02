@@ -1,0 +1,141 @@
+using Godot;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using static World;
+
+public partial class Main {
+    // A camera pass on the exact preview project. Resident positions always come from World.
+    int pmTicks;
+    readonly string photoDir=ProjectSettings.GlobalizePath("res://photo");
+    readonly List<object> pmViews=new();
+    readonly List<object> pmLooks=new();
+    static readonly (string key,string label,int time,int x,int y,float scale,int sky)[] spots=[
+        ("bridge","白芦津桥",699,62,49,2.20f,0),
+        ("wide","两岸街市",699,64,49,.87f,0),
+        ("clinic","济仁丹房",680,54,45,2.35f,0),
+        ("inn","听雨客舍",745,55,58,2.2f,0),
+        ("wharf","东滩粮仓",851,82,46,2.05f,0),
+        ("evening","暮色过桥",1074,63,49,2.1f,0),
+        ("lamp","桥灯夜景",1074,63,49,2.1f,2)
+    ];
+    const int Variants=2;
+    const int Pack=2*Local;
+    static string FileKey(int i)=>i<spots.Length*Variants?spots[i/Variants].key+"-"+(i%Variants):"p"+(i-spots.Length*Variants)/Pack+"-"+((i-spots.Length*Variants)%Pack/2).ToString("00")+"-"+(i%2);
+    void PMView(int j,int variant){
+        var s=spots[j];
+        w=World.Create(1701);
+        w.AdvanceMinutes(s.time-w.Minute);
+        NewLooks(1701+variant);
+        MotionHome();crowdSlot=-1;lineup=false;paused=true;hideUi=true;
+        clock=pass=0;
+        lighting=s.sky;zoom=aim=s.scale;camera=Mid(Cell(s.x,s.y));
+        rig.FrameForZoom(zoom);
+        rig.ResetSwing();
+        rig.Pose(0,0,0,false,false,0);
+        foreach(var v in present.Values)v.Rig.ResetSwing();
+        UpdateEnvironment();
+        UpdateCrowd(0);
+        var points=new List<object>();
+        foreach(int i in shown){
+            var d=w.Locals[i];
+            Vector2 p=Project(BridgePosition(Citizen(i)));
+            if(p.X<14||p.Y<40*zoom||p.X>1426||p.Y>834)continue;
+            points.Add(new{slot=i,id=d.Person,x=p.X,y=p.Y,activity=w.Activity(d),location=w.Destination(d),moving=w.Now<d.Arrive});
+        }
+        pmViews.Add(new{key=s.key,name=s.label,minute=w.Minute,time=w.Clock,scale=zoom,variant,seed=crowdSeed,sky=s.sky,points});
+    }
+    void PMPortrait(int i){
+        int variant=i/Pack,slot=i%Pack/2;
+        if(i%Pack==0)NewLooks(1701+variant);
+        var look=LookAtSlot(slot);
+        if(i%2==0){
+            var p=w.People[look.Person];
+            pmLooks.Add(new{variant,slot,id=p.Id,name=p.Name,age=w.Age(p),job=Jobs[p.Job],taste=Tastes[p.Taste],
+                male=look.Male,face=look.Face,brow=look.Brow,hair=look.Hair,robe=look.Robe,code=look.Code});
+        }
+        Outfit(rig,look);
+        rig.Target.Size=new Vector2I(1024,1024);
+        rig.Light(0,0,0,0,Vector2.Zero);rig.ResetSwing();
+        rig.Pose(i%2==0?0:4,0,0,false,false,0);
+    }
+    void Album(){
+        if(motionError!="")throw new Exception(motionError);
+        if(args.Contains("--street-movie")){StreetMovie();return;}
+        int n=pmTicks++;
+        if(n<4)return;
+        int stills=spots.Length*Variants, count=stills+Variants*Pack;
+        const int hold=6;
+        int index=(n-4)/hold;
+        int tick=(n-4)%hold;
+        if(tick==0){
+            if(index<stills)PMView(index/Variants,index%Variants);
+            else PMPortrait(index-stills);
+        }
+        if(tick==hold-1){
+            var file=Path.Combine(photoDir,FileKey(index)+".png");
+            if(index<stills){
+                using var screen=GetViewport().GetTexture().GetImage();
+                if(screen.GetWidth()!=1440||screen.GetHeight()!=840||screen.SavePng(file)!=Error.Ok)
+                    throw new IOException(file);
+            }else{
+                using var frame=rig.Texture.GetImage();
+                var rect=frame.GetUsedRect();
+                var cut=new Rect2I(372,110,280,462);
+                if(!cut.Encloses(rect)) GD.Print($"BORDER {FileKey(index)} {rect}");
+                using var torso=frame.GetRegion(cut);
+                if(frame.GetWidth()!=1024||torso.SavePng(file)!=Error.Ok)throw new IOException(file);
+            }
+            if(index+1==count){
+                File.WriteAllText(Path.Combine(photoDir,"album.json"),JsonSerializer.Serialize(new{world=w.Seed,views=pmViews,people=pmLooks}));
+                GD.Print($"D67 Album complete {count}");
+                GetTree().Quit();return;
+            }
+        }
+        QueueRedraw();
+    }
+    System.Diagnostics.Process encoder=null!;
+    int movieFrames;
+    void StreetMovie(){
+        const int duration=360;
+        int n=pmTicks++;
+        int part=n/duration, tick=n%duration;
+        if(part==3){
+            encoder.StandardInput.Close();
+            encoder.WaitForExit();
+            if(encoder.ExitCode!=0||movieFrames!=522)throw new IOException("incomplete video");
+            encoder.Dispose();
+            GD.Print("D67 street complete "+movieFrames);GetTree().Quit();return;
+        }
+        var route=new[]{0,4,5};
+        if(tick==0){
+            PMView(route[part],0);
+            paused=false;
+            if(n==0){
+                var config=new System.Diagnostics.ProcessStartInfo{
+                    FileName=System.Environment.GetEnvironmentVariable("PM_FFMPEG")!,
+                    UseShellExecute=false,RedirectStandardInput=true,CreateNoWindow=true,
+                    WorkingDirectory=photoDir,
+                    Arguments="-v error -y -f rawvideo -pixel_format rgba -video_size 1440x840 -framerate 30 -i pipe:0 "+
+                        "-c:v libx264 -threads 6 -crf 14 -preset fast -pix_fmt yuv420p -movflags +faststart -an Street.mp4"
+                };
+                encoder=System.Diagnostics.Process.Start(config)!;
+            }
+        }
+        if(tick%2==0&&tick>=12){
+            using var image=GetViewport().GetTexture().GetImage();
+            if(image.GetFormat()!=Image.Format.Rgba8)image.Convert(Image.Format.Rgba8);
+            var pixels=image.GetData();
+            if(pixels.Length!=1440*840*4)throw new IOException("frame size");
+            encoder.StandardInput.BaseStream.Write(pixels,0,pixels.Length);
+            movieFrames++;
+        }
+        var fixedCam=camera;
+        double last=clock;
+        ProcessRealtime(1.0/60.0);
+        camera=fixedCam;
+        UpdateCrowd(clock-last);QueueRedraw();
+    }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白芦津百相 · 大千录</title>
+<link rel="stylesheet" href="review.css">
+<main>
+  <header>
+    <div class="stamp">大千<br>录</div>
+    <div><h1>白芦津百相</h1><p>六十四位居民　·　十三款脸型　·　四组眉眼　·　二十式头发　·　十套衣装</p></div>
+    <button id="watch">▶　街上行人　17 秒</button>
+  </header>
+  <section class="controls">
+    <nav id="views" aria-label="按街景查看"></nav>
+    <div id="seeds" class="toggle" aria-label="外观种子">
+      <button data-seed="0">甲 · 1701</button><button data-seed="1">乙 · 1702</button>
+    </div>
+  </section>
+  <section id="stage">
+    <div class="scene">
+      <div id="map"><img id="street" width="1440" height="840" alt="白芦津街景"><div id="marks"></div></div>
+      <div class="legend"><b id="caption"></b><span>点选居民看近照　·　金色菱形标记当前居民</span></div>
+    </div>
+    <aside>
+      <div class="person"><button id="prev" title="上一位" aria-label="上一位">‹</button>
+        <div><h2 id="who"></h2><p id="bio"></p></div>
+      <button id="next" title="下一位" aria-label="下一位">›</button></div>
+      <button id="turn" title="切换正背面"><img id="portrait" alt="居民近照"><span id="side"></span></button>
+      <div class="details"><div id="act"></div><dl id="look"></dl></div>
+    </aside>
+  </section>
+  <section class="filters">
+    <h2>津渡名册</h2>
+    <div class="toggle" id="scope"><button data-list="here">画中人</button><button data-list="hair">二十发式</button><button data-list="all">全镇</button></div>
+    <label><input id="search" type="search" placeholder="姓名、职业、发式或衣装" aria-label="查找居民"></label>
+    <span id="count"></span>
+  </section>
+  <section id="roll"></section>
+  <footer>第一日 · 世界 1701　｜　切换甲乙只换外观，保留原有日程。街景取自 Godot 试玩，近照使用同一模型和统一日光。桥灯为夜间光照预览。</footer>
+</main>
+<dialog><div><h2>桥头、粮仓与暮色</h2><button id="close">关闭　×</button></div><video controls muted playsinline preload="none" src="Street.mp4"></video><p>甲组 · 固定镜头 · 原速实拍 · 无声</p></dialog>
+<script src="book.js"></script><script src="review.js"></script>
+</html>

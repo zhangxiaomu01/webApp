@@ -1,0 +1,71 @@
+{
+  "model": "Human-D65.blend",
+  "sha256": "4f29097208abf1b1d2f388082ed82a9ab296bcc49e0013950d5e979bc9d96298",
+  "settings": {
+    "Face": 0,
+    "FaceType": 0,
+    "D65Face": 1,
+    "D61Look": 1,
+    "Fringe": 0,
+    "Hairpin": 0,
+    "Costume": 0,
+    "Sword": false,
+    "Scabbard": false,
+    "Trinket": 0,
+    "Hat": false,
+    "Mask": false,
+    "Hood": false,
+    "Bag": false,
+    "Quiver": false,
+    "BrowLink": true,
+    "R9Gaze": false,
+    "Build": 2,
+    "Height": 100.0,
+    "Shoulders": 0.0,
+    "Hips": 0.0,
+    "Arms": 0.0,
+    "Legs": 0.0,
+    "Waist": 0.0,
+    "Chest": 0.0,
+    "HairTint": 0,
+    "BrowTint": 0,
+    "IrisTint": 0,
+    "SkinTint": 0
+  },
+  "views": {
+    "front": [
+      0,
+      20
+    ],
+    "back": [
+      180,
+      15
+    ],
+    "angle": [
+      55,
+      16
+    ]
+  },
+  "styles": {
+    "H01": "HairLong",
+    "H02": "H02 · 中分直披",
+    "H03": "H03 · 侧分披肩",
+    "H04": "H04 · 半束高髻",
+    "H05": "H05 · 低束散发",
+    "H06": "H06 · 云鬓侧披",
+    "H07": "HairPony",
+    "H08": "H08 · 低马尾",
+    "H09": "H09 · 短束冲天",
+    "H10": "H10 · 双高束",
+    "H11": "H11 · 双低束",
+    "H12": "H12 · 节束长尾",
+    "H13": "H13 · 道髻",
+    "H14": "H14 · 低盘髻",
+    "H15": "H15 · 双环髻",
+    "H16": "H16 · 飞天髻",
+    "H17": "H17 · 偏云髻",
+    "H18": "H18 · 螺髻",
+    "H19": "H19 · 单长辫",
+    "H20": "H20 · 双垂辫"
+  }
+}

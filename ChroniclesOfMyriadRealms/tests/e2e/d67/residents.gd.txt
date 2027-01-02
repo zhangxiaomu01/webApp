@@ -1,0 +1,274 @@
+# Exercise the real scene and compare the rig's live mesh/skin references with the shared library.
+extends SceneTree
+const ROBES=["White","Jade","Plum","Wind","Night","Pine","Herb","Rain","Guard","Ferry"]
+var game:Node
+var library:={}
+var baseline:={}
+var checks:=0
+var errors:=[]
+var seen:={}
+var report:={}
+var n:=0
+var history:={}
+var stock:={}
+var stock_checks:=0
+var expressions:=RegEx.new()
+
+func _initialize():audit.call_deferred()
+
+func expect(ok:bool,msg:String):
+    checks+=1
+    if not ok and errors.size()<12:
+        errors.append([n,msg])
+        print("QA discrepancy ",n," ",msg)
+
+func tap(k:Key):
+    for down in [true,false]:
+        var e:=InputEventKey.new()
+        e.keycode=k
+        e.pressed=down
+        root.push_input(e,true)
+
+func click(x:int,y:int,btn:=MOUSE_BUTTON_LEFT):
+    for pressed in [true,false]:
+        var e:=InputEventMouseButton.new()
+        e.position=Vector2(x,y)
+        e.button_index=btn
+        e.pressed=pressed
+        root.push_input(e,true)
+
+func frames(count:int):
+    for i in count:
+        await process_frame
+        n+=1
+
+func rigs()->Dictionary:
+    var all:={}
+    var persons:={}
+    for v in game.get_children():
+        if not str(v.name).begins_with("Resident"):continue
+        var slot:=int(str(v.name).trim_prefix("Resident"))
+        var code:=str(v.get_meta("look"))
+        var person:=int(v.get_meta("person"))
+        var hit:=expressions.search(code)
+        expect(hit!=null,"invalid metadata "+code)
+        if hit==null:continue
+        expect(not persons.has(person),"repeated identity")
+        persons[person]=slot
+        var key:=str(game.get("crowdSeed"))+"/"+str(person)
+        if history.has(key):expect(history[key]==code,"unstable "+key)
+        history[key]=code
+        var face:=hit.get_string(1)
+        var hair:=int(hit.get_string(2))
+        var robe:=int(hit.get_string(3))
+        expect(hair>=1 and hair<=20 and robe>=1 and robe<=10 and not face.begins_with("M07"),"range "+code)
+        var body:="BodyFerry" if robe==10 and library.has("BodyFerry") else "Body"
+        var want:=[body,face,"Hair%02d"%hair,"Robe"+ROBES[robe-1]]
+        if face.begins_with("M") and robe<=3:want.append("MaleBinding")
+        var got:=[]
+        var bones:Skeleton3D=v.find_children("*","Skeleton3D",true,false)[0]
+        expect(bones.get_bone_count()==74,"bone count")
+        for part in v.find_children("*","MeshInstance3D",true,false):
+            if not part.visible:continue
+            var id:=str(part.name)
+            got.append(id)
+            expect(library.has(id) and library[id].mesh==part.mesh and library[id].skin==part.skin and part.get_node(part.skeleton)==bones,"mesh "+id+" "+code)
+        got.sort()
+        want.sort()
+        expect(got==want,"slot %s %s %s"%[slot,got,want])
+        var player:AnimationPlayer=v.find_children("*","AnimationPlayer",true,false)[0]
+        var time:=player.current_animation_position
+        var clip:=player.current_animation
+        var pose:=PackedByteArray()
+        for j in bones.get_bone_count():pose.append_array(var_to_bytes(bones.get_bone_pose(j)))
+        all[slot]=[person,code,clip,roundi(time*100000),hash(pose)]
+        seen[face]=true
+    return all
+
+func spread(current:Dictionary)->Dictionary:
+    var stats:={}
+    for id in current:
+        var row:Array=current[id]
+        var clip:String=row[2]
+        if not stats.has(clip):stats[clip]=[0,{},{}]
+        stats[clip][0]+=1
+        stats[clip][1][row[3]]=true
+        stats[clip][2][row[4]]=true
+    for clip in stats:
+        var x:Array=stats[clip]
+        stats[clip]=[x[0],x[1].size(),x[2].size()]
+        if x[0]>1:expect(x[1].size()>1 and x[2].size()>1,"same pose "+clip)
+    return stats
+
+func gallery()->Array:
+    var snapshots:=rigs()
+    var hair:={}
+    for i in snapshots:
+        var k:int=int(expressions.search(snapshots[i][1]).get_string(2))
+        hair[k]=i
+    expect(snapshots.size()==20 and hair.size()==20,"unique gallery "+str(hair.keys()))
+    var result:=[]
+    for j in range(1,21):result.append(hair.get(j,-1))
+    return result
+
+func cycle()->Dictionary:
+    tap(KEY_HOME)
+    await frames(2)
+    var rows:={}
+    for i in 64:
+        tap(KEY_TAB)
+        await frames(2)
+        var now:=rigs()
+        expect(game.get("crowdSlot")==i and now.has(i),"following "+str(i))
+        if now.has(i):
+            rows[i]=now[i].slice(0,2)
+            var ref:Dictionary=stock.slots[i]
+            var xy:=Vector2(ref.x,ref.y)
+            expect(game.get("camera")==xy,"R9 location "+str(i)+" "+str(game.get("camera"))+" vs "+str(xy))
+            expect(rows[i][0]==ref.person,"R9 resident "+str(i))
+            expect((now[i][2]=="Walk")==ref.walking,"R9 movement "+str(i))
+            stock_checks+=1
+    tap(KEY_TAB)
+    expect(game.get("crowdSlot")==0,"wrap")
+    tap(KEY_ESCAPE)
+    expect(game.get("crowdSlot")==-1,"escape follow")
+    return rows
+
+func counts(rows:Dictionary)->Dictionary:
+    var unique:={}
+    var faces:={}
+    var brow:={}
+    var hair:={}
+    var robe:={}
+    var variants:={}
+    for i in rows:
+        var item:Array=rows[i]
+        var m:=expressions.search(item[1])
+        unique[item[1]]=true
+        variants[m.get_string(1)]=true
+        faces[m.get_string(1).left(3)]=true
+        brow[m.get_string(1).right(1)]=true
+        hair[m.get_string(2)]=true
+        robe[m.get_string(3)]=true
+    return {"people":rows.size(),"outfits":unique.size(),"face":faces.size(),"brow":brow.size(),"styles":variants.size(),"hair":hair.size(),"robe":robe.size()}
+
+func audit():
+    expect(DisplayServer.get_name()=="headless","requires headless")
+    stock=JSON.parse_string(FileAccess.get_file_as_string("res://stock.json"))
+    expect(stock.slots.size()==64 and stock.minute==699 and stock.seed==1701,"reference")
+    expressions.compile("^([FM]0[1-7]L[1-4]) · H([0-9]{2}) · W([0-9]{2})$")
+    root.size=Vector2i(1440,840)
+    game=load("res://Main.tscn").instantiate()
+    root.add_child(game)
+    await frames(8)
+    expect(game.get("paused") and not game.get("lineup") and game.get("crowdSeed")==1701,"startup")
+    var hero=game.get_node("HeroViewport")
+    for node in hero.find_children("*","MeshInstance3D",true,false):library[str(node.name)]=node
+    report["library"]=library.size()
+    var start:=rigs()
+    report["start"]=start
+    report["spread"]=spread(start)
+    expect(start.size()>1 and start.size()<64,"street culling")
+    for id in start:
+        var person:Dictionary=stock.slots[id]
+        var at:=Vector2(720,420)+(Vector2(person.x,person.y)-Vector2(game.get("camera")))*float(game.get("zoom"))
+        if at.x<350 or at.x>1300 or at.y<145 or at.y>735:continue
+        if int(person.x)>2200 and int(person.x)<2580:continue
+        click(roundi(at.x),roundi(at.y-17*game.get("zoom")))
+        await frames(3)
+        expect(game.get("crowdSlot")==id,"street click "+str(id))
+        report["clicked"]=id
+        tap(KEY_HOME)
+        await frames(3)
+        break
+    expect(report.has("clicked"),"no street target")
+    print("QA street ",start.size()," rigs ",report["spread"])
+    var before=game.get("clock")
+    tap(KEY_M)
+    await frames(5)
+    var first:=gallery()
+    report["gallery"]=first
+    for k in 9:
+        tap(KEY_R)
+        await frames(2)
+        gallery()
+    for k in 9:tap(KEY_B)
+    await frames(3)
+    expect(first==gallery() and game.get("clock")==before,"gallery replay")
+    click(75,132)
+    await frames(3)
+    expect(not game.get("lineup") and game.get("crowdSlot")==first[0],"pick gallery")
+    click(720,420,MOUSE_BUTTON_RIGHT)
+    expect(game.get("crowdSlot")==-1,"right return")
+    baseline=await cycle()
+    report["original"]=baseline
+    report["coverage"]=counts(baseline)
+    print("QA coverage ",report["coverage"])
+    tap(KEY_R)
+    await frames(2)
+    var alt:=await cycle()
+    var changed:=0
+    for slot in baseline:
+        if not alt.has(slot):continue
+        expect(baseline[slot][0]==alt[slot][0] and baseline[slot][1].left(1)==alt[slot][1].left(1),"identity changed")
+        if baseline[slot][1]!=alt[slot][1]:changed+=1
+    report["alternateCoverage"]=counts(alt)
+    report["alternate"]=alt
+    report["changed"]=changed
+    expect(changed>0 and game.get("crowdSeed")==1702,"seed changed")
+    tap(KEY_B)
+    await frames(2)
+    var again:=await cycle()
+    expect(again==baseline,"seed restore")
+    tap(KEY_HOME)
+    await frames(4)
+    var back:=rigs()
+    expect(back==start,"original paused pose")
+    tap(KEY_Z)
+    await frames(60)
+    tap(KEY_Z)
+    await frames(60)
+    var wide:=rigs()
+    report["wideCount"]=wide.size()
+    report["wideSpread"]=spread(wide)
+    expect(wide.size()>=start.size(),"zoom out")
+    tap(KEY_F2)
+    tap(KEY_F5)
+    tap(KEY_F9)
+    tap(KEY_F2)
+    expect(game.get("clock")==before,"pause")
+    tap(KEY_P)
+    await frames(45)
+    var running:=rigs()
+    report["running"]=spread(running)
+    expect(game.get("clock")>before,"advance")
+    tap(KEY_M)
+    var hold=game.get("clock")
+    await frames(14)
+    expect(hold==game.get("clock") and game.get("lineup"),"lineup freezes")
+    tap(KEY_ESCAPE)
+    await frames(50)
+    tap(KEY_P)
+    await frames(5)
+    var frozen:=rigs()
+    await frames(9)
+    expect(frozen==rigs(),"paused poses changed")
+    report["errors"]=errors
+    report["stock_checks"]=stock_checks
+    report["checks"]=checks
+    report["steps"]=n
+    report["observations"]=history.size()
+    var index=OS.get_cmdline_user_args()[-1].trim_prefix("--run-")
+    var f:=FileAccess.open("res://audit"+index+".json",FileAccess.WRITE)
+    f.store_string(JSON.stringify(report,"  "))
+    f.close()
+    if not errors.is_empty():
+        push_error("Crowd QA failed.")
+        quit(1)
+        return
+    print("CROWD QA ESC ",n," ticks ",checks," checks, ",changed," changed, ",wide.size()," visible")
+    tap(KEY_ESCAPE)
+    await process_frame
+    await process_frame
+    quit(2)
+

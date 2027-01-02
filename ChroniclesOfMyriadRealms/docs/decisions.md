@@ -70,6 +70,8 @@
 | <a id="d64"></a>[D64](pm/week-01/minutes.md#d64) | 制作人要求对照参考游戏复核脸型种类，关注大量 NPC 的辨识度。[女七男六的轮廓预设建议](pm/week-01/appearance-study/README.md)待审。 |
 | <a id="d65"></a>[D65](pm/week-01/minutes.md#d65) | 制作人同意制作女七男六款 Blender 脸型。固定发型、眉眼与机位，先近景后白芦津实拍，重点避免尖下巴。持续多轮制作、独立质检至北京时间 1 月 2 日 20 时。[R4 轮廓与 R5 入口](pm/week-01/faces/README.md)待制作人审阅。 |
 | <a id="d66"></a>[D66](pm/week-01/minutes.md#d66) | 制作人认可 [D65 十三款脸型](pm/week-01/faces/Portraits.png)，要求先提交并以该版轮廓继续制作。 |
+| <a id="d67"></a>[D67](pm/week-01/minutes.md#d67) | 制作人要求按既有方案完成 20 款发型，把脸型、眉眼、发型和衣装随机组合到白芦津居民身上，在真实场景中看差异。[试玩与实景名册](pm/week-01/crowd/README.md)评审见 D68。 |
+| <a id="d68"></a>[D68](pm/week-01/minutes.md#d68) | 制作人认可 D67 的当前效果，要求先提交白芦津百相，建议允许自定义发色和肤色来提高辨识度。 |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 

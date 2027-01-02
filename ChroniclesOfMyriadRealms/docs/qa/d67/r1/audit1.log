@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+
+Human.glb: 74 bones, Body, BodyFerry, F01L1, F01L2, F01L3, F01L4, F02L1, F02L2, F02L3, F02L4, F03L1, F03L2, F03L3, F03L4, F04L1, F04L2, F04L3, F04L4, F05L1, F05L2, F05L3, F05L4, F06L1, F06L2, F06L3, F06L4, F07L1, F07L2, F07L3, F07L4, Hair01, Hair02, Hair03, Hair04, Hair05, Hair06, Hair07, Hair08, Hair09, Hair10, Hair11, Hair12, Hair13, Hair14, Hair15, Hair16, Hair17, Hair18, Hair19, Hair20, M01L1, M01L2, M01L3, M01L4, M02L1, M02L2, M02L3, M02L4, M03L1, M03L2, M03L3, M03L4, M04L1, M04L2, M04L3, M04L4, M05L1, M05L2, M05L3, M05L4, M06L1, M06L2, M06L3, M06L4, MaleBinding, Pendant, RobeFerry, RobeGuard, RobeHerb, RobeJade, RobeNight, RobePine, RobePlum, RobeRain, RobeWhite, RobeWind, Sachet, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+QA street 10 rigs { "Walk": [9, 9, 9], "Idle": [1, 1, 1] }
+QA coverage { "people": 64, "outfits": 64, "face": 13, "brow": 4, "styles": 52, "hair": 20, "robe": 10 }
+CROWD QA ESC 684 ticks 11399 checks, 64 changed, 30 visible

@@ -1,0 +1,116 @@
+using Godot;
+using System;
+using System.IO;
+using System.Linq;
+using static World;
+
+public partial class Main
+{
+    void CycleCrowdZoom()=>aim=aim<1.6f?2.2f:aim<3f?3.8f:.92f;
+    void PickSlot(int slot)
+    {
+        crowdSlot=follow=slot;
+        lineup=false;
+        camera=slot<0?visual:Citizen(slot);
+        if(slot>=0)zoom=aim=3.8f;
+    }
+    void ToggleLineup(){lineup=!lineup;if(lineup)RefreshGallery();hideUi=false;motionHeld.Clear();}
+    void InputCrowd(InputEvent e)
+    {
+        if(motionError!=""){InputRealtime(e);return;}
+        if(e is InputEventMouseButton {Pressed:true} mouse)
+        {
+            if(mouse.ButtonIndex==MouseButton.Left&&!hideUi)
+            {
+                for(int i=buttons.Count-1;i>=0;i--)if(buttons[i].r.HasPoint(mouse.Position)){buttons[i].doIt();return;}
+                if(lineup)return;
+                int hit=-1;float best=float.MaxValue;
+                foreach(int i in shown)
+                {
+                    var v=(Project(BridgePosition(Citizen(i)))-mouse.Position)/zoom;
+                    float distance=(v-new Vector2(0,17)).LengthSquared();
+                    if(Math.Abs(v.X)<17&&v.Y>=-17&&v.Y<54&&distance<best){hit=i;best=distance;}
+                }
+                if(hit>=0)PickSlot(hit);
+            }
+            if(lineup)return;
+            if(mouse.ButtonIndex==MouseButton.Right)PickSlot(-1);
+            if(mouse.ButtonIndex==MouseButton.WheelUp)aim=Math.Min(4.4f,aim*1.22f);
+            if(mouse.ButtonIndex==MouseButton.WheelDown)aim=Math.Max(.82f,aim/1.22f);
+            return;
+        }
+        if(e is InputEventKey {Pressed:true,Echo:false} k)
+        {
+            switch(k.Keycode)
+            {
+                case Key.R:NewLooks(crowdSeed+1);return;
+                case Key.B:NewLooks(Math.Max(1,crowdSeed-1));return;
+                case Key.M:ToggleLineup();return;
+                case Key.Tab:PickSlot((crowdSlot+1)%Local);return;
+                case Key.Escape:if(lineup){ToggleLineup();return;}if(crowdSlot>=0){PickSlot(-1);return;}break;
+                case Key.Home:lineup=false;PickSlot(-1);VisitLightStop(0);zoom=aim=2.2f;return;
+                case Key.Z:if(!lineup)CycleCrowdZoom();return;
+                case Key.W:case Key.A:case Key.S:case Key.D:
+                case Key.Up:case Key.Down:case Key.Left:case Key.Right:case Key.Space:
+                case >=Key.Key5 and <=Key.Key9:if(crowdSlot>=0&&!lineup)PickSlot(-1);break;
+                case Key.V:showWeapon=!showWeapon;SyncWeapon();return;
+                case Key.F:case Key.H:case Key.I:case Key.X:case Key.C:
+                case Key.U:case Key.J:case Key.K:case Key.Y:case Key.F5:case Key.F9:return;
+            }
+            if(lineup&&k.Keycode!=Key.F2)return;
+        }
+        InputRealtime(e);
+        SyncWeapon();
+    }
+    void DrawCrowd()
+    {
+        if(motionError!=""){DrawRealtime();return;}
+        if(lineup)DrawLineup();
+        else DrawTown();
+        if(hideUi)return;
+        Box(0,0,1440,62,Panel);Box(0,61,1440,1,Gold);
+        Text("大 千 录",24,41,28,Gold,-1,true);
+        Text(lineup?"白芦津  ·  居民合影":"白芦津  ·  街上行人",161,39,21,Paper);
+        Text(lineup?"合影检视   /   时辰冻结":w.Clock+"     "+LightLabels[lighting]+"     "+zoom.ToString("0.00")+"×",382,37,16,Jade);
+        Text("外观种子   "+crowdSeed,649,38,17,Gold);
+        Button("上一套   B",786,14,104,()=>NewLooks(Math.Max(1,crowdSeed-1)),false,34);
+        Button("重掷   R",901,14,101,()=>NewLooks(crowdSeed+1),false,34);
+        Button(lineup?"返街   M":"合影   M",1013,14,105,ToggleLineup,lineup,34);
+        if(!lineup)Button(paused?"继续   P":"暂停   P",1129,14,110,()=>paused=!paused,paused,34);
+        Button("隐藏界面   F2",1251,14,166,()=>hideUi=true,false,34);
+        Box(0,781,1440,59,Panel);
+        if(lineup){Text("同镇居民按发式排列    ·    点击任一人回到街上跟随    ·    合影不改变住处和日程",349,816,17,Paper);return;}
+        Text("点击居民近看    Tab 换人    右键回主角    Z / 滚轮 缩放    WASD 行走    Shift 跑    T 时辰    V 佩剑    1–4 选式    空格 出剑    Home 归位",28,817,17,Paper);
+        if(crowdSlot<0)return;
+        var s=w.Locals[crowdSlot]; var p=w.People[s.Person]; var style=LookAtSlot(crowdSlot);
+        Pad(23,88,294,210);
+        Text(p.Name,45,132,25,Gold,-1,true);
+        Text((style.Male?"男":"女")+"  ·  "+Jobs[p.Job],171,130,17,Paper);
+        Text(w.Activity(s),45,165,18,Jade);
+        Text(style.Code,45,201,16,Paper);
+        Text(CrowdLook.BrowLabels[style.Brow-1]+"  /  "+CrowdLook.RobeLabels[style.Robe-1]+"   ·   第 "+(crowdSlot+1)+" 位",45,232,16,Dim);
+        Button("下一位   Tab",44,248,119,()=>PickSlot((crowdSlot+1)%Local),false,32);
+        Button("回主角",174,248,117,()=>PickSlot(-1),false,32);
+    }
+    void DrawLineup()
+    {
+        Box(0,0,1440,840,Ink);
+        for(int n=0;n<20;n++)
+        {
+            int i=gallery[n],x=22+(n%5)*280,y=77+n/5*174;
+            if(!present.TryGetValue(i,out var view))continue;
+            Box(x,y,270,164,new Color("233537"));Box(x,y,270,164,Line,true);
+            var style=view.Outfit;
+            var person=w.People[w.Locals[i].Person];
+            DrawEllipse(new(x+66,y+131),30,9,new Color("0a161480"));
+            DrawTextureRect(view.Rig.Texture,new Rect2(x+66-178,y+132-178,356,356),false);
+            if(hideUi)continue;
+            Text(person.Name,x+127,y+43,19,Gold);
+            Text(style.HeadId+"   ·   H"+style.Hair.ToString("00"),x+127,y+74,16,Paper);
+            Text($"W{style.Robe:00}  "+CrowdLook.RobeLabels[style.Robe-1],x+127,y+101,16,Jade);
+            Text(Jobs[person.Job]+"   ›",x+127,y+133,15,Dim);
+            buttons.Add((new Rect2(x,y,270,164),()=>PickSlot(i)));
+        }
+    }
+}
+

@@ -1,5 +1,7 @@
 # 《大千录》任务板
 
+**D67 白芦津居民外观已获认可，按 [D68](pm/week-01/minutes.md#d68) 归档**　[会议记录](pm/week-01/minutes.md#d67) · [独立试玩](tech/d67/Play-Crowd.cmd) · [名册](pm/week-01/crowd/Review.html) · [实录](pm/week-01/crowd/Street.mp4) · [发式](art/d67/README.md) · [独立 QA](qa/d67/r1/final/README.md)。本镇 64 名居民使用 13 脸、4 组眉眼、20 发与 10 套衣装。已复验换种还原、日程、步态和桥栏遮挡。
+
 **D65 十三种人族脸型已获制作人认可**　[D66 确认记录](pm/week-01/minutes.md#d66) · [近景与实拍](pm/week-01/faces/Review.html) · [独立试玩](tech/d65/Play-Faces.cmd) · [Blender 面板](tech/d65/Open-D65.cmd) · [独立 QA](qa/d65/README.md)。女七男六沿用 R4 轮廓，R5 加入可选头像检查窗。正式试玩与原母版保持不变。
 
 **D64 脸型数量补查完成**　[复核结果](pm/week-01/appearance-study/README.md) · [会议记录](pm/week-01/minutes.md#d64)。当轮只复核数量，后续试制见 D65。
