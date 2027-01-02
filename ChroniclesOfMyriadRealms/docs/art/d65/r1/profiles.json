@@ -1,0 +1,92 @@
+{
+  "F00": {
+    "key": "Basis",
+    "lower_ratio": 0.5285,
+    "width": 0.800525,
+    "height": 0.997502
+  },
+  "F01": {
+    "key": "D65 · F01 圆润",
+    "lower_ratio": 0.698774,
+    "width": 0.800525,
+    "height": 0.950502
+  },
+  "F02": {
+    "key": "D65 · F02 鹅蛋",
+    "lower_ratio": 0.596511,
+    "width": 0.800525,
+    "height": 0.987502
+  },
+  "F03": {
+    "key": "D65 · F03 短圆",
+    "lower_ratio": 0.771472,
+    "width": 0.800525,
+    "height": 0.913502
+  },
+  "F04": {
+    "key": "D65 · F04 柔方",
+    "lower_ratio": 0.792917,
+    "width": 0.800525,
+    "height": 0.966502
+  },
+  "F05": {
+    "key": "D65 · F05 清秀长",
+    "lower_ratio": 0.5552,
+    "width": 0.800525,
+    "height": 1.039502
+  },
+  "F06": {
+    "key": "D65 · F06 饱满",
+    "lower_ratio": 0.743249,
+    "width": 0.800525,
+    "height": 0.980502
+  },
+  "F07": {
+    "key": "D65 · F07 娇小",
+    "lower_ratio": 0.613618,
+    "width": 0.800525,
+    "height": 0.929502
+  },
+  "M00": {
+    "key": "Basis",
+    "lower_ratio": 0.632354,
+    "width": 0.797078,
+    "height": 1.063074
+  },
+  "M01": {
+    "key": "D65 · M01 圆润",
+    "lower_ratio": 0.676932,
+    "width": 0.797078,
+    "height": 0.976074
+  },
+  "M02": {
+    "key": "D65 · M02 清秀",
+    "lower_ratio": 0.589847,
+    "width": 0.797078,
+    "height": 1.019074
+  },
+  "M03": {
+    "key": "D65 · M03 方正",
+    "lower_ratio": 0.816514,
+    "width": 0.797078,
+    "height": 0.994074
+  },
+  "M04": {
+    "key": "D65 · M04 国字",
+    "lower_ratio": 0.832321,
+    "width": 0.797078,
+    "height": 1.058074
+  },
+  "M05": {
+    "key": "D65 · M05 清瘦长",
+    "lower_ratio": 0.541655,
+    "width": 0.797078,
+    "height": 1.087074
+  },
+  "M06": {
+    "key": "D65 · M06 宽厚",
+    "lower_ratio": 0.777296,
+    "width": 0.797078,
+    "height": 1.024074
+  }
+}

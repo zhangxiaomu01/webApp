@@ -1,0 +1,18 @@
+{
+  "revision": "r4",
+  "initial": [
+    "F01",
+    "F05"
+  ],
+  "checks": 538,
+  "orbitChecks": 1238,
+  "method": "simulated DOM, media callbacks and time; does not test browser hardware or CSS display",
+  "fileHashes": {
+    "Review.html": "84e793dcd9a589b5cb9910a6d266dd66c439606d9ad97b29db9e04a44876c59a",
+    "data.js": "d323b0bcc218045065aa52f1aacf5b837c8a0f8d8690df806cd6009c10980cce",
+    "review.css": "3696fde9a9ebeea632198125171ce9cc6bae4a2362144e43d3bdc9af98de0691",
+    "review.js": "f98474bd635c4e741a78fe8a67c79a272768853c91258a57a1f90b068f372580",
+    "replay.js": "f4d93883619140f185bcab9f9728e60f54838d1dc17d93233aa640296abf0dfa",
+    "orbit.js": "6b85a362141a5c9d7692e97ecd502213c09470d26845c846e93b32de087a6267"
+  }
+}

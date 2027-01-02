@@ -1,0 +1,331 @@
+// Copied to the isolated D65 project only. Reuse the live town, rig, materials,
+// animation state machine, lighting and the existing simulation input path.
+using Godot;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+public partial class Main
+{
+    static readonly string[][] Shapes =
+    [
+        ["圆润", "鹅蛋", "短圆", "柔方", "清秀长", "饱满", "娇小"],
+        ["圆润", "清秀", "方正", "国字", "清瘦长", "宽厚"]
+    ];
+    const float PortraitZoom = 4.4f;
+    bool inspect;
+    bool AtPortrait => aim == PortraitZoom && zoom == PortraitZoom && rig.Target.Size.X == 1024;
+    bool RoomForInspection => Project(visual).X + 96 * zoom + 2 < 1188;
+    void InspectFace()
+    {
+        if (AtPortrait && !hideUi && RoomForInspection && GetViewportTransform().X.X * 108 >= 85)
+            inspect = !inspect;
+    }
+    Dictionary<string, MeshInstance3D> pieces = null!;
+    int faceNumber = 1, shotTick;
+    bool compareFace, showSword, bladeOn, shootFaces;
+    int Sex => male ? 1 : 0;
+    string FaceName => (male ? "男" : "女") + $"{faceNumber:00}  " + Shapes[Sex][faceNumber - 1];
+    string HeadMesh => (male ? "FaceM" : "FaceF") + (compareFace ? "" : $"{faceNumber:00}");
+
+    void BeginFaces()
+    {
+        bool check = args.Contains("--faces-verify");
+        shootFaces = args.Contains("--faces-capture");
+        try
+        {
+            BeginRealtime();
+            if (motionError != "") throw new InvalidDataException(motionError);
+            GetWindow().Title = "大千录 · 白芦津    十三脸型";
+            pieces = rig.Target.FindChildren("*", "MeshInstance3D", true, false)
+                .OfType<MeshInstance3D>().ToDictionary(p => p.Name.ToString());
+            void RequirePiece(string id)
+            {
+                if (!pieces.TryGetValue(id, out var p) || p.Mesh == null || p.Skin == null ||
+                    p.GetNodeOrNull<Skeleton3D>(p.Skeleton) != rig.Skeleton)
+                    throw new InvalidDataException("缺失部件或骨架不符 · " + id);
+            }
+            foreach (string id in new[] { "HairH13", "MaleBinding", "FaceF", "FaceM" }) RequirePiece(id);
+            for (int i = 1; i <= 7; i++) RequirePiece($"FaceF{i:00}");
+            for (int i = 1; i <= 6; i++) RequirePiece($"FaceM{i:00}");
+            Wear(HumanLook.Default.WithPart(3, 0));
+            foreach (var pair in pieces)
+                pair.Value.Visible = pair.Key is "Body" or "RobeWhite" or "HairH13";
+            PickFace(0, 1);
+            zoom = aim = CloseView;
+            rig.FrameForZoom(zoom);
+            if (check) { CheckFaces(); GetTree().Quit(); }
+            if (shootFaces) paused = true;
+        }
+        catch (Exception ex)
+        {
+            motionError = ex.Message;
+            GD.PrintErr(ex);
+            if (check || shootFaces) GetTree().Quit(1);
+        }
+    }
+
+    void PickFace(int sex, int number, bool reference = false)
+    {
+        if (sex is < 0 or > 1 || number < 1 || number > Shapes[sex].Length) return;
+        male = sex == 1; faceNumber = number; compareFace = reference;
+        foreach (var pair in pieces)
+            if (pair.Key.StartsWith("Face", StringComparison.Ordinal))
+                pair.Value.Visible = pair.Key == HeadMesh;
+        pieces["MaleBinding"].Visible = male;
+    }
+
+    void NextFace(int direction)
+    {
+        int i = (faceNumber - 1 + Sex * 7 + direction + 13) % 13;
+        PickFace(i < 7 ? 0 : 1, i < 7 ? i + 1 : i - 6);
+    }
+
+    void CompareFace() => PickFace(Sex, faceNumber, !compareFace);
+
+    void SyncSword()
+    {
+        bool active = showSword || motionClip >= 2;
+        if (active == bladeOn) return;
+        pieces["Sword"].Visible = pieces["Scabbard"].Visible = bladeOn = active;
+    }
+
+    void ShowBlade() { showSword = !showSword; SyncSword(); }
+    void CycleZoom() => aim = aim > 3 ? DefaultZoom : aim > 1.45f ? PortraitZoom : CloseView;
+
+    void InputFaces(InputEvent e)
+    {
+        if (motionError != "") { InputRealtime(e); return; }
+        if (e is InputEventMouseButton { Pressed: true } b)
+        {
+            if (b.ButtonIndex == MouseButton.WheelUp) { aim = Math.Min(5.2f, aim * 1.18f); return; }
+            if (b.ButtonIndex == MouseButton.WheelDown) { aim = Math.Max(DefaultZoom, aim / 1.18f); return; }
+        }
+        if (e is InputEventKey { Pressed: true, Echo: false } k)
+        {
+            switch (k.Keycode)
+            {
+                case Key.Pageup: NextFace(-1); return;
+                case Key.Pagedown: NextFace(1); return;
+                case Key.X: PickFace(1 - Sex, faceNumber == 7 ? 1 : faceNumber, compareFace); return;
+                case Key.C: CompareFace(); return;
+                case Key.V: ShowBlade(); return;
+                case Key.Z: CycleZoom(); return;
+                case Key.L: InspectFace(); return;
+                case Key.Home:
+                    VisitLightStop(0);
+                    zoom = aim = CloseView;
+                    SyncSword(); return;
+                // The wardrobe, saved looks and other part shortcuts stay out of this review.
+                case Key.F: case Key.H: case Key.R: case Key.Y: case Key.B:
+                case Key.I: case Key.U: case Key.J: case Key.K: case Key.F5: case Key.F9: return;
+            }
+        }
+        InputRealtime(e);
+        SyncSword();
+    }
+
+    void ProcessFaces(double delta)
+    {
+        ProcessRealtime(delta);
+        if (motionError != "") return;
+        SyncSword();
+        if (inspect && !AtPortrait) inspect = false;
+        if (!shootFaces || ++shotTick % 5 != 0) return;
+        int index = shotTick / 5 - 1;
+        string file = ProjectSettings.GlobalizePath($"res://../face-{index}.png");
+        using var image = GetViewport().GetTexture().GetImage();
+        if (image.SavePng(file) != Error.Ok) { GetTree().Quit(1); return; }
+        // Use the drawn button hit targets as well as the keyboard checks.
+        void Click(int x, int y, string expect)
+        {
+            using var e = new InputEventMouseButton { Position = new(x, y), ButtonIndex = MouseButton.Left, Pressed = true };
+            CheckSwitch(e);
+            if (HeadMesh != expect) throw new InvalidDataException("D65 click failed: " + expect);
+        }
+        try
+        {
+            switch (index)
+            {
+                case 0: Click(94, 417, "FaceF07"); zoom = aim = PortraitZoom; break;
+                case 1: Click(220, 297, "FaceM04"); break;
+                case 2: Click(155, 464, "FaceM"); break;
+                case 3:
+                    Click(155, 464, "FaceM04");
+                    LightCycle(); TurnRig(1); ShowBlade();
+                    break;
+                case 4:
+                    for (int sex = 0; sex < 2; sex++)
+                        for (int n = 1; n <= Shapes[sex].Length; n++)
+                            Click(94 + 128 * sex, 182 + 39 * (n - 1), $"Face{(sex == 0 ? "F" : "M")}{n:00}");
+                    Click(221, 415, "FaceF06");
+                    Click(94, 222, "FaceF02");
+                    hideUi = true; LightCycle(); break;
+                default:
+                    GD.Print($"D65 capture PASS: six frames, {verifiedSwitches} pointer switches, {rig.Skeleton.GetBoneCount()} equal bone poses each");
+                    GetTree().Quit(); break;
+            }
+        }
+        catch (Exception ex) { GD.PrintErr(ex); GetTree().Quit(1); }
+    }
+
+    void DrawFaces()
+    {
+        if (motionError != "") { DrawRealtime(); return; }
+        // Recenter only this drawing pass, leaving the follow target and collisions unchanged.
+        var target = camera;
+        camera.Y -= 15 * Mathf.SmoothStep(2.45f, 4.4f, zoom);
+        DrawTown();
+        camera = target;
+        if (hideUi) return;
+        Box(0, 0, 1440, 60, Panel); Box(0, 59, 1440, 1, Gold);
+        Text("大 千 录", 22, 40, 28, Gold, -1, true);
+        Text("白芦津  ·  十三脸型", 160, 37, 20, Paper);
+        Text(compareFace ? (male ? "男修" : "女修") + "  ·  D61 对照" : FaceName, 388, 38, 22, Gold);
+        string lens = zoom > CloseView + .01f ? "检查放大" : BailuDirs[motionDir];
+        Text($"{lens}   {zoom:0.00}×    {World.TimeOf(w.Minute)}", 570, 36, 16, Jade);
+        Button(LightLabels[lighting] + "  T", 775, 13, 119, LightCycle, lighting > 0, 34);
+        Button(aim > 3 ? "远看  Z" : aim > 1.45 ? "放大  Z" : "近看  Z", 904, 13, 98, CycleZoom, false, 34);
+        Button("佩剑  V", 1012, 13, 100, ShowBlade, showSword, 34);
+        Button(paused ? "继续  P" : "暂停  P", 1122, 13, 113, () => paused = !paused, paused, 34);
+        Button("隐藏界面  F2", 1245, 13, 172, () => hideUi = true, false, 34);
+
+        Box(22, 84, 280, 461, Panel); Box(22, 84, 280, 461, Line, true);
+        Text("清和眉眼   /   露额月白", 42, 120, 19, Gold);
+        for (int s = 0; s < 2; s++)
+        {
+            int x = 40 + s * 128;
+            Text(s == 0 ? "女修" : "男修", x + 40, 154, 16, Jade);
+            for (int j = 1; j <= Shapes[s].Length; j++)
+            {
+                int sex = s, n = j;
+                Button($"{j:00}  {Shapes[s][j-1]}", x, 166 + (j-1)*39, 116,
+                    () => PickFace(sex, n), !compareFace && Sex == s && faceNumber == j, 34);
+            }
+        }
+        Button("切换男女  X", 168, 400, 116, () => PickFace(1-Sex, faceNumber == 7 ? 1 : faceNumber, compareFace), false, 34);
+        Button(compareFace ? "返回 " + FaceName + "   C" : "D61 同性别对照   C", 40, 448, 244, CompareFace, compareFace, 38);
+        Text("Page Up / Down   逐款切换", 58, 520, 15, Dim);
+        if (AtPortrait) DrawInspection();
+        Box(0, 769, 1440, 71, Panel);
+        for (int i = 0; i < 4; i++)
+        {
+            int slot = i;
+            Button($"{i+1}  {StudyProfile.Jian.Labels[i]}", 23 + i * 99, 788, 90, () => motionChoice = slot, motionChoice == i, 34);
+        }
+        Text("WASD / 方向键  行走     Shift  跑     Q / E  转身     滚轮  缩放     空格  出剑     G  变速 · " + RateLabels[motionRate], 437, 797, 16, Paper);
+        Text("5  桥西      6  桥灯      7  檐下      8  丹房      9  竹影       Home  归位       Esc  退出", 437, 823, 15, Dim);
+    }
+
+    void DrawInspection()
+    {
+        // Keep the entire 192-unit actor quad clear even at the map boundary.
+        const int x = 1188, y = 84, width = 230;
+        if (!RoomForInspection) return;
+        var xf = GetViewportTransform();
+        int half = Math.Min(108, Mathf.FloorToInt(108 * xf.X.X));
+        if (half < 85) { Text("请放大窗口检查头像", 1250, 110, 16, Paper); return; }
+        if (!inspect) { Button("头像检查   L", 1290, 84, 128, InspectFace, false, 34); return; }
+        var skeleton = rig.Skeleton;
+        var lens = rig.Target.GetCamera3D();
+        // Face and H13 share a rigid bind to the head. Center the crop on that
+        // volume, not the base of the neck, even during a deep forward thrust.
+        var pose = skeleton.GlobalTransform * skeleton.GetBoneGlobalPose(skeleton.FindBone("head"));
+        var head = lens.UnprojectPosition(pose * new Vector3(0, .6f, 0));
+        var source = new Rect2(head.Round() - new Vector2(half, 94), new Vector2(half*2, 220));
+        var inverse = xf.AffineInverse();
+        var top = (xf * new Vector2(x + width / 2, 141)).Round() - new Vector2(half, 0);
+        var dest = inverse * new Rect2(top, source.Size);
+        float h = dest.End.Y + 46 - y;
+        Box(x, y, width, h, Panel); Box(x, y, width, h, Line, true);
+        Text("原始人物渲染", x+14, y+34, 18, Gold);
+        Button("收起   L", 1333, y+11, 72, InspectFace, false, 32);
+        Box(dest.Position.X, dest.Position.Y, dest.Size.X, dest.Size.Y, new Color("384945"));
+        DrawTextureRectRegion(rig.Texture, dest, source);
+        Text("检查用    ·    角色渲染层", x + width / 2 - 75, dest.End.Y+29, 15, Jade);
+    }
+
+    // Only invoked from -Verify and -Capture. Snapshot immediately around the
+    // input event, without an intervening animation or simulation tick.
+    int verifiedSwitches;
+    void CheckSwitch(InputEvent e)
+    {
+        object State() => (w.Hero, visual, camera, zoom, aim, w.Now, clock, pass, lighting,
+            nightFactor, duskFactor, shadeFactor, lampFactor, motionDir, motionPhase,
+            motionClip, running, motionRate, motionChoice, paused, showSword, bladeOn,
+            rig.Heading, rig.Player.CurrentAnimation, rig.Player.CurrentAnimationPosition, look);
+        var before = State();
+        var bones = Enumerable.Range(0, rig.Skeleton.GetBoneCount()).Select(rig.Skeleton.GetBonePose).ToArray();
+        InputFaces(e);
+        if (!before.Equals(State())) throw new InvalidDataException("D65 camera, time, motion or outfit changed");
+        for (int i = 0; i < bones.Length; i++)
+            if (!bones[i].Equals(rig.Skeleton.GetBonePose(i)))
+                throw new InvalidDataException("D65 pose changed: " + rig.Skeleton.GetBoneName(i));
+        CheckParts();
+        verifiedSwitches++;
+    }
+
+    void CheckParts()
+    {
+        var visible = pieces.Where(p => p.Value.Visible).Select(p => p.Key).ToHashSet();
+        var expected = new HashSet<string> { "Body", "RobeWhite", "HairH13", HeadMesh };
+        if (male) expected.Add("MaleBinding");
+        if (bladeOn) { expected.Add("Sword"); expected.Add("Scabbard"); }
+        if (!visible.SetEquals(expected)) throw new InvalidDataException("Unexpected visible set: " + string.Join(" ", visible));
+    }
+
+    void CheckFaces()
+    {
+        static void Check(bool ok, string s) { if (!ok) throw new InvalidDataException(s); }
+        void KeyEvent(Key k, bool down = true)
+        {
+            using var ev = new InputEventKey { Keycode = k, Pressed = down };
+            if (down && k is Key.C or Key.X or Key.Pageup or Key.Pagedown) CheckSwitch(ev);
+            else InputFaces(ev);
+        }
+        Check(!male && faceNumber == 1 && !bladeOn && zoom == CloseView, "start");
+        var seen = new HashSet<string>();
+        for (int i = 0; i < 13; i++)
+        {
+            seen.Add(HeadMesh); CheckParts();
+            KeyEvent(Key.C); Check(compareFace && HeadMesh == (male ? "FaceM" : "FaceF"), "compare");
+            CheckParts(); KeyEvent(Key.C); KeyEvent(Key.Pagedown);
+        }
+        Check(seen.Count == 13 && HeadMesh == "FaceF01", "cycle");
+        PickFace(0, 7); KeyEvent(Key.X); Check(HeadMesh == "FaceM01", "sex boundary");
+        PickFace(1, 7); Check(HeadMesh == "FaceM01", "male seven invalid");
+        foreach (var k in new[] { Key.F5, Key.F9, Key.R, Key.H, Key.F, Key.Y, Key.B }) KeyEvent(k);
+        Check(!closet, "wardrobe leaked"); CheckParts();
+        KeyEvent(Key.V); CheckParts(); KeyEvent(Key.V); CheckParts();
+        var origin = visual;
+        KeyEvent(Key.D); KeyEvent(Key.Shift);
+        for (int i = 0; i < 18; i++) AdvanceRealtime(1/60.0);
+        Check(running && visual.X > origin.X, "movement");
+        KeyEvent(Key.Pageup); KeyEvent(Key.Pagedown);
+        KeyEvent(Key.D, false); KeyEvent(Key.Shift, false); KeyEvent(Key.Home);
+        KeyEvent(Key.Q); Check(motionDir == 7, "turn"); KeyEvent(Key.E);
+        KeyEvent(Key.T); Check(lighting == 1, "dusk"); KeyEvent(Key.T); Check(lighting == 2, "night");
+        KeyEvent(Key.Z); Check(aim == PortraitZoom, "zoom");
+        KeyEvent(Key.F2); Check(hideUi, "hidden"); KeyEvent(Key.F2);
+        for (int n = 0; n < 4; n++)
+        {
+            KeyEvent((Key)((int)Key.Key1+n)); KeyEvent(Key.Space);
+            Check(bladeOn && motionClip == HumanRig.Draw, "draw");
+            bool struck = false;
+            for (int j = 0; j < 180 && motionClip >= 2; j++)
+            {
+                AdvanceRealtime(1.0/60); SyncSword();
+                if (motionClip == n+2) struck = true;
+                if (j == 43)
+                {
+                    double phase = rig.Player.CurrentAnimationPosition;
+                    KeyEvent(Key.Pagedown); CheckParts();
+                    Check(phase == rig.Player.CurrentAnimationPosition, "animation reset");
+                }
+            }
+            Check(struck && !bladeOn && motionClip == 0, "return");
+        }
+        GD.Print($"D65 PASS: 13 faces, two references, move, turn, time, zoom, four sword forms, {verifiedSwitches} key switches, {rig.Skeleton.GetBoneCount()} equal bone poses each");
+    }
+}

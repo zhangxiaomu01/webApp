@@ -1,5 +1,11 @@
 # 《大千录》任务板
 
+**D65 十三种人族脸型已获制作人认可**　[D66 确认记录](pm/week-01/minutes.md#d66) · [近景与实拍](pm/week-01/faces/Review.html) · [独立试玩](tech/d65/Play-Faces.cmd) · [Blender 面板](tech/d65/Open-D65.cmd) · [独立 QA](qa/d65/README.md)。女七男六沿用 R4 轮廓，R5 加入可选头像检查窗。正式试玩与原母版保持不变。
+
+**D64 脸型数量补查完成**　[复核结果](pm/week-01/appearance-study/README.md) · [会议记录](pm/week-01/minutes.md#d64)。当轮只复核数量，后续试制见 D65。
+
+**D63 头面与发型调研完成，女修试形待审**　[决策](pm/week-01/minutes.md#d63) · [只读分析](pm/week-01/appearance-study/README.md) · [两款发型下的下颌对照](art/d63/Compare.png) · [独立复核](qa/d63/README.md)。原母版保留。男修、白芦津视距和动作尚未验证。
+
 **D61 原脸与眉眼小样待审**　[验收范围](pm/week-01/minutes.md#d61) · [白芦津对照](pm/week-01/brows/Review.html) · [新版 Blender 入口](tech/d61/Open-D61.cmd) · [独立 QA](qa/d61/README.md)。新版只用男女原脸，四组眉眼和原作可切换。D59 旧版五官与种子图片留档。
 
 **D60 三维参考已复拍**　[六人基准](pm/week-01/realtime/people.png) · [执行范围](pm/week-01/minutes.md#d60)。指定六人同机位静帧逐像素一致。新增七套按同角度对照，八向动作单独核验。

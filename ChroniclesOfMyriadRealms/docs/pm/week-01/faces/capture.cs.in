@@ -1,0 +1,63 @@
+static readonly string[] Faces = ["F01","F02","F03","F04","F05","F06","F07",
+        "M01","M02","M03","M04","M05","M06","F00","M00"];
+    static readonly string[] Views = [
+        "near","street","sunset","lamp","hall",
+        "idle1","idle2","idle3","idle4","idle5","idle6","idle7",
+        "walk0","walk1","walk2","walk3","walk4","walk5","walk6","walk7",
+        "run","cut","rise","thrust","sweep"
+    ];
+    void SetRigFrame(int index)
+    {
+        int i=index%Faces.Length;
+        string id=Faces[i], view=Views[index/Faces.Length];
+        bool armed=view is "cut" or "rise" or "thrust" or "sweep";
+        MotionHome();
+        VisitLightStop(view switch { "lamp"=>1, "hall"=>3, _=>0 });
+        zoom=aim=view=="street" ? DefaultZoom : CloseView;
+        rig.FrameForZoom(zoom);
+        lighting=view switch { "sunset"=>1, "lamp"=>2, _=>0 };
+        running=view=="run"; hideUi=true; closet=false;
+        Wear(HumanLook.FromSlots(id[0]=='M'?1:0,0,0,0));
+        rig.CompareFace(id,armed);
+        motionDir=view.StartsWith("idle") || view.StartsWith("walk") ?
+            view[^1]-'0' : view switch {"cut" or "rise"=>1, "thrust" or "sweep"=>7, _=>0};
+        motionClip=view switch {
+            "cut"=>2, "rise"=>3, "thrust"=>4, "sweep"=>5,
+            _ => view.StartsWith("walk") || running ? 1 : 0
+        };
+        int frame=view switch { "cut"=>25,"rise"=>19,"thrust"=>31,"sweep"=>18,"run"=>8,
+            _=>motionClip==1 ? 10 : 0 };
+        motionChoice=Math.Max(0,motionClip-2);
+        rig.ResetSwing();
+        rig.Pose(motionDir,motionClip,0,running,false,frame/60.0);
+        GD.Print($"D65 {id} {view} {motionDir} {motionClip} {frame} {zoom} {lighting} {visual}");
+    }
+    void CaptureRealtime()
+    {
+        int t=++frameCount-8;
+        if(t<0||t%6!=0)return;
+        int i=t/6;
+        string id=Faces[i%Faces.Length], view=Views[i/Faces.Length];
+        using var screen=GetViewport().GetTexture().GetImage();
+        if (screen.GetWidth()!=1440 || screen.GetHeight()!=840) throw new Exception("Wrong viewport");
+        void Save(string group, Rect2I rect) {
+            var folder=Path.Combine(rigDir,group);
+            Directory.CreateDirectory(folder);
+            using var crop=screen.GetRegion(rect);
+            if (crop.SavePng(Path.Combine(folder,id+".png"))!=Error.Ok)
+                throw new IOException(id+" "+group);
+        }
+        Save(view, motionClip>=2 ? new Rect2I(502,149,436,444) :
+             view=="street" ? new Rect2I(664,340,112,112) : new Rect2I(617,282,206,212));
+        if(view=="near" || view=="street") {
+            Save(view+"Town",new Rect2I(360,152,720,456));
+            if(id=="F03" || id=="M04") Save(view+"Full",new Rect2I(0,0,1440,840));
+        }
+        if(i+1==Views.Length*Faces.Length) {
+            GD.Print($"D65 complete {i+1}");
+            GetTree().Quit();
+            return;
+        }
+        SetRigFrame(i+1);
+    }
+}

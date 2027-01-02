@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白芦津 · 十三种脸型 | 大千录</title>
+<link rel="stylesheet" href="review.css">
+<main>
+<header>
+  <div class="identity"><span class="seal">人相</span><div><p class="eyebrow">大千录　/　白芦津</p><h1>十三种脸型</h1></div></div>
+  <nav aria-label="说明"><a href="README.md">试玩与操作</a><a href="iterations.md">逐轮记录</a><a href="../../../qa/d65/README.md">独立质检</a></nav>
+</header>
+<section aria-label="同机位对照">
+<div class="controls">
+ <div id="camera" class="bar" aria-label="视角"></div>
+ <div class="bar"><button id="detail" aria-pressed="true">聚焦脸部</button><button id="toggleOld" aria-pressed="false">加入旧版</button><button id="compare">并排细看</button></div>
+</div>
+<div id="board">
+ <div class="boardtitle"><h2 id="title"></h2><span class="meta" id="styling"></span></div>
+ <div id="gallery"></div>
+</div>
+<div class="footnote"><span id="caption"></span><span>点选任一脸型，可与旧版或其他脸型比较。</span></div>
+</section>
+
+<section id="town">
+ <div class="boardtitle"><h2>白芦津实景</h2><a id="openTown" target="_blank" rel="noopener">打开场景原图 ↗</a></div>
+ <div class="scene">
+  <div id="location">
+   <div class="bar" id="place"></div>
+   <div id="scenePicture"><img id="bailu" alt="选中脸型的白芦津实拍"></div>
+  </div>
+  <div class="settings">
+   <div class="switch"><button id="prev" aria-label="上一款">←</button><strong id="activeName" aria-live="polite"></strong><button id="next" aria-label="下一款">→</button></div>
+   <div id="picker"></div>
+   <div class="bar" id="position"></div>
+   <p id="context"></p>
+   <p>键盘左右键换脸。桥西两档均用原有游戏镜头，图像保留实际尺寸，窄窗口会等比缩小。</p>
+  </div>
+ </div>
+</section>
+<section id="angles">
+ <div class="boardtitle"><h2 id="viewsTitle">转身与动作</h2><div class="bar" id="poses"></div></div>
+ <div id="directions"></div><p id="motionInfo"></p>
+</section>
+<section id="walkthrough">
+ <div class="boardtitle"><h2>转头与行走　/　同步回看</h2><a href="Walk.mp4" target="_blank" rel="noopener">打开全部 15 路实录 ↗</a></div>
+ <div class="reel">
+  <label><select id="from" aria-label="左侧人物"></select><canvas width="320" height="384" id="first"></canvas></label>
+  <label><select id="to" aria-label="右侧人物"></select><canvas width="320" height="384" id="second"></canvas></label>
+  <div class="notes">
+   <div id="playback" class="bar">
+    <button id="play">播放</button><button id="before">前一帧</button><button id="after">后一帧</button>
+    <button id="slow" aria-pressed="false">半速</button>
+   </div>
+   <label id="timebar"><input type="range" min="0" max="299" value="0" id="scrub" aria-label="视频位置"><output id="tc">0.00 s</output><output id="frame">第 0 帧</output></label>
+   <div class="bar" id="cuts"></div>
+   <div class="bar"><button id="mirror" aria-pressed="false">左图切到右图</button><span id="pairStatus" class="meta"></span></div>
+   <p id="reelInfo">桥西检查镜头 4.4 倍，10 秒。两人分别走过同一段路，左右画面锁定在同一帧。暂停后可逐帧观察两鬓、下颌和衣领的相对位置。</p>
+   <p>每款使用游戏原有的实时骨骼与跟随镜头，固定日光。录制每秒 30 帧，未插帧。完整实录依次为女 01–07、男 01–06、女旧版、男旧版。</p>
+  </div>
+ </div>
+ <video id="movie" muted playsinline preload="auto" hidden src="Walk.mp4"></video>
+</section>
+<footer>用同一副人族骨架，逐人切换轮廓。场景图由独立测试工程逐帧截取。 <a href="../hair-study/Compare.png">早期女修参考</a>　<a href="../../../art/d63/Compare.png">短圆试形</a>　<a href="#top">返回顶部 ↑</a></footer>
+</main>
+<dialog id="dialog" aria-labelledby="pairTitle">
+ <div class="dialogbar"><h2 id="pairTitle">脸型对照</h2><button id="close">关闭　×</button></div>
+ <div class="bar shortcuts" id="shortcuts"><span>常用对照</span></div>
+ <div class="bar"><div id="pairViews" class="bar" aria-label="对照机位"></div><button id="rotate" aria-pressed="false">左右转看</button></div>
+ <div id="turntable" hidden>
+  <label>朝左<input type="range" id="orbitAngle" min="-90" max="90" step="2" value="0" aria-label="朝向"><span>朝右</span><output id="bearing">正面</output></label>
+  <div class="bar"><button id="turnLeft">← 2°</button><button id="straight">正面</button><button id="turnRight">2° →</button></div>
+ </div>
+ <video id="orbit" muted playsinline preload="none" hidden src="Orbit.mp4"></video>
+ <div class="pair">
+  <article><label>左图<select id="left"></select></label><div class="well"><a id="alink" target="_blank" rel="noopener"><img id="a" alt=""></a></div></article>
+  <article><label>右图<select id="right"></select></label><div class="well"><a id="blink" target="_blank" rel="noopener"><img id="b" alt=""></a></div></article>
+ </div>
+ <div class="dialogbar"><div class="bar"><button id="same" aria-pressed="false">左图切到右图</button><button id="reset">左图用旧版</button></div><div class="bar"><button id="back">← 前一款</button><button id="forward">后一款 →</button></div></div>
+ <p id="explanation"></p>
+</dialog>
+<script src="data.js"></script>
+<script src="review.js"></script>
+<script src="replay.js"></script>
+<script src="orbit.js"></script>
+</html>

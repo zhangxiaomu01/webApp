@@ -1,0 +1,40 @@
+// Identical stage, actor, lighting and blade. Compare the existing D61 and D65 heads.
+    const int ContactTakes=27*8*15;
+    static (string id,int index,int dir,int frame,string key) Take(int i)
+    {
+        int n=i/15%27;
+        int dir=new[]{7,6,0,4,5,2,3,1}[i/15/27];
+        int frame=n<20?11+n:41+n-20;
+        return (Faces[i%15],n<20?2:5,dir,frame,$"{(n<20?"cut":"sweep")}-{dir}-{frame}");
+    }
+    void SetRigFrame(int index)
+    {
+        var t=Take(index);
+        MotionHome();
+        VisitLightStop(0);
+        zoom=aim=4.4f;rig.FrameForZoom(zoom);
+        lighting=0;running=false;hideUi=true;closet=false;
+        Wear(HumanLook.FromSlots(t.id[0]=='M'?1:0,0,0,0));
+        rig.CompareFace(t.id,true);
+        motionDir=t.dir;motionClip=t.index;motionChoice=motionClip-2;
+        rig.ResetSwing();
+        rig.Pose(motionDir,motionClip,0,false,false,t.frame/60.0);
+    }
+    void CaptureRealtime()
+    {
+        int tick=++frameCount-8;
+        if(tick<0||tick%6!=0)return;
+        int i=tick/6;
+        var t=Take(i);
+        using var screen=GetViewport().GetTexture().GetImage();
+        if(screen.GetWidth()!=1440||screen.GetHeight()!=840)throw new Exception("Wrong viewport");
+        using var crop=screen.GetRegion(new Rect2I(480,140,480,480));
+        var dir=Path.Combine(rigDir,t.key);Directory.CreateDirectory(dir);
+        if(crop.SavePng(Path.Combine(dir,t.id+".png"))!=Error.Ok)throw new IOException(t.key);
+        GD.Print($"Contact {i} {t.id} {t.key}");
+        if(i+1==ContactTakes){
+            GD.Print($"D65 contacts complete {ContactTakes}");
+            GetTree().Quit();
+        }else SetRigFrame(i+1);
+    }
+}

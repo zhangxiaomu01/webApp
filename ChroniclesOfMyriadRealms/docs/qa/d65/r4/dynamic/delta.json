@@ -1,0 +1,158 @@
+{
+ "movies": [
+  "f44294926577242f599883f5614c8db12ef8d48089b3303188825be0fb035736",
+  "435a51aa4efabde3b7acb2c8b5cfdbed9b83a7c14939f5448efffc449533b4b4"
+ ],
+ "cases": {
+  "F01": {
+   "max_diff": 1,
+   "outside_max": 1,
+   "at16_frames": 0,
+   "peak_count": 0,
+   "first_peak": 0,
+   "bbox": null
+  },
+  "F02": {
+   "max_diff": 1,
+   "outside_max": 1,
+   "at16_frames": 0,
+   "peak_count": 0,
+   "first_peak": 0,
+   "bbox": null
+  },
+  "F03": {
+   "max_diff": 124,
+   "outside_max": 1,
+   "at16_frames": 293,
+   "peak_count": 30,
+   "first_peak": 210,
+   "bbox": [
+    111,
+    156,
+    207,
+    191
+   ]
+  },
+  "F04": {
+   "max_diff": 142,
+   "outside_max": 1,
+   "at16_frames": 300,
+   "peak_count": 89,
+   "first_peak": 20,
+   "bbox": [
+    112,
+    156,
+    207,
+    197
+   ]
+  },
+  "F05": {
+   "max_diff": 41,
+   "outside_max": 1,
+   "at16_frames": 93,
+   "peak_count": 2,
+   "first_peak": 11,
+   "bbox": [
+    124,
+    185,
+    195,
+    195
+   ]
+  },
+  "F06": {
+   "max_diff": 141,
+   "outside_max": 1,
+   "at16_frames": 297,
+   "peak_count": 53,
+   "first_peak": 3,
+   "bbox": [
+    110,
+    165,
+    209,
+    194
+   ]
+  },
+  "F07": {
+   "max_diff": 1,
+   "outside_max": 1,
+   "at16_frames": 0,
+   "peak_count": 0,
+   "first_peak": 0,
+   "bbox": null
+  },
+  "M01": {
+   "max_diff": 1,
+   "outside_max": 1,
+   "at16_frames": 0,
+   "peak_count": 0,
+   "first_peak": 0,
+   "bbox": null
+  },
+  "M02": {
+   "max_diff": 1,
+   "outside_max": 1,
+   "at16_frames": 0,
+   "peak_count": 0,
+   "first_peak": 0,
+   "bbox": null
+  },
+  "M03": {
+   "max_diff": 1,
+   "outside_max": 1,
+   "at16_frames": 0,
+   "peak_count": 0,
+   "first_peak": 0,
+   "bbox": null
+  },
+  "M04": {
+   "max_diff": 54,
+   "outside_max": 1,
+   "at16_frames": 212,
+   "peak_count": 9,
+   "first_peak": 112,
+   "bbox": [
+    120,
+    187,
+    198,
+    197
+   ]
+  },
+  "M05": {
+   "max_diff": 48,
+   "outside_max": 1,
+   "at16_frames": 249,
+   "peak_count": 10,
+   "first_peak": 22,
+   "bbox": [
+    120,
+    187,
+    201,
+    197
+   ]
+  },
+  "M06": {
+   "max_diff": 1,
+   "outside_max": 1,
+   "at16_frames": 0,
+   "peak_count": 0,
+   "first_peak": 0,
+   "bbox": null
+  },
+  "F00": {
+   "max_diff": 1,
+   "outside_max": 1,
+   "at16_frames": 0,
+   "peak_count": 0,
+   "first_peak": 0,
+   "bbox": null
+  },
+  "M00": {
+   "max_diff": 1,
+   "outside_max": 1,
+   "at16_frames": 0,
+   "peak_count": 0,
+   "first_peak": 0,
+   "bbox": null
+  }
+ }
+}

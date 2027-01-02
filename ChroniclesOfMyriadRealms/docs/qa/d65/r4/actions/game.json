@@ -1,0 +1,135 @@
+{
+ "GLB": "a3085758ed04286ce17eef54a00b2836a549477ce014dca50ca8be35fc16580b",
+ "RGBhash": "52300228270c4e870207111360517a61143809e96b25608a561b727cb994edb6",
+ "poseDirections": 216,
+ "frames": 3240,
+ "deltaThreshold": 16,
+ "strokeAndSampleMargin": 4,
+ "comparisons": 2808,
+ "noPixelsOverThreshold": 372,
+ "noPixelsByDirection": {
+  "4": 351,
+  "5": 21
+ },
+ "maxChanges": [
+  [
+   619,
+   "cut-0-15",
+   "M01"
+  ],
+  [
+   618,
+   "cut-0-12",
+   "M01"
+  ],
+  [
+   615,
+   "cut-0-14",
+   "M01"
+  ],
+  [
+   614,
+   "cut-0-13",
+   "M01"
+  ],
+  [
+   608,
+   "cut-0-16",
+   "M01"
+  ],
+  [
+   602,
+   "cut-0-17",
+   "M01"
+  ],
+  [
+   601,
+   "cut-0-18",
+   "M01"
+  ],
+  [
+   600,
+   "cut-0-20",
+   "M01"
+  ],
+  [
+   600,
+   "cut-0-11",
+   "M01"
+  ],
+  [
+   598,
+   "cut-0-19",
+   "M01"
+  ],
+  [
+   594,
+   "cut-0-21",
+   "M01"
+  ],
+  [
+   593,
+   "cut-0-22",
+   "M01"
+  ]
+ ],
+ "outsideProjectedHead": 0,
+ "firstExceptions": [],
+ "northCut20to26_GripToTipPx_tipSamples_hiddenByHair_brightestNearby": [
+  [
+   "cut-4-20",
+   31.88,
+   8,
+   0,
+   195.0
+  ],
+  [
+   "cut-4-21",
+   29.752,
+   8,
+   0,
+   191.7
+  ],
+  [
+   "cut-4-22",
+   28.398,
+   8,
+   0,
+   195.7
+  ],
+  [
+   "cut-4-23",
+   31.568,
+   8,
+   0,
+   192.0
+  ],
+  [
+   "cut-4-24",
+   49.054,
+   8,
+   0,
+   183.7
+  ],
+  [
+   "cut-4-25",
+   75.488,
+   8,
+   0,
+   154.3
+  ],
+  [
+   "cut-4-26",
+   109.106,
+   8,
+   0,
+   110.3
+  ]
+ ],
+ "tipBeyondCrop": [
+  "cut-2-29",
+  "cut-2-30",
+  "cut-6-29",
+  "cut-6-30"
+ ]
+}

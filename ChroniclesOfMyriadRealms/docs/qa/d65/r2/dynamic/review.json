@@ -1,0 +1,16 @@
+{
+  "revision": "r2",
+  "initial": [
+    "F01",
+    "F05"
+  ],
+  "checks": 522,
+  "method": "simulated DOM, media callbacks and time; does not test browser hardware or CSS display",
+  "fileHashes": {
+    "Review.html": "e31d2f3b766f214d9a9e6dbfeab4bdc8c06222e1e144546952cd752de967cd99",
+    "data.js": "b47839bed0e1921d143c1ba8f9eb5281f303878068cd9d53511c734f57b62bfc",
+    "review.css": "338a7cecbab3bebc2ecc8c5371038c306eeda5bb4ac87b556b065e0b3c670d07",
+    "review.js": "8fed6fbcad4f5421e0f73ab40f6726141bd87cf097b2055f9a5d2ab9382b768d",
+    "replay.js": "20d8af59e9998f213ccff4435523d3762872ab8d808a086f6afa0057864232e9"
+  }
+}

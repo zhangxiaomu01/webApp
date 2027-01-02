@@ -1,0 +1,417 @@
+{
+  "started": "2027-01-02T11:07:46.709Z",
+  "cycles": [
+    {
+      "id": "F01",
+      "angle": "左 90°",
+      "total": 304,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 1,
+      "at": "2027-01-02T11:07:57.684Z"
+    },
+    {
+      "id": "M01",
+      "angle": "左 62°",
+      "total": 604,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 2,
+      "at": "2027-01-02T11:08:57.750Z"
+    },
+    {
+      "id": "F02",
+      "angle": "左 34°",
+      "total": 904,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 3,
+      "at": "2027-01-02T11:09:57.667Z"
+    },
+    {
+      "id": "M02",
+      "angle": "左 6°",
+      "total": 1204,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 4,
+      "at": "2027-01-02T11:10:57.685Z"
+    },
+    {
+      "id": "F03",
+      "angle": "右 22°",
+      "total": 1504,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 5,
+      "at": "2027-01-02T11:11:57.669Z"
+    },
+    {
+      "id": "M03",
+      "angle": "右 50°",
+      "total": 1804,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 6,
+      "at": "2027-01-02T11:12:57.687Z"
+    },
+    {
+      "id": "F04",
+      "angle": "右 78°",
+      "total": 2104,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 7,
+      "at": "2027-01-02T11:13:57.670Z"
+    },
+    {
+      "id": "M04",
+      "angle": "左 76°",
+      "total": 2404,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 8,
+      "at": "2027-01-02T11:14:57.673Z"
+    },
+    {
+      "id": "F05",
+      "angle": "左 48°",
+      "total": 2704,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 9,
+      "at": "2027-01-02T11:15:57.688Z"
+    },
+    {
+      "id": "M05",
+      "angle": "左 20°",
+      "total": 3004,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 10,
+      "at": "2027-01-02T11:16:57.689Z"
+    },
+    {
+      "id": "F06",
+      "angle": "右 8°",
+      "total": 3304,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 11,
+      "at": "2027-01-02T11:17:57.696Z"
+    },
+    {
+      "id": "M06",
+      "angle": "右 36°",
+      "total": 3604,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 12,
+      "at": "2027-01-02T11:18:57.768Z"
+    },
+    {
+      "id": "F07",
+      "angle": "右 64°",
+      "total": 3904,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 13,
+      "at": "2027-01-02T11:19:57.642Z"
+    },
+    {
+      "id": "F01",
+      "angle": "左 90°",
+      "total": 4204,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 14,
+      "at": "2027-01-02T11:20:57.690Z"
+    },
+    {
+      "id": "M01",
+      "angle": "左 62°",
+      "total": 4504,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 15,
+      "at": "2027-01-02T11:21:57.675Z"
+    },
+    {
+      "id": "F02",
+      "angle": "左 34°",
+      "total": 4804,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 16,
+      "at": "2027-01-02T11:22:57.692Z"
+    },
+    {
+      "id": "M02",
+      "angle": "左 6°",
+      "total": 5104,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 17,
+      "at": "2027-01-02T11:23:57.676Z"
+    },
+    {
+      "id": "F03",
+      "angle": "右 22°",
+      "total": 5404,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 18,
+      "at": "2027-01-02T11:24:57.676Z"
+    },
+    {
+      "id": "M03",
+      "angle": "右 50°",
+      "total": 5704,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 19,
+      "at": "2027-01-02T11:25:57.643Z"
+    },
+    {
+      "id": "F04",
+      "angle": "右 78°",
+      "total": 6004,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 20,
+      "at": "2027-01-02T11:26:58.051Z"
+    },
+    {
+      "id": "M04",
+      "angle": "左 76°",
+      "total": 6304,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 21,
+      "at": "2027-01-02T11:27:57.680Z"
+    },
+    {
+      "id": "F05",
+      "angle": "左 48°",
+      "total": 6604,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 22,
+      "at": "2027-01-02T11:28:57.779Z"
+    },
+    {
+      "id": "M05",
+      "angle": "左 20°",
+      "total": 6904,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 23,
+      "at": "2027-01-02T11:29:57.696Z"
+    },
+    {
+      "id": "F06",
+      "angle": "右 8°",
+      "total": 7204,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 24,
+      "at": "2027-01-02T11:30:57.696Z"
+    },
+    {
+      "id": "M06",
+      "angle": "右 36°",
+      "total": 7504,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 25,
+      "at": "2027-01-02T11:31:57.680Z"
+    },
+    {
+      "id": "F07",
+      "angle": "右 64°",
+      "total": 7804,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 26,
+      "at": "2027-01-02T11:32:57.681Z"
+    },
+    {
+      "id": "F01",
+      "angle": "左 90°",
+      "total": 8104,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 27,
+      "at": "2027-01-02T11:33:57.665Z"
+    },
+    {
+      "id": "M01",
+      "angle": "左 62°",
+      "total": 8404,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 28,
+      "at": "2027-01-02T11:34:57.699Z"
+    },
+    {
+      "id": "F02",
+      "angle": "左 34°",
+      "total": 8704,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 29,
+      "at": "2027-01-02T11:35:57.666Z"
+    },
+    {
+      "id": "M02",
+      "angle": "左 6°",
+      "total": 9004,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 30,
+      "at": "2027-01-02T11:36:57.700Z"
+    },
+    {
+      "id": "F03",
+      "angle": "右 22°",
+      "total": 9304,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 31,
+      "at": "2027-01-02T11:37:57.702Z"
+    },
+    {
+      "id": "M03",
+      "angle": "右 50°",
+      "total": 9604,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 32,
+      "at": "2027-01-02T11:38:57.687Z"
+    },
+    {
+      "id": "F04",
+      "angle": "右 78°",
+      "total": 9904,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 33,
+      "at": "2027-01-02T11:39:57.668Z"
+    },
+    {
+      "id": "M04",
+      "angle": "左 76°",
+      "total": 10204,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 34,
+      "at": "2027-01-02T11:40:57.652Z"
+    },
+    {
+      "id": "F05",
+      "angle": "左 48°",
+      "total": 10504,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 35,
+      "at": "2027-01-02T11:41:57.670Z"
+    },
+    {
+      "id": "M05",
+      "angle": "左 20°",
+      "total": 10804,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 36,
+      "at": "2027-01-02T11:42:57.686Z"
+    },
+    {
+      "id": "F06",
+      "angle": "右 8°",
+      "total": 11104,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 37,
+      "at": "2027-01-02T11:43:57.689Z"
+    },
+    {
+      "id": "M06",
+      "angle": "右 36°",
+      "total": 11404,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 38,
+      "at": "2027-01-02T11:44:57.672Z"
+    },
+    {
+      "id": "F07",
+      "angle": "右 64°",
+      "total": 11704,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 39,
+      "at": "2027-01-02T11:45:57.689Z"
+    },
+    {
+      "id": "F01",
+      "angle": "左 90°",
+      "total": 12004,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 40,
+      "at": "2027-01-02T11:46:57.639Z"
+    },
+    {
+      "id": "M01",
+      "angle": "左 62°",
+      "total": 12304,
+      "dropped": 0,
+      "canvases": 4,
+      "media": 2,
+      "index": 41,
+      "at": "2027-01-02T11:47:57.672Z"
+    }
+  ],
+  "errors": [],
+  "durationSeconds": 2410.418
+}

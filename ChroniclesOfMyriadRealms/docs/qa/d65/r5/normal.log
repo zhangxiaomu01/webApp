@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+
+Human.glb: 74 bones, Body, FaceF, FaceF01, FaceF02, FaceF03, FaceF04, FaceF05, FaceF06, FaceF07, FaceM, FaceM01, FaceM02, FaceM03, FaceM04, FaceM05, FaceM06, HairH13, HairLong, HairPony, MaleBinding, Pendant, RobeJade, RobePlum, RobeWhite, Sachet, Scabbard, Sword / Cut, Draw, Fit, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+QA startup normal (1440, 840) [X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]
+QA ESC requested normal 643 samples 69 checks

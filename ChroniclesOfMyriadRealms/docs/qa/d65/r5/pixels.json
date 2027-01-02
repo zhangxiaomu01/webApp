@@ -1,0 +1,141 @@
+{
+ "sha256": {
+  "front": "8cb7bc774b36a84f0a8a60daa36c31ad091cfab440bfdf13f3bfee2f1f9f781f",
+  "run": "90e6f82d0769cccb8636c4496639d2b0ffbf9cad2ee8e7b8ad8b780ee94aa193",
+  "queue": "be22459d215003cb44eaad2eec631a3447fefe8345833d000930055b5542f48c"
+ },
+ "portraitVsActor": {
+  "front": {
+   "front": {
+    "origin": [
+     631,
+     254
+    ],
+    "phase": [
+     -0.05,
+     0.075
+    ],
+    "samples": 9462,
+    "exact": 2985,
+    "within8Fraction": 0.87836,
+    "meanAbsoluteChannelDelta": 3.7937
+   },
+   "run": {
+    "origin": [
+     684,
+     308
+    ],
+    "phase": [
+     -0.075,
+     -0.25
+    ],
+    "samples": 9431,
+    "exact": 6,
+    "within8Fraction": 0.0914,
+    "meanAbsoluteChannelDelta": 49.2169
+   },
+   "queue": {
+    "origin": [
+     668,
+     279
+    ],
+    "phase": [
+     -1.175,
+     -0.9
+    ],
+    "samples": 9486,
+    "exact": 15,
+    "within8Fraction": 0.10521,
+    "meanAbsoluteChannelDelta": 56.2884
+   }
+  },
+  "run": {
+   "front": {
+    "origin": [
+     644,
+     219
+    ],
+    "phase": [
+     1.65,
+     -1.775
+    ],
+    "samples": 8104,
+    "exact": 5,
+    "within8Fraction": 0.11044,
+    "meanAbsoluteChannelDelta": 44.2716
+   },
+   "run": {
+    "origin": [
+     683,
+     275
+    ],
+    "phase": [
+     -0.625,
+     0.65
+    ],
+    "samples": 8106,
+    "exact": 2572,
+    "within8Fraction": 0.90785,
+    "meanAbsoluteChannelDelta": 2.7142
+   },
+   "queue": {
+    "origin": [
+     631,
+     269
+    ],
+    "phase": [
+     -0.15,
+     -0.3
+    ],
+    "samples": 8132,
+    "exact": 379,
+    "within8Fraction": 0.56062,
+    "meanAbsoluteChannelDelta": 18.7201
+   }
+  },
+  "queue": {
+   "front": {
+    "origin": [
+     653,
+     240
+    ],
+    "phase": [
+     -1.875,
+     -1.475
+    ],
+    "samples": 9024,
+    "exact": 22,
+    "within8Fraction": 0.14683,
+    "meanAbsoluteChannelDelta": 49.1261
+   },
+   "run": {
+    "origin": [
+     683,
+     274
+    ],
+    "phase": [
+     0.375,
+     -0.2
+    ],
+    "samples": 9039,
+    "exact": 388,
+    "within8Fraction": 0.51809,
+    "meanAbsoluteChannelDelta": 21.2958
+   },
+   "queue": {
+    "origin": [
+     630,
+     269
+    ],
+    "phase": [
+     -0.1,
+     -0.825
+    ],
+    "samples": 9066,
+    "exact": 2753,
+    "within8Fraction": 0.86797,
+    "meanAbsoluteChannelDelta": 3.5033
+   }
+  }
+ }
+}

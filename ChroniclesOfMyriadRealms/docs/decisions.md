@@ -66,6 +66,10 @@
 | <a id="d60"></a>[D60](pm/week-01/minutes.md#d60) | 制作人指定[男女六人实机图](pm/week-01/realtime/people.png)为 3D 首要参考。前三套沿用 R9，七套新衣按相同比例、视角和光影复核。 |
 | <a id="d61"></a>[D61](pm/week-01/minutes.md#d61) | 制作人反馈多脸型和眼型不自然。先回到 D60 男女原脸，弱化眼睛外轮廓，靠眉毛与上眼睑区分气质。[四款三维小样](pm/week-01/brows/Review.html)待审。 |
 | <a id="d62"></a>[D62](pm/week-01/minutes.md#d62) | 制作人认为眼睛改善，女修下巴仍太尖。区分 [D52 右侧 C 的早期脸型](pm/week-01/hair-study/Compare.png)和 D60 实时版脸型。新脸型待审。 |
+| <a id="d63"></a>[D63](pm/week-01/minutes.md#d63) | 制作人指定《了不起的修仙模拟器》为头面与发型参考。只借鉴实现思路，原创重建，不使用原模型。[实现调研与自有模型试形](pm/week-01/appearance-study/README.md)待审。 |
+| <a id="d64"></a>[D64](pm/week-01/minutes.md#d64) | 制作人要求对照参考游戏复核脸型种类，关注大量 NPC 的辨识度。[女七男六的轮廓预设建议](pm/week-01/appearance-study/README.md)待审。 |
+| <a id="d65"></a>[D65](pm/week-01/minutes.md#d65) | 制作人同意制作女七男六款 Blender 脸型。固定发型、眉眼与机位，先近景后白芦津实拍，重点避免尖下巴。持续多轮制作、独立质检至北京时间 1 月 2 日 20 时。[R4 轮廓与 R5 入口](pm/week-01/faces/README.md)待制作人审阅。 |
+| <a id="d66"></a>[D66](pm/week-01/minutes.md#d66) | 制作人认可 [D65 十三款脸型](pm/week-01/faces/Portraits.png)，要求先提交并以该版轮廓继续制作。 |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 

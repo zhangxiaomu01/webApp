@@ -1,0 +1,80 @@
+{
+  "checks": 69,
+  "guards": {},
+  "milestones": {
+    "cut": [
+      4.40000009536743,
+      true,
+      false,
+      2,
+      0.400000005960464,
+      7,
+      false,
+      false
+    ],
+    "exit": [
+      4.40000009536743,
+      true,
+      false,
+      0,
+      0.0,
+      1,
+      true,
+      false
+    ],
+    "hidden": [
+      4.40000009536743,
+      true,
+      true,
+      0,
+      0.0833333333333333,
+      1,
+      false,
+      false
+    ],
+    "portrait": [
+      4.40000009536743,
+      true,
+      false,
+      0,
+      0.0833333333333333,
+      1,
+      false,
+      false
+    ],
+    "rise": [
+      4.40000009536743,
+      true,
+      false,
+      3,
+      0.266666666666667,
+      1,
+      true,
+      false
+    ],
+    "run": [
+      4.40000009536743,
+      true,
+      false,
+      1,
+      0.366666666666667,
+      1,
+      true,
+      false
+    ],
+    "turned": [
+      4.40000009536743,
+      true,
+      false,
+      0,
+      0.0833333333333333,
+      6,
+      false,
+      false
+    ]
+  },
+  "mode": "normal",
+  "resolution": "(1440, 840)",
+  "state": "e021fd537bcb7d1a7c04bbc24f0ac9c042423f4f6a7d3684f5ae1e8bda8053c5",
+  "steps": 643
+}

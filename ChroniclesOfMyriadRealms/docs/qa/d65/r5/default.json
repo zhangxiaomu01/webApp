@@ -1,0 +1,23 @@
+{
+  "checks": 12,
+  "guards": {
+    "camera_offset_10": false,
+    "camera_offset_9": true
+  },
+  "milestones": {
+    "portrait": [
+      4.40000009536743,
+      true,
+      false,
+      0,
+      0.0833333333333333,
+      1,
+      false,
+      false
+    ]
+  },
+  "mode": "default",
+  "resolution": "(1296, 756)",
+  "state": "6490103615061f1f09f2ab560d7c5d31ba482fc1b766c485a619f2ab50b39e6a",
+  "steps": 74
+}

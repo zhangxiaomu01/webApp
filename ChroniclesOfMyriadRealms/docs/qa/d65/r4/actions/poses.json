@@ -1,0 +1,785 @@
+{
+ "data": {
+  "source": "4f29097208abf1b1d2f388082ed82a9ab296bcc49e0013950d5e979bc9d96298",
+  "clips": {
+   "Idle": 52,
+   "Walk": 52,
+   "Run": 36,
+   "Draw": 21,
+   "Cut": 72,
+   "Rise": 69,
+   "Thrust": 60,
+   "Sweep": 76,
+   "Return": 30
+  },
+  "cases": [
+   "F00",
+   "F01",
+   "F02",
+   "F03",
+   "F04",
+   "F05",
+   "F06",
+   "F07",
+   "M00",
+   "M01",
+   "M02",
+   "M03",
+   "M04",
+   "M05",
+   "M06"
+  ],
+  "groups": [
+   [
+    "base",
+    false,
+    0,
+    [
+     [
+      -1,
+      0,
+      20
+     ]
+    ]
+   ],
+   [
+    "up",
+    true,
+    0,
+    [
+     [
+      0,
+      0,
+      38
+     ],
+     [
+      4,
+      180,
+      38
+     ]
+    ]
+   ],
+   [
+    "diag1",
+    true,
+    11.313708498984761,
+    [
+     [
+      1,
+      45,
+      38
+     ],
+     [
+      3,
+      135,
+      38
+     ]
+    ]
+   ],
+   [
+    "side1",
+    true,
+    22,
+    [
+     [
+      2,
+      90,
+      38
+     ]
+    ]
+   ],
+   [
+    "diag-1",
+    true,
+    -11.313708498984761,
+    [
+     [
+      5,
+      225,
+      38
+     ],
+     [
+      7,
+      315,
+      38
+     ]
+    ]
+   ],
+   [
+    "side-1",
+    true,
+    -22,
+    [
+     [
+      6,
+      270,
+      38
+     ]
+    ]
+   ]
+  ],
+  "verify": {
+   "count": 270,
+   "maxAbs": 2.440320612251412e-07,
+   "maxTiltDifference": 3.7532299757003784e-07,
+   "sexMax": 0
+  },
+  "featureHair": {
+   "F00": 0,
+   "F01": 0,
+   "F02": 0,
+   "F03": 0,
+   "F04": 0,
+   "F05": 0,
+   "F06": 0,
+   "F07": 0,
+   "M00": 0,
+   "M01": 0,
+   "M02": 0,
+   "M03": 0,
+   "M04": 0,
+   "M05": 0,
+   "M06": 0
+  },
+  "sample": false
+ },
+ "perCase": {
+  "F00": {
+   "face-collar": 463,
+   "face-sleeve_R": 7
+  },
+  "M00": {
+   "face-collar": 2862,
+   "face-shoulder": 1225,
+   "face-sleeve_R": 28
+  },
+  "M06": {
+   "face-sleeve_R": 36
+  },
+  "M04": {
+   "face-sleeve_R": 32
+  },
+  "M03": {
+   "face-sleeve_R": 28
+  },
+  "M05": {
+   "face-sleeve_R": 22,
+   "face-collar": 2
+  },
+  "M02": {
+   "face-sleeve_R": 19
+  },
+  "F06": {
+   "face-sleeve_R": 26
+  },
+  "M01": {
+   "face-sleeve_R": 18
+  },
+  "F01": {
+   "face-sleeve_R": 13
+  },
+  "F03": {
+   "face-sleeve_R": 13
+  },
+  "F05": {
+   "face-sleeve_R": 12
+  },
+  "F02": {
+   "face-sleeve_R": 6
+  },
+  "F04": {
+   "face-sleeve_R": 13
+  },
+  "F07": {
+   "face-sleeve_R": 3
+  }
+ },
+ "hits": {
+  "H13-arm_R": {
+   "shared": {
+    "n": 25,
+    "actions": {
+     "Cut": 25
+    },
+    "views": {
+     "side1": 9,
+     "diag1": 7,
+     "up": 5,
+     "diag-1": 2,
+     "base": 1,
+     "side-1": 1
+    },
+    "peak": [
+     "Cut",
+     22,
+     "side1",
+     "H13",
+     244
+    ]
+   }
+  },
+  "H13-blade": {
+   "shared": {
+    "n": 13,
+    "actions": {
+     "Cut": 13
+    },
+    "views": {
+     "side1": 5,
+     "diag1": 4,
+     "diag-1": 1,
+     "side-1": 1,
+     "base": 1,
+     "up": 1
+    },
+    "peak": [
+     "Cut",
+     24,
+     "side1",
+     "H13",
+     78
+    ]
+   }
+  },
+  "H13-hilt": {
+   "shared": {
+    "n": 30,
+    "actions": {
+     "Cut": 30
+    },
+    "views": {
+     "side1": 11,
+     "diag1": 9,
+     "up": 4,
+     "side-1": 2,
+     "base": 2,
+     "diag-1": 2
+    },
+    "peak": [
+     "Cut",
+     21,
+     "side1",
+     "H13",
+     237
+    ]
+   }
+  },
+  "H13-sleeve_R": {
+   "shared": {
+    "n": 38,
+    "actions": {
+     "Cut": 38
+    },
+    "views": {
+     "side1": 9,
+     "up": 7,
+     "diag1": 8,
+     "base": 8,
+     "side-1": 5,
+     "diag-1": 1
+    },
+    "peak": [
+     "Cut",
+     22,
+     "side1",
+     "H13",
+     66
+    ]
+   }
+  },
+  "face-collar": {
+   "new": {
+    "n": 2,
+    "actions": {
+     "Sweep": 2
+    },
+    "views": {
+     "base": 2
+    },
+    "peak": [
+     "Sweep",
+     43,
+     "base",
+     "M05",
+     4
+    ]
+   },
+   "old": {
+    "n": 3325,
+    "actions": {
+     "Idle": 371,
+     "Walk": 371,
+     "Run": 245,
+     "Draw": 154,
+     "Cut": 511,
+     "Rise": 490,
+     "Thrust": 427,
+     "Sweep": 539,
+     "Return": 217
+    },
+    "views": {
+     "base": 940,
+     "up": 477,
+     "diag1": 477,
+     "side1": 477,
+     "diag-1": 477,
+     "side-1": 477
+    },
+    "peak": [
+     "Rise",
+     35,
+     "base",
+     "M00",
+     464
+    ]
+   }
+  },
+  "face-shoulder": {
+   "old": {
+    "n": 1225,
+    "actions": {
+     "Idle": 76,
+     "Walk": 67,
+     "Run": 74,
+     "Draw": 47,
+     "Cut": 234,
+     "Rise": 256,
+     "Thrust": 153,
+     "Sweep": 255,
+     "Return": 63
+    },
+    "views": {
+     "side1": 251,
+     "side-1": 361,
+     "base": 276,
+     "diag-1": 176,
+     "diag1": 88,
+     "up": 73
+    },
+    "peak": [
+     "Rise",
+     37,
+     "diag-1",
+     "M00",
+     38
+    ]
+   }
+  },
+  "face-sleeve_R": {
+   "new": {
+    "n": 241,
+    "actions": {
+     "Cut": 241
+    },
+    "views": {
+     "up": 40,
+     "diag-1": 43,
+     "side-1": 43,
+     "diag1": 47,
+     "side1": 50,
+     "base": 18
+    },
+    "peak": [
+     "Cut",
+     24,
+     "side-1",
+     "F06",
+     38
+    ]
+   },
+   "old": {
+    "n": 35,
+    "actions": {
+     "Cut": 35
+    },
+    "views": {
+     "up": 6,
+     "diag1": 8,
+     "side1": 8,
+     "diag-1": 5,
+     "side-1": 5,
+     "base": 3
+    },
+    "peak": [
+     "Cut",
+     23,
+     "side1",
+     "M00",
+     36
+    ]
+   }
+  }
+ },
+ "screens": {
+  "eye-blade": {
+   "new": {
+    "n": 52,
+    "actions": {
+     "Cut": 52
+    },
+    "views": {
+     "7": 13,
+     "6": 26,
+     "5": 13
+    },
+    "peak": [
+     "Cut",
+     11,
+     7,
+     "F01",
+     1.0,
+     48
+    ]
+   },
+   "old": {
+    "n": 8,
+    "actions": {
+     "Cut": 8
+    },
+    "views": {
+     "7": 2,
+     "6": 4,
+     "5": 2
+    },
+    "peak": [
+     "Cut",
+     11,
+     7,
+     "F00",
+     1.0,
+     48
+    ]
+   }
+  },
+  "eye-hair": {
+   "new": {
+    "n": 11638,
+    "actions": {
+     "Idle": 1378,
+     "Walk": 1378,
+     "Run": 962,
+     "Draw": 572,
+     "Cut": 1665,
+     "Rise": 1801,
+     "Thrust": 1450,
+     "Sweep": 1626,
+     "Return": 806
+    },
+    "views": {
+     "3": 6072,
+     "5": 5566
+    },
+    "peak": [
+     "Idle",
+     0,
+     3,
+     "F01",
+     1.0,
+     42
+    ]
+   },
+   "old": {
+    "n": 1790,
+    "actions": {
+     "Idle": 212,
+     "Walk": 212,
+     "Run": 148,
+     "Draw": 88,
+     "Cut": 256,
+     "Rise": 277,
+     "Thrust": 223,
+     "Sweep": 250,
+     "Return": 124
+    },
+    "views": {
+     "3": 934,
+     "5": 856
+    },
+    "peak": [
+     "Idle",
+     0,
+     3,
+     "F00",
+     1.0,
+     42
+    ]
+   }
+  },
+  "lips-arm_R": {
+   "new": {
+    "n": 65,
+    "actions": {
+     "Rise": 65
+    },
+    "views": {
+     "-1": 65
+    },
+    "peak": [
+     "Rise",
+     42,
+     -1,
+     "M04",
+     0.708,
+     24
+    ]
+   },
+   "old": {
+    "n": 9,
+    "actions": {
+     "Rise": 9
+    },
+    "views": {
+     "-1": 9
+    },
+    "peak": [
+     "Rise",
+     37,
+     -1,
+     "F00",
+     0.594,
+     32
+    ]
+   }
+  },
+  "lips-blade": {
+   "new": {
+    "n": 181,
+    "actions": {
+     "Cut": 26,
+     "Rise": 155
+    },
+    "views": {
+     "7": 13,
+     "6": 13,
+     "-1": 1,
+     "0": 154
+    },
+    "peak": [
+     "Cut",
+     11,
+     7,
+     "F01",
+     1.0,
+     21
+    ]
+   },
+   "old": {
+    "n": 27,
+    "actions": {
+     "Cut": 5,
+     "Rise": 22
+    },
+    "views": {
+     "7": 2,
+     "6": 2,
+     "5": 1,
+     "0": 22
+    },
+    "peak": [
+     "Cut",
+     11,
+     7,
+     "F00",
+     1.0,
+     32
+    ]
+   }
+  },
+  "lips-hair": {
+   "old": {
+    "n": 122,
+    "actions": {
+     "Cut": 32,
+     "Rise": 33,
+     "Thrust": 4,
+     "Sweep": 53
+    },
+    "views": {
+     "5": 34,
+     "3": 88
+    },
+    "peak": [
+     "Cut",
+     10,
+     5,
+     "M00",
+     1.0,
+     8
+    ]
+   }
+  },
+  "lips-hilt": {
+   "new": {
+    "n": 127,
+    "actions": {
+     "Cut": 13,
+     "Rise": 114
+    },
+    "views": {
+     "6": 13,
+     "-1": 104,
+     "0": 10
+    },
+    "peak": [
+     "Cut",
+     26,
+     6,
+     "M02",
+     1.0,
+     24
+    ]
+   },
+   "old": {
+    "n": 12,
+    "actions": {
+     "Cut": 2,
+     "Rise": 10
+    },
+    "views": {
+     "6": 2,
+     "-1": 10
+    },
+    "peak": [
+     "Cut",
+     26,
+     6,
+     "M00",
+     1.0,
+     32
+    ]
+   }
+  },
+  "lips-sleeve_R": {
+   "new": {
+    "n": 6,
+    "actions": {
+     "Rise": 6
+    },
+    "views": {
+     "-1": 6
+    },
+    "peak": [
+     "Rise",
+     37,
+     -1,
+     "M05",
+     0.417,
+     24
+    ]
+   }
+  },
+  "nose-blade": {
+   "new": {
+    "n": 130,
+    "actions": {
+     "Cut": 26,
+     "Rise": 104
+    },
+    "views": {
+     "7": 13,
+     "6": 13,
+     "0": 104
+    },
+    "peak": [
+     "Cut",
+     13,
+     6,
+     "F01",
+     1.0,
+     20
+    ]
+   },
+   "old": {
+    "n": 20,
+    "actions": {
+     "Cut": 4,
+     "Rise": 16
+    },
+    "views": {
+     "7": 2,
+     "6": 2,
+     "0": 16
+    },
+    "peak": [
+     "Cut",
+     13,
+     6,
+     "F00",
+     1.0,
+     32
+    ]
+   }
+  },
+  "nose-hair": {
+   "old": {
+    "n": 106,
+    "actions": {
+     "Cut": 13,
+     "Rise": 39,
+     "Sweep": 54
+    },
+    "views": {
+     "5": 26,
+     "3": 80
+    },
+    "peak": [
+     "Cut",
+     14,
+     5,
+     "M00",
+     1.0,
+     10
+    ]
+   }
+  },
+  "nose-hilt": {
+   "new": {
+    "n": 101,
+    "actions": {
+     "Rise": 101
+    },
+    "views": {
+     "-1": 101
+    },
+    "peak": [
+     "Rise",
+     38,
+     -1,
+     "F01",
+     1.0,
+     20
+    ]
+   },
+   "old": {
+    "n": 14,
+    "actions": {
+     "Rise": 14
+    },
+    "views": {
+     "-1": 14
+    },
+    "peak": [
+     "Rise",
+     38,
+     -1,
+     "F00",
+     0.906,
+     32
+    ]
+   }
+  }
+ },
+ "allScreens": {
+  "eye-hair": 13428,
+  "lips-hair": 122,
+  "eye-blade": 75,
+  "nose-blade": 180,
+  "lips-blade": 234,
+  "nose-hair": 106,
+  "eye-hilt": 15,
+  "lips-hilt": 211,
+  "nose-hilt": 135,
+  "lips-arm_R": 102,
+  "lips-sleeve_R": 22
+ }
+}

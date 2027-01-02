@@ -1,0 +1,29 @@
+{
+  "checks": 10,
+  "guards": {
+    "1133": [
+      0.78680557012558,
+      false
+    ],
+    "1134": [
+      0.787500023841858,
+      true
+    ]
+  },
+  "milestones": {
+    "portrait": [
+      4.40000009536743,
+      false,
+      false,
+      0,
+      0.0833333333333333,
+      1,
+      false,
+      false
+    ]
+  },
+  "mode": "small",
+  "resolution": "(1080, 630)",
+  "state": "65a1b2e7c73449f74ebfea1b0268c5f9c78264037fb7f90b27183f0d765419c7",
+  "steps": 74
+}

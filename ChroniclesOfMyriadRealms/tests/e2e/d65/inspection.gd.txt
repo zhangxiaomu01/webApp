@@ -1,0 +1,270 @@
+# Run only with inspection.ps1 in an isolated copy of the D65 review assembly.
+extends SceneTree
+
+var game: Node
+var rig: SubViewport
+var sk: Skeleton3D
+var player: AnimationPlayer
+var mode: String
+var ctx:=HashingContext.new()
+var steps:=0
+var checks:=0
+var first:=""
+var node_base:int
+var results:={}
+var enabled:=true
+var guards:={}
+
+func _initialize():
+    audit.call_deferred()
+
+func expect(ok:bool,note:String):
+    checks+=1
+    if not ok and not first:
+        first=note
+        push_error("D65 independent "+mode+" at "+str(steps)+": "+note)
+        quit(1)
+
+func key(code:Key,down:bool):
+    var e:=InputEventKey.new()
+    e.keycode=code
+    e.pressed=down
+    root.push_input(e,true)
+
+func tap(code:Key):
+    key(code,true)
+    key(code,false)
+
+func click(x:int,y:int,button:=MOUSE_BUTTON_LEFT):
+    for down in [true,false]:
+        var e:=InputEventMouseButton.new()
+        e.button_index=button
+        e.position=Vector2(x,y)
+        e.pressed=down
+        root.push_input(e,true)
+
+func opened()->bool:
+    return game.get("inspect")==true
+
+func check_mesh(head:String):
+    var names:=[]
+    for node in rig.find_children("*","MeshInstance3D",true,false):
+        if node.visible:
+            names.append(str(node.name))
+    var want:=["Body","RobeWhite","HairH13",head]
+    if head.begins_with("FaceM"): want.append("MaleBinding")
+    if game.get("bladeOn"):want.append_array(["Scabbard","Sword"])
+    names.sort()
+    want.sort()
+    expect(names==want,"mesh stack "+str(names)+" expected "+str(want))
+
+func state(include_wardrobe:=false)->PackedByteArray:
+    var a:=[game.get("clock"),game.get("pass"),game.get("visual"),game.get("camera"),game.get("zoom"),game.get("motionClip"),game.get("motionChoice"),game.get("motionPhase"),game.get("queuedStroke"),game.get("motionDir"),game.get("running"),game.get("lighting"),game.get("motionRate"),game.get("paused"),game.get("bladeOn"),player.current_animation,player.current_animation_position,sk.global_transform,rig.size,rig.get_camera_3d().global_transform]
+    for bone in sk.get_bone_count():
+        a.append(sk.get_bone_pose(bone))
+    if include_wardrobe:
+        for item in rig.find_children("*","MeshInstance3D",true,false):
+            a.append(item.visible)
+    return var_to_bytes(a)
+
+func ticks(n:int):
+    for i in n:
+        await process_frame
+        ctx.update(state(true))
+        steps+=1
+
+func toggle(button:=false):
+    if mode!="control":
+        if button:click(1352,108)
+        else:tap(KEY_L)
+
+func marker(tag:String):
+    results[tag]=[game.get("zoom"),opened(),game.get("hideUi"),game.get("motionClip"),player.current_animation_position,game.get("faceNumber"),game.get("male"),game.get("compareFace")]
+
+func finish():
+    expect(node_base==get_node_count(),"scene node drift")
+    if first:return
+    var f:=FileAccess.open("res://"+mode+".json",FileAccess.WRITE)
+    f.store_string(JSON.stringify({"steps":steps,"state":ctx.finish().hex_encode(),"mode":mode,"checks":checks,"resolution":root.size,"milestones":results,"guards":guards},"  "))
+    f.close()
+    print("QA ESC requested ",mode," ",steps," samples ",checks," checks")
+    tap(KEY_ESCAPE)
+    await process_frame
+    await process_frame
+    expect(false,"Esc did not exit")
+
+func audit():
+    expect(DisplayServer.get_name()=="headless","no graphical display expected")
+    mode=OS.get_cmdline_user_args()[-1].trim_prefix("--audit-")
+    enabled=mode!="control" and mode!="small"
+    # Godot's dummy driver normally reports 64x64, ignoring --resolution.
+    root.size={"normal":Vector2i(1440,840),"control":Vector2i(1440,840),"small":Vector2i(1080,630),"default":Vector2i(1296,756)}[mode]
+    ctx.start(HashingContext.HASH_SHA256)
+    game=load("res://Main.tscn").instantiate()
+    root.add_child(game)
+    for j in 6:await process_frame
+    rig=game.get_node("RigViewport")
+    sk=rig.find_children("*","Skeleton3D",true,false)[0]
+    player=rig.find_children("*","AnimationPlayer",true,false)[0]
+    node_base=get_node_count()
+    expect(sk.get_bone_count()==74 and not opened() and not game.get("paused"),"startup")
+    print("QA startup ",mode," ",root.size," ",game.get_viewport_transform())
+    check_mesh("FaceF01")
+    tap(KEY_P)
+    tap(KEY_L)
+    expect(not opened(),"2.45 should not open")
+    tap(KEY_Z)
+    await ticks(8)
+    tap(KEY_L)
+    expect(not opened(),"zoom transition should not open")
+    await ticks(52)
+    expect(is_equal_approx(game.get("zoom"),4.4) and rig.size.x==1024,"portrait zoom")
+    var frozen:=state()
+    toggle()
+    await ticks(5)
+    expect(opened()==enabled and state()==frozen,"window activation "+str(opened())+" or pause drift "+str(state()!=frozen))
+    marker("portrait")
+    if mode=="small":
+        for width in [1133,1134]:
+            root.size=Vector2i(width,662)
+            await ticks(3)
+            tap(KEY_L)
+            guards[str(width)]=[game.get_viewport_transform().x.x,opened()]
+            expect(opened()==(width==1134),"size boundary "+str(width))
+            if opened():tap(KEY_L)
+        root.size=Vector2i(1080,630)
+        await ticks(3)
+    if mode=="default":
+        tap(KEY_L)
+        var saved:Vector2=game.get("camera")
+        for offset in [10,9]:
+            game.set("camera",game.get("visual")-Vector2(offset,0))
+            await ticks(3)
+            expect(game.get("camera")==game.get("visual")-Vector2(offset,0),"synthetic camera")
+            tap(KEY_L)
+            guards["camera_offset_"+str(offset)]=opened()
+            expect(opened()==(offset==9),"available room "+str(offset))
+        game.set("camera",saved)
+        await ticks(3)
+    if mode=="small" or mode=="default":
+        await finish()
+        return
+    toggle(true)
+    await ticks(2)
+    expect(not opened(),"button close")
+    toggle(true)
+    await ticks(2)
+    expect(opened()==enabled,"button open")
+    tap(KEY_F2)
+    toggle()
+    await ticks(2)
+    expect(game.get("hideUi") and opened()==enabled,"hidden should suppress L")
+    marker("hidden")
+    click(1352,108)
+    tap(KEY_F2)
+    await ticks(3)
+    expect(not game.get("hideUi") and opened()==enabled and state()==frozen,"hidden/restore")
+    for sex in 2:
+        var max_id:=7 if sex==0 else 6
+        for n in range(1,max_id+1):
+            click(96+128*sex,182+39*(n-1))
+            await ticks(1)
+            var h:="FaceM" if sex==1 else "FaceF"
+            check_mesh(h+("%02d"%n))
+            tap(KEY_C)
+            await ticks(1)
+            check_mesh(h)
+            tap(KEY_C)
+            expect(frozen==state() and opened()==enabled,"frozen mesh swap "+str(n))
+    tap(KEY_PAGEDOWN)
+    check_mesh("FaceF01")
+    tap(KEY_PAGEUP)
+    check_mesh("FaceM06")
+    tap(KEY_X)
+    check_mesh("FaceF06")
+    tap(KEY_Q)
+    tap(KEY_T)
+    tap(KEY_V)
+    await ticks(4)
+    marker("turned")
+    tap(KEY_P)
+    key(KEY_SHIFT,true)
+    key(KEY_D,true)
+    await ticks(16)
+    expect(game.get("running") and game.get("motionClip")==1,"run")
+    toggle()
+    await ticks(6)
+    toggle()
+    tap(KEY_PAGEDOWN)
+    key(KEY_D,false)
+    key(KEY_SHIFT,false)
+    tap(KEY_P)
+    await ticks(2)
+    check_mesh("FaceF07")
+    frozen=state()
+    tap(KEY_X)
+    await ticks(4)
+    expect(frozen==state() and opened()==enabled,"run pause")
+    check_mesh("FaceM01")
+    marker("run")
+    tap(KEY_P)
+    await ticks(21)
+    tap(KEY_T)
+    tap(KEY_1)
+    tap(KEY_SPACE)
+    await ticks(45)
+    tap(KEY_P)
+    await ticks(2)
+    expect(game.get("motionClip")==2,"cut")
+    frozen=state()
+    toggle()
+    tap(KEY_PAGEUP)
+    await ticks(12)
+    toggle()
+    await ticks(8)
+    expect(frozen==state() and opened()==enabled,"raised sleeve drift")
+    check_mesh("FaceF07")
+    marker("cut")
+    tap(KEY_P)
+    await ticks(18)
+    tap(KEY_2)
+    tap(KEY_SPACE)
+    await ticks(46)
+    expect(game.get("motionClip")==3,"chained rise")
+    tap(KEY_X)
+    check_mesh("FaceM01")
+    marker("rise")
+    await ticks(96)
+    expect(game.get("motionClip")==0,"return")
+    tap(KEY_P)
+    tap(KEY_Z)
+    await ticks(58)
+    tap(KEY_L)
+    expect(not opened() and is_equal_approx(game.get("zoom"),.87),"street")
+    tap(KEY_Z)
+    tap(KEY_Z)
+    await ticks(65)
+    expect(not opened(),"should stay closed")
+    toggle()
+    await ticks(3)
+    click(600,450,MOUSE_BUTTON_WHEEL_UP)
+    await ticks(7)
+    tap(KEY_L)
+    expect(not opened(),"wheel leaves 4.4")
+    tap(KEY_HOME)
+    tap(KEY_Z)
+    await ticks(60)
+    toggle()
+    await ticks(4)
+    tap(KEY_HOME)
+    await ticks(3)
+    expect(not opened() and is_equal_approx(game.get("zoom"),2.45),"home")
+    tap(KEY_Z)
+    await ticks(60)
+    toggle()
+    await ticks(3)
+    tap(KEY_F5)
+    tap(KEY_F9)
+    expect(opened()==enabled,"exit open panel")
+    marker("exit")
+    await finish()

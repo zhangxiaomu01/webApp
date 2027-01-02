@@ -1,0 +1,50 @@
+const int Steps=600, Warm=8;
+    int take, ticks;
+    void SetRigFrame(int index)
+    {
+        take=index;
+        ticks=0;
+        MotionHome();
+        clock=pass=0;
+        VisitLightStop(0);
+        zoom=aim=4.4f;
+        rig.FrameForZoom(zoom);
+        lighting=0;
+        hideUi=true; closet=false;
+        Wear(HumanLook.FromSlots(Faces[take][0]=='M'?1:0,0,0,0));
+        rig.CompareFace(Faces[take],false);
+        rig.ResetSwing();
+        rig.Pose(0,0,0,false,inertia,0);
+        Directory.CreateDirectory(Path.Combine(rigDir,Faces[take]));
+    }
+    void CaptureRealtime()
+    {
+        int n=ticks++-Warm;
+        if(n<0)return;
+        if(n%2==0 && n<Steps){
+            using var screen=GetViewport().GetTexture().GetImage();
+            if(screen.GetWidth()!=1440||screen.GetHeight()!=840)throw new Exception("Wrong viewport");
+            using var crop=screen.GetRegion(new Rect2I(560,196,320,384));
+            var file=Path.Combine(rigDir,Faces[take],$"{n/2:D3}.png");
+            if(crop.SavePng(file)!=Error.Ok)throw new IOException(file);
+            GD.Print($"Replay {Faces[take]} {n/2} {motionClip} {motionDir} {visual} {camera} {rig.Heading} {clock:F3}");
+        }
+        if(n==Steps-1){
+            if(take==Faces.Length-1 || OS.GetCmdlineUserArgs().Contains("--sample")){
+                GD.Print($"D65 replay complete {take+1}");
+                GetTree().Quit();
+            }else SetRigFrame(take+1);
+            return;
+        }
+        // Keep the sun fixed. Advance the original controller by one 60 Hz step.
+        pass=0;
+        motionHeld.Clear();
+        if(n>=108 && n<174)motionHeld.Add(Key.A);
+        if(n>=291 && n<357)motionHeld.Add(Key.D);
+        if(n==60 || n==178 || n==482)motionDir=1;
+        if(n==210 || n==398 || n==545)motionDir=0;
+        if(n==250 || n==360 || n==513)motionDir=7;
+        AdvanceRealtime(1.0/60);
+        camera=camera.Lerp(visual,1-MathF.Exp(-10f/60f)).Clamp(center/zoom,new Vector2(World.W*S,World.H*S)-center/zoom);
+    }
+}

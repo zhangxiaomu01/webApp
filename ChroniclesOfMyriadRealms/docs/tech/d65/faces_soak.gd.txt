@@ -1,0 +1,143 @@
+# Run on the disposable project made by soak.ps1, never in the player project.
+extends SceneTree
+
+const STRIDE := 270
+var cycles := int(OS.get_environment("D65_CYCLES"))
+var game:Node
+var skeleton:Skeleton3D
+var player:AnimationPlayer
+var meshes:Dictionary
+var initial_nodes:int
+var initial_skeleton:int
+var initial_player:int
+var failed:=false
+var tick:=0
+var switches:=0
+var active_ticks:=0
+var coverage:Dictionary
+var actions:Dictionary
+var samples:FileAccess
+
+func _initialize():
+    var here:=ProjectSettings.globalize_path("res://").replace("\\","/")
+    if not here.contains("/.godot/testing/d65tech/soak-") or DisplayServer.get_name()!="headless" or cycles<1:
+        push_error("Isolated headless run required")
+        quit(2)
+        return
+    var pid:=FileAccess.open("res://engine.pid",FileAccess.WRITE)
+    pid.store_string(str(OS.get_process_id()))
+    pid.close()
+    samples=FileAccess.open("res://timeline.csv",FileAccess.WRITE)
+    samples.store_line("frame,ms,switches,clock,nodes,skeletons,bones,meshes,orphan_nodes,objects,resources,static_bytes")
+    run.call_deferred()
+
+func check(ok:bool,message:String):
+    if ok or failed:return
+    failed=true
+    push_error("D65 soak at frame %d: "%tick+message)
+    quit(1)
+
+func event(k:Key,down:bool):
+    var e:=InputEventKey.new()
+    e.keycode=k
+    e.pressed=down
+    root.push_input(e,true)
+
+func press(k:Key):
+    event(k,true)
+    event(k,false)
+
+func sample():
+    var rigs:=game.find_children("*","Skeleton3D",true,false)
+    var players:=game.find_children("*","AnimationPlayer",true,false)
+    var mesh_count:=game.find_children("*","MeshInstance3D",true,false).size()
+    check(rigs.size()==1 and rigs[0].get_instance_id()==initial_skeleton,"skeleton rebuilt")
+    check(players.size()==1 and players[0].get_instance_id()==initial_player,"animation player rebuilt")
+    check(mesh_count==meshes.size(),"mesh count changed")
+    var orphans:=int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+    var objects:=int(Performance.get_monitor(Performance.OBJECT_COUNT))
+    var resources:=int(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT))
+    samples.store_line("%d,%d,%d,%.5f,%d,%d,%d,%d,%d,%d,%d,%d"%[
+        tick,Time.get_ticks_msec(),switches,game.get("clock"),get_node_count(),rigs.size(),
+        skeleton.get_bone_count(),mesh_count,orphans,objects,resources,OS.get_static_memory_usage()])
+    samples.flush()
+
+func switch_face(key:Key):
+    var pos:Vector2=game.get("visual")
+    var heading:int=game.get("motionDir")
+    var time:=player.current_animation_position
+    var clip:=player.current_animation
+    var head:=skeleton.find_bone("head")
+    var pose:=skeleton.get_bone_pose(head)
+    press(key)
+    switches+=1
+    check(player.current_animation==clip and player.current_animation_position==time,"animation reset")
+    check(skeleton.get_bone_pose(head)==pose and game.get("motionDir")==heading and game.get("visual")==pos,"pose moved")
+    check(get_node_count()==initial_nodes and skeleton.get_bone_count()==74,"nodes or bones changed")
+    var male:bool=game.get("male")
+    var n:int=game.get("faceNumber")
+    check(n>=1 and n<=(6 if male else 7),"invalid selection")
+    var name:="FaceM" if male else "FaceF"
+    if not game.get("compareFace"):name+="%02d"%n
+    coverage[name]=true
+    var armed:bool=game.get("showSword") or game.get("motionClip")>=2
+    for id in meshes:
+        var visible:bool=id in ["Body","RobeWhite","HairH13",name] or (male and id=="MaleBinding") or (armed and id in ["Sword","Scabbard"])
+        check(meshes[id].visible==visible,"visibility mismatch "+id)
+
+func run():
+    game=load("res://Main.tscn").instantiate()
+    root.add_child(game)
+    for _i in 6:await process_frame
+    var rigs:=game.find_children("*","Skeleton3D",true,false)
+    var players:=game.find_children("*","AnimationPlayer",true,false)
+    check(rigs.size()==1 and players.size()==1 and game.get("paused"),"missing live actor or paused start")
+    if failed:return
+    skeleton=rigs[0]
+    player=players[0]
+    for m in game.find_children("*","MeshInstance3D",true,false):meshes[str(m.name)]=m
+    initial_nodes=get_node_count()
+    initial_skeleton=skeleton.get_instance_id()
+    initial_player=player.get_instance_id()
+    sample()
+    press(KEY_P)
+    for cycle in cycles:
+        var dir:=KEY_D if cycle%2==0 else KEY_A
+        var sword:=cycle%4
+        press(KEY_HOME)
+        press(KEY_T)
+        if cycle%3==0:press(KEY_Z)
+        if cycle%4==0:press(KEY_V)
+        for j in STRIDE:
+            if j==4:press(KEY_Q)
+            if j==12:press(KEY_E)
+            if j==18:event(dir,true)
+            if j==44:event(KEY_SHIFT,true)
+            if j==75:
+                event(dir,false)
+                event(KEY_SHIFT,false)
+            if j==83 or j==92:press(KEY_P)
+            if j==96:
+                press([KEY_1,KEY_2,KEY_3,KEY_4][sword])
+                press(KEY_SPACE)
+            if j%6==0:
+                var count:=switches%21
+                switch_face(KEY_C if count in [3,4,12,13] else KEY_X if count in [7,16] else KEY_PAGEDOWN)
+            if not game.get("paused"):active_ticks+=1
+            await process_frame
+            tick+=1
+            check(absf(game.get("clock")-active_ticks/60.0)<.0001,"clock drift")
+            check(is_finite(player.current_animation_position) and game.get("visual").is_finite(),"invalid state")
+            actions[player.current_animation]=true
+            if j%30==0:
+                for k in skeleton.get_bone_count():check(skeleton.get_bone_pose(k).is_finite(),"invalid bone")
+            if failed:return
+        check(game.get("motionClip")==0,"attack did not return to idle")
+        sample()
+    check(coverage.size()==15,"incomplete face coverage")
+    check(actions.size()==9,"incomplete motion coverage")
+    if not failed:
+        samples.close()
+        print("D65 SOAK PASS frames=",tick," switches=",switches," poses=",coverage.keys()," motions=",actions.keys()," active_s=",active_ticks/60.0)
+        quit()
+

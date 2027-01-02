@@ -1,0 +1,779 @@
+{
+ "asset": {
+  "glb": "a3085758ed04286ce17eef54a00b2836a549477ce014dca50ca8be35fc16580b",
+  "clips": {
+   "Cut": 72,
+   "Draw": 21,
+   "Idle": 52,
+   "Return": 30,
+   "Rise": 69,
+   "Run": 36,
+   "Sweep": 76,
+   "Thrust": 60,
+   "Walk": 52
+  },
+  "sample": false
+ },
+ "poses": 2862,
+ "triangles": {
+  "new/ears/sleeve": {
+   "count": 43,
+   "peak": [
+    44,
+    "M06",
+    "Cut",
+    24,
+    "base"
+   ],
+   "clips": [
+    "Cut"
+   ],
+   "byOrientation": {
+    "diag-1": 18,
+    "up": 13,
+    "base": 6,
+    "diag1": 6
+   },
+   "span": [
+    21,
+    24
+   ]
+  },
+  "new/head/sleeve": {
+   "count": 241,
+   "peak": [
+    67,
+    "M03",
+    "Cut",
+    24,
+    "side-1"
+   ],
+   "clips": [
+    "Cut"
+   ],
+   "byOrientation": {
+    "up": 40,
+    "diag-1": 43,
+    "side-1": 43,
+    "diag1": 47,
+    "side1": 50,
+    "base": 18
+   },
+   "span": [
+    19,
+    25
+   ]
+  },
+  "new/jewelry/Sword": {
+   "count": 14,
+   "peak": [
+    36,
+    "F07",
+    "Cut",
+    23,
+    "side-1"
+   ],
+   "clips": [
+    "Cut"
+   ],
+   "byOrientation": {
+    "side-1": 7,
+    "diag-1": 7
+   },
+   "span": [
+    23,
+    24
+   ]
+  },
+  "new/jewelry/sleeve": {
+   "count": 112,
+   "peak": [
+    71,
+    "F07",
+    "Cut",
+    24,
+    "base"
+   ],
+   "clips": [
+    "Cut"
+   ],
+   "byOrientation": {
+    "diag-1": 42,
+    "side-1": 21,
+    "up": 14,
+    "base": 21,
+    "diag1": 7,
+    "side1": 7
+   },
+   "span": [
+    18,
+    26
+   ]
+  },
+  "old/ears/sleeve": {
+   "count": 7,
+   "peak": [
+    44,
+    "M00",
+    "Cut",
+    24,
+    "base"
+   ],
+   "clips": [
+    "Cut"
+   ],
+   "byOrientation": {
+    "diag-1": 3,
+    "up": 2,
+    "base": 1,
+    "diag1": 1
+   },
+   "span": [
+    21,
+    24
+   ]
+  },
+  "old/head/MaleBinding": {
+   "count": 1213,
+   "peak": [
+    69,
+    "M00",
+    "Rise",
+    38,
+    "diag-1"
+   ],
+   "clips": [
+    "Cut",
+    "Draw",
+    "Idle",
+    "Return",
+    "Rise",
+    "Run",
+    "Sweep",
+    "Thrust",
+    "Walk"
+   ],
+   "byOrientation": {
+    "side1": 244,
+    "side-1": 361,
+    "base": 276,
+    "diag-1": 175,
+    "diag1": 83,
+    "up": 74
+   },
+   "span": [
+    0,
+    76
+   ]
+  },
+  "old/head/collar": {
+   "count": 3321,
+   "peak": [
+    886,
+    "M00",
+    "Rise",
+    41,
+    "base"
+   ],
+   "clips": [
+    "Cut",
+    "Draw",
+    "Idle",
+    "Return",
+    "Rise",
+    "Run",
+    "Sweep",
+    "Thrust",
+    "Walk"
+   ],
+   "byOrientation": {
+    "base": 936,
+    "up": 477,
+    "diag1": 477,
+    "side1": 477,
+    "diag-1": 477,
+    "side-1": 477
+   },
+   "span": [
+    0,
+    76
+   ]
+  },
+  "old/head/sleeve": {
+   "count": 35,
+   "peak": [
+    61,
+    "M00",
+    "Cut",
+    23,
+    "side1"
+   ],
+   "clips": [
+    "Cut"
+   ],
+   "byOrientation": {
+    "up": 6,
+    "diag1": 8,
+    "side1": 8,
+    "diag-1": 5,
+    "side-1": 5,
+    "base": 3
+   },
+   "span": [
+    20,
+    25
+   ]
+  },
+  "old/jewelry/Sword": {
+   "count": 2,
+   "peak": [
+    36,
+    "F00",
+    "Cut",
+    23,
+    "side-1"
+   ],
+   "clips": [
+    "Cut"
+   ],
+   "byOrientation": {
+    "side-1": 1,
+    "diag-1": 1
+   },
+   "span": [
+    23,
+    24
+   ]
+  },
+  "old/jewelry/sleeve": {
+   "count": 16,
+   "peak": [
+    71,
+    "F00",
+    "Cut",
+    24,
+    "base"
+   ],
+   "clips": [
+    "Cut"
+   ],
+   "byOrientation": {
+    "diag-1": 6,
+    "side-1": 3,
+    "up": 2,
+    "base": 3,
+    "diag1": 1,
+    "side1": 1
+   },
+   "span": [
+    18,
+    26
+   ]
+  },
+  "shared/H13/Sword": {
+   "count": 31,
+   "peak": [
+    611,
+    "hair",
+    "Cut",
+    24,
+    "side1"
+   ],
+   "clips": [
+    "Cut"
+   ],
+   "byOrientation": {
+    "side1": 11,
+    "diag1": 10,
+    "up": 4,
+    "side-1": 2,
+    "base": 2,
+    "diag-1": 2
+   },
+   "span": [
+    16,
+    26
+   ]
+  },
+  "shared/H13/arm": {
+   "count": 26,
+   "peak": [
+    478,
+    "hair",
+    "Cut",
+    22,
+    "side1"
+   ],
+   "clips": [
+    "Cut"
+   ],
+   "byOrientation": {
+    "side1": 9,
+    "diag1": 7,
+    "up": 6,
+    "diag-1": 2,
+    "base": 1,
+    "side-1": 1
+   },
+   "span": [
+    17,
+    25
+   ]
+  },
+  "shared/H13/sleeve": {
+   "count": 38,
+   "peak": [
+    128,
+    "hair",
+    "Cut",
+    22,
+    "side1"
+   ],
+   "clips": [
+    "Cut"
+   ],
+   "byOrientation": {
+    "side1": 9,
+    "up": 7,
+    "diag1": 8,
+    "base": 8,
+    "side-1": 5,
+    "diag-1": 1
+   },
+   "span": [
+    17,
+    27
+   ]
+  }
+ },
+ "projectedIntersections": {
+  "new/H13/arm_R": {
+   "town": {
+    "count": 39,
+    "peak": [
+     0.6985,
+     "M06",
+     "Cut",
+     22,
+     7
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "7": 26,
+     "6": 13
+    },
+    "span": [
+     21,
+     24
+    ]
+   }
+  },
+  "new/H13/blade": {
+   "Blender": {
+    "count": 13,
+    "peak": [
+     7.0964,
+     "M06",
+     "Cut",
+     26,
+     -1
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "-1": 13
+    },
+    "span": [
+     26,
+     26
+    ]
+   },
+   "town": {
+    "count": 39,
+    "peak": [
+     1.8667,
+     "M06",
+     "Cut",
+     25,
+     5
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "5": 13,
+     "7": 13,
+     "4": 13
+    },
+    "span": [
+     25,
+     26
+    ]
+   }
+  },
+  "new/H13/hilt": {
+   "Blender": {
+    "count": 13,
+    "peak": [
+     6.9161,
+     "M06",
+     "Cut",
+     26,
+     -1
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "-1": 13
+    },
+    "span": [
+     26,
+     26
+    ]
+   },
+   "town": {
+    "count": 156,
+    "peak": [
+     3.8158,
+     "M06",
+     "Cut",
+     24,
+     4
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "3": 65,
+     "4": 39,
+     "7": 26,
+     "0": 13,
+     "5": 13
+    },
+    "span": [
+     19,
+     26
+    ]
+   }
+  },
+  "new/H13/sleeve_R": {
+   "Blender": {
+    "count": 26,
+    "peak": [
+     3.2071,
+     "M06",
+     "Cut",
+     26,
+     -1
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "-1": 26
+    },
+    "span": [
+     25,
+     26
+    ]
+   },
+   "town": {
+    "count": 91,
+    "peak": [
+     2.7535,
+     "M06",
+     "Cut",
+     25,
+     0
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "6": 39,
+     "5": 13,
+     "7": 13,
+     "0": 13,
+     "1": 13
+    },
+    "span": [
+     20,
+     26
+    ]
+   }
+  },
+  "new/head/sleeve_R": {
+   "Blender": {
+    "count": 3,
+    "peak": [
+     1.5047,
+     "M04",
+     "Cut",
+     25,
+     -1
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "-1": 3
+    },
+    "span": [
+     25,
+     25
+    ]
+   },
+   "town": {
+    "count": 83,
+    "peak": [
+     8.0872,
+     "M06",
+     "Cut",
+     23,
+     6
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "7": 25,
+     "6": 36,
+     "5": 19,
+     "0": 3
+    },
+    "span": [
+     19,
+     25
+    ]
+   }
+  },
+  "old/H13/arm_R": {
+   "town": {
+    "count": 6,
+    "peak": [
+     0.6985,
+     "M00",
+     "Cut",
+     22,
+     7
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "7": 4,
+     "6": 2
+    },
+    "span": [
+     21,
+     24
+    ]
+   }
+  },
+  "old/H13/blade": {
+   "Blender": {
+    "count": 2,
+    "peak": [
+     7.0964,
+     "M00",
+     "Cut",
+     26,
+     -1
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "-1": 2
+    },
+    "span": [
+     26,
+     26
+    ]
+   },
+   "town": {
+    "count": 6,
+    "peak": [
+     1.8667,
+     "M00",
+     "Cut",
+     25,
+     5
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "5": 2,
+     "7": 2,
+     "4": 2
+    },
+    "span": [
+     25,
+     26
+    ]
+   }
+  },
+  "old/H13/hilt": {
+   "Blender": {
+    "count": 2,
+    "peak": [
+     6.9161,
+     "M00",
+     "Cut",
+     26,
+     -1
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "-1": 2
+    },
+    "span": [
+     26,
+     26
+    ]
+   },
+   "town": {
+    "count": 24,
+    "peak": [
+     3.8158,
+     "M00",
+     "Cut",
+     24,
+     4
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "3": 10,
+     "4": 6,
+     "7": 4,
+     "0": 2,
+     "5": 2
+    },
+    "span": [
+     19,
+     26
+    ]
+   }
+  },
+  "old/H13/sleeve_R": {
+   "Blender": {
+    "count": 4,
+    "peak": [
+     3.2071,
+     "M00",
+     "Cut",
+     26,
+     -1
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "-1": 4
+    },
+    "span": [
+     25,
+     26
+    ]
+   },
+   "town": {
+    "count": 14,
+    "peak": [
+     2.7535,
+     "M00",
+     "Cut",
+     25,
+     0
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "6": 6,
+     "5": 2,
+     "7": 2,
+     "0": 2,
+     "1": 2
+    },
+    "span": [
+     20,
+     26
+    ]
+   }
+  },
+  "old/head/collar": {
+   "Blender": {
+    "count": 211,
+    "peak": [
+     9.6542,
+     "M00",
+     "Cut",
+     19,
+     -1
+    ],
+    "clips": [
+     "Cut",
+     "Draw",
+     "Return",
+     "Rise",
+     "Sweep",
+     "Thrust"
+    ],
+    "byOrientation": {
+     "-1": 211
+    },
+    "span": [
+     0,
+     76
+    ]
+   }
+  },
+  "old/head/sleeve_R": {
+   "town": {
+    "count": 13,
+    "peak": [
+     6.3682,
+     "M00",
+     "Cut",
+     23,
+     6
+    ],
+    "clips": [
+     "Cut"
+    ],
+    "byOrientation": {
+     "7": 5,
+     "6": 5,
+     "5": 3
+    },
+    "span": [
+     20,
+     24
+    ]
+   }
+  }
+ },
+ "newCollarNotConfirmed": [
+  [
+   "Sweep",
+   43,
+   "base",
+   "M05"
+  ],
+  [
+   "Sweep",
+   44,
+   "base",
+   "M05"
+  ]
+ ]
+}

@@ -1,0 +1,154 @@
+# Executed only by faces.ps1 -Inspect in the isolated 1440 x 840 preview.
+extends SceneTree
+
+var game: Node
+var viewport: SubViewport
+var bones: Skeleton3D
+var player: AnimationPlayer
+var failed := false
+var checked_pixels := 0
+
+func _initialize():
+    run.call_deferred()
+
+func check(ok: bool, message: String):
+    if not ok and not failed:
+        failed = true
+        push_error("D65 inspection: " + message)
+        quit(1)
+
+func key(k: Key, down: bool):
+    var event := InputEventKey.new()
+    event.keycode = k
+    event.pressed = down
+    root.push_input(event, true)
+
+func tap(k: Key):
+    key(k, true)
+    key(k, false)
+
+func click(x: int, y: int, button := MOUSE_BUTTON_LEFT):
+    var event := InputEventMouseButton.new()
+    event.button_index = button
+    event.position = Vector2(x, y)
+    event.pressed = true
+    root.push_input(event, true)
+
+func frames(n: int):
+    for i in n:
+        await process_frame
+
+func pose() -> Array:
+    var state := [game.get("clock"), game.get("visual"), game.get("camera"), game.get("zoom"),
+        game.get("motionDir"), game.get("lighting"), player.current_animation,
+        player.current_animation_position, viewport.size, viewport.get_camera_3d().global_transform]
+    for i in bones.get_bone_count():
+        state.append(bones.get_bone_pose(i))
+    return state
+
+func capture(name: String):
+    await RenderingServer.frame_post_draw
+    var final := root.get_texture().get_image()
+    var layer := viewport.get_texture().get_image()
+    check(final.get_size()==Vector2i(1440,840) and layer.get_size()==Vector2i(1024,1024), "resolution")
+    check(final.save_png("res://../inspect-" + name + ".png") == OK, "screenshot")
+    var head := bones.global_transform * bones.get_bone_global_pose(bones.find_bone("head"))
+    var anchor := viewport.get_camera_3d().unproject_position(head * Vector3(0,.6,0))
+    var start := Vector2i(anchor.round()) - Vector2i(108,94)
+    var count := 0
+    for y in 220:
+        for x in 216:
+            var p := layer.get_pixel(start.x+x, start.y+y)
+            if p.a8 < 255: continue
+            var q := final.get_pixel(1195+x,141+y)
+            check(p.r8==q.r8 and p.g8==q.g8 and p.b8==q.b8, "layer pixel mismatch")
+            count += 1
+    check(count>6000, "empty portrait")
+    checked_pixels += count
+
+func run():
+    game = load("res://Main.tscn").instantiate()
+    root.add_child(game)
+    await frames(6)
+    viewport = game.get_node("RigViewport")
+    bones = viewport.find_children("*","Skeleton3D",true,false)[0]
+    player = viewport.find_children("*","AnimationPlayer",true,false)[0]
+    var start_count := get_node_count()
+    check(bones.get_bone_count()==74 and game.get("paused") and not game.get("inspect"), "startup")
+    tap(KEY_L)
+    check(not game.get("inspect"), "close view blocked")
+    tap(KEY_Z)
+    await frames(56)
+    var before := pose()
+    tap(KEY_L)
+    check(game.get("inspect") and pose()==before, "L on pause")
+    await frames(5)
+    await capture("front")
+    click(1368,108)
+    check(not game.get("inspect"), "close button")
+    await frames(2)
+    click(1350,102)
+    check(game.get("inspect"), "open button")
+    tap(KEY_F2)
+    tap(KEY_L)
+    check(game.get("hideUi") and game.get("inspect"), "L ignored with hidden UI")
+    await frames(2)
+    tap(KEY_F2)
+    await frames(2)
+    tap(KEY_X)
+    tap(KEY_C)
+    check(game.get("male") and game.get("compareFace") and game.get("inspect"), "paused comparison")
+    tap(KEY_C)
+    tap(KEY_X)
+    tap(KEY_P)
+    key(KEY_D,true)
+    key(KEY_SHIFT,true)
+    await frames(22)
+    check(game.get("running") and game.get("inspect"), "run")
+    await capture("run")
+    key(KEY_SHIFT,false)
+    key(KEY_D,false)
+    tap(KEY_3)
+    tap(KEY_SPACE)
+    await frames(42)
+    tap(KEY_4)
+    tap(KEY_SPACE)
+    tap(KEY_P)
+    check(player.current_animation.ends_with("Thrust") and game.get("motionClip")==4
+        and game.get("motionChoice")==3 and game.get("queuedStroke")==5, "Thrust -> Sweep")
+    await frames(3)
+    before = pose()
+    tap(KEY_L)
+    await frames(3)
+    check(pose()==before and not game.get("inspect"), "paused attack closed")
+    tap(KEY_L)
+    tap(KEY_PAGEDOWN)
+    await frames(3)
+    check(pose()==before and game.get("inspect"), "paused attack reopened")
+    await capture("queue")
+    tap(KEY_P)
+    await frames(55)
+    check(player.current_animation.ends_with("Sweep") and game.get("queuedStroke")==-1, "consume Sweep")
+    tap(KEY_Z)
+    await frames(2)
+    tap(KEY_L)
+    check(not game.get("inspect"), "leaving portrait")
+    await frames(56)
+    tap(KEY_L)
+    check(not game.get("inspect"), "far view blocked")
+    tap(KEY_Z)
+    tap(KEY_Z)
+    await frames(56)
+    check(not game.get("inspect"), "re-entry remains closed")
+    tap(KEY_L)
+    check(game.get("inspect"), "manual reopen")
+    click(700,400,MOUSE_BUTTON_WHEEL_DOWN)
+    await frames(2)
+    tap(KEY_L)
+    check(not game.get("inspect"), "wheel exit")
+    tap(KEY_HOME)
+    check(not game.get("inspect") and get_node_count()==start_count, "return home")
+    if not failed:
+        print("D65 INSPECTION PASS: pause, buttons, F2, run, queued strike, re-entry, wheel, ",checked_pixels," exact opaque pixels")
+        quit()
+
