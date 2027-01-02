@@ -72,6 +72,8 @@
 | <a id="d66"></a>[D66](pm/week-01/minutes.md#d66) | 制作人认可 [D65 十三款脸型](pm/week-01/faces/Portraits.png)，要求先提交并以该版轮廓继续制作。 |
 | <a id="d67"></a>[D67](pm/week-01/minutes.md#d67) | 制作人要求按既有方案完成 20 款发型，把脸型、眉眼、发型和衣装随机组合到白芦津居民身上，在真实场景中看差异。[试玩与实景名册](pm/week-01/crowd/README.md)评审见 D68。 |
 | <a id="d68"></a>[D68](pm/week-01/minutes.md#d68) | 制作人认可 D67 的当前效果，要求先提交白芦津百相，建议允许自定义发色和肤色来提高辨识度。 |
+| <a id="d69"></a>[D69](pm/week-01/minutes.md#d69) | 按 [D68](#d68) 建立独立试色样本，原色基准保留在本地提交 `5be9913`。[试色色板](pm/week-01/tints/Review.html)评审见 [D70](#d70)。 |
+| <a id="d70"></a>[D70](pm/week-01/minutes.md#d70) | 制作人认可 D69 第二轮发色与肤色试样，要求将当前版本单独提交。 |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 

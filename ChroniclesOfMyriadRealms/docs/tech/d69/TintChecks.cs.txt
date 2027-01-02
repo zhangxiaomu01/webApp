@@ -1,0 +1,79 @@
+using Godot;
+using System;
+using System.Linq;
+using static World;
+
+public partial class Main
+{
+    void CaptureTint()
+    {
+        if(++shot%6!=0)return;
+        int index=shot/6-1;
+        using var im=GetViewport().GetTexture().GetImage();
+        string file=ProjectSettings.GlobalizePath($"res://../tint-{index}.png");
+        if(im.SavePng(file)!=Error.Ok){GD.PrintErr(file);GetTree().Quit(1);return;}
+        GD.Print($"tint {index}, original={originalTint}, hero {rig.HairTone}/{rig.SkinTone}, seed={crowdSeed}");
+        switch(index)
+        {
+            case 0: CompareTint();break;
+            case 1: CompareTint();zoom=aim=4.4f;camera=visual;tintPanel=true;break;
+            case 2: ChooseTint(5,4);break;
+            case 3: ChooseTint(1,1);break;
+            case 4: ChooseTint(2,2);break;
+            case 5: ChooseTint(3,3);break;
+            case 6: ChooseTint(4,0);break;
+            case 7: ResetTint();PickSlot(60);break;
+            case 8: ChooseTint(5,3);break;
+            case 9: ToggleLineup();break;
+            case 10: CompareTint();break;
+            case 11: CompareTint();NewLooks(1702);break;
+            case 12: ToggleLineup();PickSlot(-1);tintPanel=false;zoom=aim=2.2f;LightCycle();LightCycle();break;
+            default:GetTree().Quit();break;
+        }
+    }
+    void VerifyTint()
+    {
+        void Check(bool condition,string label)
+        {
+            if(!condition)throw new Exception("D69: "+label);
+        }
+        void Press(Key key)
+        {
+            using var input=new InputEventKey { Keycode=key,Pressed=true };
+            InputCrowd(input);input.Pressed=false;InputCrowd(input);
+            UpdateCrowd(0);
+        }
+        void CheckVisible()
+        {
+            foreach(var (slot,v) in present)
+            {
+                var t=CurrentTint(LookAtSlot(slot));
+                Check(v.Rig.HairTone==t.Hair&&v.Rig.SkinTone==t.Skin,"resident colour "+slot);
+            }
+        }
+        var original=Enumerable.Range(0,Local).Select(i=>CurrentTint(LookAtSlot(i))).ToArray();
+        var poses=Enumerable.Range(0,Local).Select(Citizen).ToArray();
+        Check(rig.HairTone==0 && rig.SkinTone==0 && original.Distinct().Count()>12,"startup");
+        Press(Key.C);Check(tintPanel,"panel");
+        for(int h=0;h<6;h++){
+            for(int s=0;s<5;s++){
+                Check(rig.HairTone==h&&rig.SkinTone==s,"cycle");Press(Key.K);
+            }
+            Press(Key.H);
+        }
+        Press(Key.H);Press(Key.K);PickSlot(60);ChooseTint(5,4);UpdateCrowd(0);
+        CheckVisible();Check(rig.HairTone==1 && rig.SkinTone==1,"independent hero");
+        Press(Key.O);CheckVisible();Check(originalTint && rig.HairTone==0 && rig.SkinTone==0,"comparison");
+        Press(Key.M);CheckVisible();Press(Key.O);CheckVisible();Press(Key.M);
+        Press(Key.R);CheckVisible();
+        Check(CurrentTint(LookAtSlot(60))==GeneratedTint(LookAtSlot(60)),"seed change");
+        foreach(var i in new[]{19,47})GD.Print($"1702 slot {i}: {LookAtSlot(i).Code} {CurrentTint(LookAtSlot(i))}");
+        Check((CurrentTint(LookAtSlot(19)).Hair<4)!=(CurrentTint(LookAtSlot(47)).Hair<4),"matching backs");
+        Press(Key.B);Check(CurrentTint(LookAtSlot(60))==(5,4),"restoration");
+        Press(Key.U);PickSlot(-1);Press(Key.U);Press(Key.C);
+        Check(original.SequenceEqual(Enumerable.Range(0,Local).Select(i=>CurrentTint(LookAtSlot(i)))),"reset");
+        Check(poses.SequenceEqual(Enumerable.Range(0,Local).Select(Citizen)),"changed movement");
+        zoom=aim=2.2f;UpdateCrowd(0);
+        GD.Print("D69 PASS: swatches, per-person edits, comparison, lineup and seed replay");
+    }
+}

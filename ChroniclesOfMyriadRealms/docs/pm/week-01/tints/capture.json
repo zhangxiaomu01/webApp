@@ -1,0 +1,41 @@
+{
+  "changes": {
+    "original": 0,
+    "tinted": 13285
+  },
+  "inputs": {
+    "Daqianlu.csproj": "67a4bf307a937d51f0c455a908f4f7fcd6431f8e6a656ca784858b9225b86ff3",
+    "NuGet.Config": "436b8a94c93734dccf61081acf7e995152f671c6d016d4d501a54fd9979e70ad",
+    "Main.tscn": "ca21f050361b39e798ae41bc94a41e453ce69609f551c6db0e5af8b3aa7a274a",
+    "project.godot": "40f054aa297350e505f778c16c475c69910d3ff89ebf4206c1283e2e1ec3b8d9",
+    "src/Atlas.cs": "9bf52348a38beaab051179e80b93d3fa58d1939b4dc2e8bd6fa66342732062b9",
+    "src/BailuMotion.cs": "63f74364fa843ee261a9d2270781363baca1d6aa3c7b6ebe871a0fb9aeb83f12",
+    "src/Crowd.cs": "9d6e29a8e755e47828260b175dc5dad25b16e94f7c3243165fb43191df33332d",
+    "src/CrowdChecks.cs": "05f7c420716b6192b7b9176965d49ede5e8086a86a61b5dac7c5fe65a9aa6c19",
+    "src/CrowdControls.cs": "72ea4d749922e7538bfca53eaebbbf0623de75881b7d120c45ea2cddf362d969",
+    "src/CrowdModel.cs": "b8ade7e10f53390abb42254cedf173463d315c6f4649193a7d5a13a573b68dde",
+    "src/Daylight.cs": "4c5e851f1c5db1d8dfcb70784f6adada2612c7e538e907c77a01d8a1c98fc234",
+    "src/Hud.cs": "4c995f67a09f82e9039c1687df0e0f6bc4ac9e8766540999f0072852563a755e",
+    "src/HumanLook.cs": "00398ece7fe33b9aab448aec560aa2a7b00b8ea1a4c49d507349ed6577b73e98",
+    "src/HumanRig.cs": "ea3fb4f25fa94e22d39bb924dbbc340813d6c2852f368f7e44a6884f00857a98",
+    "src/Main.cs": "6fbf378e790c6ffbec3b5aedb0a403c87ad85a6997e88caa32e0165b4f2c9539",
+    "src/MapView.cs": "140ee2c89e089f7c80267ee28ce657c5689504a56a0c885f875aaaf2bb45a87b",
+    "src/Pigment.cs": "9dd0429205adb5047ec4ceebec22f00a4ac9fae58c26e98c7162ee1749600918",
+    "src/Realtime.cs": "fdcac6784e5cdc124dc034ad3660f4aaa228ec55a7bec6a1d70b050209560b32",
+    "src/RealtimeCapture.cs": "7ba820de9cb05e39079155c307974f3e6bb54dc0594d5a5d937e7fe939481eea",
+    "src/Region.cs": "145e75fccd6072d1014b44879517772e3d21f4569623e2050baf40b5ccc76646",
+    "src/Schedule.cs": "140ba8066fc03569d76651c2de59fe07eef48185b6a0256b4ed534333086cfd4",
+    "src/Tint.cs": "8211e2bb33eaa6c64a251e1679965d576321b16568d06b88d1f7df530bbf8811",
+    "src/TintChecks.cs": "d6a469257a10c311f22c1bac9460d4e38e9257969fa328ac4eea74f3f03c31a3",
+    "src/TownView.cs": "e631dcb39ab722cb7e4b0635428a0fed0ba21c6df2f44662065f5dca8cc63422",
+    "src/Wardrobe.cs": "52483d4d6ad65ab3be8e80f51795e3ea02dba1fca219aaa935f90123fdbcf2db",
+    "src/WeaponStudy.cs": "7a77b243704c4a091955c8b4a9580f3188dff209a2caae102dccd5d8cb6fde92",
+    "src/World.cs": "304b5a4c1f46fedd65f8dec2f8e68f7b705532a8e25b65006dab6b2027c9de29",
+    "tests/unit/RealtimeTests.cs": "9fd410b503206d35b194507f004554d1912943d870122ed6c30cb533c33d7fa6",
+    "tests/unit/SimulationTests.cs": "388d8b3f1e1b637ec38fb7691f1e9e57dfa73e758023b17f7be66b92936a3fbe",
+    "tests/unit/WeaponTests.cs": "7aeae5057b66715ae72b483abfedc472709db1ecfa03ae2a60c711d1fb454d5f",
+    "assets/HumanCrowd/Human.glb": "36c6d0f676d34e8db12eab7eb551d9f2f5ec56ffb9445b499ebe884e8b4f2228",
+    "assets/HumanCrowd/masks.json": "a4b5467dfd02a4144ee5b8be8f11ffb3e66348c8779ca17d2df42b346fb906d7",
+    "assets/HumanCrowd/receipt.json": "008af48298ec48388b50e104791ba23a5b28a2a2edd6e21f03deb3a41f1c61f3"
+  }
+}

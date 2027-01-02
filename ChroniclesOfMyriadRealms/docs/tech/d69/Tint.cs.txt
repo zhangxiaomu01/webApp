@@ -1,0 +1,111 @@
+using Godot;
+using System;
+using System.Collections.Generic;
+using static World;
+
+public partial class Main
+{
+    const string TintTitle="大千录  ·  白芦津试色";
+    static readonly CrowdLook HeroLook=new(-1,false,1,1,1,1);
+    bool originalTint, tintPanel;
+    readonly Dictionary<(int Seed,int Person),(int Hair,int Skin)> customTint=new();
+    readonly Dictionary<int,(int Hair,int Skin)> dailyTint=new();
+    CrowdCatalog? tintedCatalog;
+    CrowdLook TintSubject=>crowdSlot<0?HeroLook:LookAtSlot(crowdSlot);
+    (int,int) TintKey(CrowdLook who)=>(who.Person<0?0:crowdSeed,who.Person);
+
+    // Only break ties within a stable cohort. Never use the order of visibility
+    // or the active slot to choose a person's colours.
+    (int Hair,int Skin) GeneratedTint(CrowdLook who)
+    {
+        if(who.Person<0)return (0,0);
+        if(tintedCatalog!=catalog){dailyTint.Clear();tintedCatalog=catalog;}
+        if(dailyTint.TryGetValue(who.Person,out var colour))return colour;
+        int seed=crowdSeed^(w.Seed*113);
+        var seen=new Dictionary<(int,int),int>();
+        int first=who.Person/Local*Local;
+        for(int id=first;id<first+Local;id++)
+        {
+            var look=catalog.For(id);
+            int h=Hash(seed,id,6931)%13;
+            int hair=h switch { <3=>0, <6=>1, <9=>2, <11=>3, 11=>4, _=>5};
+            var key=(look.Hair,look.Robe);
+            seen.TryGetValue(key,out int used);
+            // For identical silhouettes, alternate between dark and light
+            // when possible, without manufacturing extra white-haired people.
+            if(used>0 && used<16 && hair<4)hair=4;
+            else if(used>=16 && hair>=4)hair=Hash(seed,id,6933)%4;
+            for(int j=0;j<5 && (used&(1<<hair))!=0;j++)hair=(hair+1)%5;
+            seen[key]=used|(1<<hair);
+            dailyTint[id]=(hair,Hash(seed,id,6932)%5);
+        }
+        return dailyTint[who.Person];
+    }
+    (int Hair,int Skin) ChosenTint(CrowdLook who)=>customTint.TryGetValue(TintKey(who),out var tone)?tone:GeneratedTint(who);
+    internal (int Hair,int Skin) CurrentTint(CrowdLook who)=>originalTint?(0,0):ChosenTint(who);
+    bool ApplyTint(HumanRig subject,CrowdLook who)
+    {
+        var t=CurrentTint(who);
+        return subject.Tint(t.Hair,t.Skin);
+    }
+    void ChooseTint(int hair,int skin)
+    {
+        originalTint=false;
+        customTint[TintKey(TintSubject)]=(hair,skin);
+    }
+    void ResetTint(){originalTint=false;customTint.Remove(TintKey(TintSubject));}
+    void CompareTint()=>originalTint=!originalTint;
+    bool HandleTint(Key k)
+    {
+        if(k==Key.O){CompareTint();return true;}
+        if(lineup)return false;
+        if(k==Key.C){tintPanel=!tintPanel;hideUi=false;return true;}
+        if(k==Key.Escape&&tintPanel&&!hideUi){tintPanel=false;return true;}
+        if(k==Key.U){ResetTint();return true;}
+        if(k!=Key.H&&k!=Key.K)return false;
+        var t=ChosenTint(TintSubject);
+        ChooseTint(k==Key.H?(t.Hair+1)%6:t.Hair,k==Key.K?(t.Skin+1)%5:t.Skin);
+        return true;
+    }
+    void DrawTintBar()
+    {
+        Box(0,781,1440,59,Panel);
+        Button(originalTint?"返回试色   O":"全镇原色   O",20,793,132,CompareTint,originalTint,35);
+        if(lineup){
+            Text("同镇居民按发式排列    ·    点击任一人回到街上跟随并试色    ·    合影期间时辰冻结",260,816,17,Paper);
+            return;
+        }
+        Button(tintPanel?"收起色盘   C":"发肤试色   C",166,793,129,()=>tintPanel=!tintPanel,tintPanel,35);
+        Text("点击居民近看    Tab 换人    右键回主角    Z / 滚轮 缩放    WASD 移动    Shift 跑    T 时辰    V 佩剑    1–4 选式    空格 出剑",318,816,16,Paper);
+        if(!tintPanel)return;
+        var who=TintSubject;
+        var tone=ChosenTint(who);
+        string name=crowdSlot<0?"主角":w.People[w.Locals[crowdSlot].Person].Name;
+        Pad(1040,100,376,379);
+        Text("发 肤 试 色",1063,141,21,Gold,-1,true);
+        Text(name,1298,141,20,Paper);
+        Text("发色    H",1064,186,16,Jade);
+        Text("肤色    K",1064,292,16,Jade);
+        void Row(TintBook.Tone[] list,int current,int y,bool hair)
+        {
+            int width=336/list.Length;
+            for(int i=0;i<list.Length;i++)
+            {
+                int x=1062+i*width, j=i;
+                var area=new Rect2(x,y,width-7,61);
+                bool active=i==current;
+                DrawRect(area,active?new Color("354a46"):new Color("203033"));
+                DrawRect(area,active?Gold:area.HasPoint(GetLocalMousePosition())?Jade:Line,false);
+                Box(x+7,y+6,width-21,24,new Color(list[i].Swatch));
+                Text(list[i].Name,x+(width-37)/2,y+51,15,active?Gold:Paper);
+                buttons.Add((area,()=>ChooseTint(hair?j:tone.Hair,hair?tone.Skin:j)));
+            }
+        }
+        Row(TintBook.Hair,tone.Hair,199,true);
+        Row(TintBook.Skin,tone.Skin,305,false);
+        Button("发肤设为原色",1063,388,157,()=>ChooseTint(0,0),false,33);
+        Button(crowdSlot<0?"主角复原   U":"恢复随机   U",1230,388,160,ResetTint,false,33);
+        Text(originalTint?"正在对照全镇原色，点色块恢复试色。":
+            crowdSlot<0?"仅当前试玩生效，点击居民可单独调色。":"仅当前种子生效，返回上一套可找回。",1064,451,15,originalTint?Gold:Dim);
+    }
+}

@@ -1,0 +1,312 @@
+{
+ "rectangles_xywh": {
+  "bun": [
+   700,
+   210,
+   40,
+   15
+  ],
+  "cheek": [
+   713,
+   301,
+   14,
+   8
+  ],
+  "brow": [
+   704,
+   288,
+   4,
+   1
+  ],
+  "pupil": [
+   706,
+   296,
+   4,
+   4
+  ],
+  "jade": [
+   718,
+   236,
+   4,
+   4
+  ],
+  "wrist": [
+   720,
+   365,
+   3,
+   4
+  ],
+  "sleeve": [
+   686,
+   348,
+   19,
+   15
+  ],
+  "collar": [
+   714,
+   323,
+   12,
+   11
+  ],
+  "belt": [
+   698,
+   380,
+   40,
+   14
+  ]
+ },
+ "frames": [
+  {
+   "file": "tint-2.png",
+   "sha256": "280142e99987919ac918727349f48bb9e73d4a94833454a338f9fa806e619bd3",
+   "regions": {
+    "bun": {
+     "median": "#453538",
+     "maxChange": 0
+    },
+    "cheek": {
+     "median": "#F3CCA5",
+     "maxChange": 0
+    },
+    "brow": {
+     "median": "#3D2623",
+     "maxChange": 0
+    },
+    "pupil": {
+     "median": "#160A12",
+     "maxChange": 0
+    },
+    "jade": {
+     "median": "#3B7667",
+     "maxChange": 0
+    },
+    "wrist": {
+     "median": "#D9AD89",
+     "maxChange": 0
+    },
+    "sleeve": {
+     "median": "#D3C6B9",
+     "maxChange": 0
+    },
+    "collar": {
+     "median": "#CCBCAA",
+     "maxChange": 0
+    },
+    "belt": {
+     "median": "#A28A7E",
+     "maxChange": 0
+    }
+   }
+  },
+  {
+   "file": "tint-3.png",
+   "sha256": "291cfbd115cf9baae9df7c263fd1b25bcc718a25c9e0e53656e30a32928e8921",
+   "regions": {
+    "bun": {
+     "median": "#A7A6A8",
+     "maxChange": 123
+    },
+    "cheek": {
+     "median": "#8E6A55",
+     "maxChange": 108
+    },
+    "brow": {
+     "median": "#684645",
+     "maxChange": 43
+    },
+    "pupil": {
+     "median": "#160A12",
+     "maxChange": 0
+    },
+    "jade": {
+     "median": "#3B7667",
+     "maxChange": 0
+    },
+    "wrist": {
+     "median": "#815C48",
+     "maxChange": 91
+    },
+    "sleeve": {
+     "median": "#D3C6B9",
+     "maxChange": 0
+    },
+    "collar": {
+     "median": "#CCBCAA",
+     "maxChange": 0
+    },
+    "belt": {
+     "median": "#A28A7E",
+     "maxChange": 0
+    }
+   }
+  },
+  {
+   "file": "tint-4.png",
+   "sha256": "715e93ec8f2d7b46544ba8c65b92baf95cc22160794da494a2b1a8f04de24b86",
+   "regions": {
+    "bun": {
+     "median": "#302932",
+     "maxChange": 39
+    },
+    "cheek": {
+     "median": "#F4D7B7",
+     "maxChange": 20
+    },
+    "brow": {
+     "median": "#2B1E20",
+     "maxChange": 19
+    },
+    "pupil": {
+     "median": "#160A12",
+     "maxChange": 0
+    },
+    "jade": {
+     "median": "#3B7667",
+     "maxChange": 0
+    },
+    "wrist": {
+     "median": "#DBB798",
+     "maxChange": 17
+    },
+    "sleeve": {
+     "median": "#D3C6B9",
+     "maxChange": 0
+    },
+    "collar": {
+     "median": "#CCBCAA",
+     "maxChange": 0
+    },
+    "belt": {
+     "median": "#A28A7E",
+     "maxChange": 0
+    }
+   }
+  },
+  {
+   "file": "tint-5.png",
+   "sha256": "00ec3526668e10b88f602ba49c462fb01ff80d71056e45d6527c88dc05ddc92e",
+   "regions": {
+    "bun": {
+     "median": "#573936",
+     "maxChange": 36
+    },
+    "cheek": {
+     "median": "#DCAD86",
+     "maxChange": 33
+    },
+    "brow": {
+     "median": "#4B271F",
+     "maxChange": 14
+    },
+    "pupil": {
+     "median": "#160A12",
+     "maxChange": 0
+    },
+    "jade": {
+     "median": "#3B7667",
+     "maxChange": 0
+    },
+    "wrist": {
+     "median": "#C3906D",
+     "maxChange": 30
+    },
+    "sleeve": {
+     "median": "#D3C6B9",
+     "maxChange": 0
+    },
+    "collar": {
+     "median": "#CCBCAA",
+     "maxChange": 0
+    },
+    "belt": {
+     "median": "#A28A7E",
+     "maxChange": 0
+    }
+   }
+  },
+  {
+   "file": "tint-6.png",
+   "sha256": "8eb2e51ea2750122e00398a7cb787befde18079e2e0b7f7052cb10218c88ca9d",
+   "regions": {
+    "bun": {
+     "median": "#502E33",
+     "maxChange": 20
+    },
+    "cheek": {
+     "median": "#B68B69",
+     "maxChange": 68
+    },
+    "brow": {
+     "median": "#441E1D",
+     "maxChange": 13
+    },
+    "pupil": {
+     "median": "#160A12",
+     "maxChange": 0
+    },
+    "jade": {
+     "median": "#3B7667",
+     "maxChange": 0
+    },
+    "wrist": {
+     "median": "#A17556",
+     "maxChange": 60
+    },
+    "sleeve": {
+     "median": "#D3C6B9",
+     "maxChange": 0
+    },
+    "collar": {
+     "median": "#CCBCAA",
+     "maxChange": 0
+    },
+    "belt": {
+     "median": "#A28A7E",
+     "maxChange": 0
+    }
+   }
+  },
+  {
+   "file": "tint-7.png",
+   "sha256": "14ab0dc38c53222e573be71d821c847e702cdfffa80f1c0ea21944d72ed08a96",
+   "regions": {
+    "bun": {
+     "median": "#61545B",
+     "maxChange": 58
+    },
+    "cheek": {
+     "median": "#F3CCA5",
+     "maxChange": 0
+    },
+    "brow": {
+     "median": "#493330",
+     "maxChange": 14
+    },
+    "pupil": {
+     "median": "#160A12",
+     "maxChange": 0
+    },
+    "jade": {
+     "median": "#3B7667",
+     "maxChange": 0
+    },
+    "wrist": {
+     "median": "#D9AD89",
+     "maxChange": 0
+    },
+    "sleeve": {
+     "median": "#D3C6B9",
+     "maxChange": 0
+    },
+    "collar": {
+     "median": "#CCBCAA",
+     "maxChange": 0
+    },
+    "belt": {
+     "median": "#A28A7E",
+     "maxChange": 0
+    }
+   }
+  }
+ ]
+}

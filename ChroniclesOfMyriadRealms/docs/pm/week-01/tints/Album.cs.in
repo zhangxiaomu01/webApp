@@ -1,0 +1,46 @@
+using Godot;
+using System;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+
+public partial class Main {
+    int pmTick;
+    readonly string pmDir=ProjectSettings.GlobalizePath("res://photo");
+    CrowdLook[] pmModels=[];
+    void Album(){
+        if (motionError!="")throw new InvalidOperationException(motionError);
+        int tick=pmTick++;
+        const int hold=5;
+        if(tick<4)return;
+        if(tick==4){
+            NewLooks(1702);
+            pmModels=[new CrowdLook(-1,false,1,1,1,1),LookAtSlot(19),LookAtSlot(47)];
+            var pair=pmModels.Skip(1).Select(p=>{
+                var c=CurrentTint(p);
+                return new {name=w.People[p.Person].Name,p.Person,p.Code,c.Hair,c.Skin};
+            }).ToArray();
+            System.IO.File.WriteAllText(Path.Combine(pmDir,"pair.json"),JsonSerializer.Serialize(pair));
+        }
+        int i=(tick-4)/hold;
+        int who=i/60, h=i/10%6,s=i/2%5,back=i%2;
+        if((tick-4)%hold==0){
+            Outfit(rig,pmModels[who]);
+            rig.Tint(h,s);
+            rig.Target.Size=new Vector2I(1024,1024);
+            rig.Light(0,0,0,0,Vector2.Zero);
+            rig.ResetSwing();
+            rig.Pose(back==0?0:4,0,0,false,false,0);
+            rig.Target.RenderTargetUpdateMode=SubViewport.UpdateMode.Always;
+        }
+        if((tick-4)%hold==hold-1){
+            using var frame=rig.Texture.GetImage();
+            var cut=new Rect2I(372,110,280,462);
+            if(!cut.Encloses(frame.GetUsedRect()))throw new IOException("clipped figure");
+            using var figure=frame.GetRegion(cut);
+            if(figure.SavePng(Path.Combine(pmDir,$"{who}-{h}-{s}-{back}.png"))!=Error.Ok)throw new IOException("capture failed");
+            if(i==179){GD.Print("D69 Album complete 180");GetTree().Quit();return;}
+        }
+        QueueRedraw();
+    }
+}

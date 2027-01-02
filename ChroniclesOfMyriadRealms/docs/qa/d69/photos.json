@@ -1,0 +1,112 @@
+{
+ "pairs": [
+  {
+   "person": 0,
+   "back": 0,
+   "minHair": [
+    512,
+    0,
+    3
+   ],
+   "minSkin": [
+    2092,
+    0,
+    1
+   ],
+   "exact": 30
+  },
+  {
+   "person": 0,
+   "back": 1,
+   "minHair": [
+    1191,
+    0,
+    3
+   ],
+   "minSkin": [
+    0,
+    0,
+    1
+   ],
+   "exact": 26
+  },
+  {
+   "person": 1,
+   "back": 0,
+   "minHair": [
+    192,
+    0,
+    3
+   ],
+   "minSkin": [
+    4402,
+    0,
+    1
+   ],
+   "exact": 30
+  },
+  {
+   "person": 1,
+   "back": 1,
+   "minHair": [
+    106,
+    0,
+    3
+   ],
+   "minSkin": [
+    1074,
+    0,
+    1
+   ],
+   "exact": 30
+  },
+  {
+   "person": 2,
+   "back": 0,
+   "minHair": [
+    192,
+    0,
+    3
+   ],
+   "minSkin": [
+    4446,
+    0,
+    1
+   ],
+   "exact": 30
+  },
+  {
+   "person": 2,
+   "back": 1,
+   "minHair": [
+    106,
+    0,
+    3
+   ],
+   "minSkin": [
+    1074,
+    0,
+    1
+   ],
+   "exact": 30
+  }
+ ],
+ "back": {
+  "original": {
+   "over12": 0,
+   "exact": 10
+  },
+  "auto": {
+   "over12": 13285,
+   "exact": 13507
+  },
+  "hairOnly": {
+   "over12": 11907,
+   "exact": 12087
+  },
+  "skinOnly": {
+   "over12": 1378,
+   "exact": 1430
+  }
+ }
+}

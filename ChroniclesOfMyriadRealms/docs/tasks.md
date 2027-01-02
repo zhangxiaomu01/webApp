@@ -1,5 +1,7 @@
 # 《大千录》任务板
 
+**D69 第二轮试色已获制作人认可，按 [D70](pm/week-01/minutes.md#d70) 归档**　[独立 QA](qa/d69/README.md) ·　[独立试玩](tech/d69/Play-Tint.cmd) · [正背面对照](pm/week-01/tints/Review.html) · [会议记录](pm/week-01/minutes.md#d69)。主角和居民各有六档发色、五档肤色。已复拍 180 张图，并核对原色还原。个人选色仅在本次试玩中生效。
+
 **D67 白芦津居民外观已获认可，按 [D68](pm/week-01/minutes.md#d68) 归档**　[会议记录](pm/week-01/minutes.md#d67) · [独立试玩](tech/d67/Play-Crowd.cmd) · [名册](pm/week-01/crowd/Review.html) · [实录](pm/week-01/crowd/Street.mp4) · [发式](art/d67/README.md) · [独立 QA](qa/d67/r1/final/README.md)。本镇 64 名居民使用 13 脸、4 组眉眼、20 发与 10 套衣装。已复验换种还原、日程、步态和桥栏遮挡。
 
 **D65 十三种人族脸型已获制作人认可**　[D66 确认记录](pm/week-01/minutes.md#d66) · [近景与实拍](pm/week-01/faces/Review.html) · [独立试玩](tech/d65/Play-Faces.cmd) · [Blender 面板](tech/d65/Open-D65.cmd) · [独立 QA](qa/d65/README.md)。女七男六沿用 R4 轮廓，R5 加入可选头像检查窗。正式试玩与原母版保持不变。

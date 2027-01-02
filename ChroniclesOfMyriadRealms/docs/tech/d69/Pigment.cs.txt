@@ -1,0 +1,81 @@
+using Godot;
+using System;
+using System.Buffers.Binary;
+using System.IO;
+using System.Security.Cryptography;
+using System.Text.Json;
+
+internal sealed partial class HumanRig
+{
+    // A sidecar comes from the Blender material labels, before Godot can remap
+    // split vertices. Only the temporary import buffer is changed.
+    internal static byte[] PigmentBytes(string path)
+    {
+        byte[] raw=File.ReadAllBytes(path);
+        using var labels=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(path)!,"masks.json")));
+        var root=labels.RootElement;
+        if(Convert.ToHexString(SHA256.HashData(raw))!=root.GetProperty("sha256").GetString())
+            throw new InvalidDataException("人群模型与色区清单不匹配，请使用同版资源。");
+        int size=BinaryPrimitives.ReadInt32LittleEndian(raw.AsSpan(12));
+        using var gltf=JsonDocument.Parse(raw.AsMemory(20,size));
+        var doc=gltf.RootElement;
+        var masks=root.GetProperty("masks");
+        int[] counts=new int[5];
+        foreach(var mesh in doc.GetProperty("meshes").EnumerateArray())
+        {
+            string key=mesh.GetProperty("name").GetString()!;
+            if(key.StartsWith("D67_"))key=key[4..];
+            byte[] codes=masks.GetProperty(key).GetBytesFromBase64();
+            var primitives=mesh.GetProperty("primitives");
+            int id=primitives[0].GetProperty("attributes").GetProperty("COLOR_0").GetInt32();
+            var attr=doc.GetProperty("accessors")[id];
+            var view=doc.GetProperty("bufferViews")[attr.GetProperty("bufferView").GetInt32()];
+            if(primitives.GetArrayLength()!=1 || attr.GetProperty("type").GetString()!="VEC4" ||
+               attr.GetProperty("componentType").GetInt32()!=5123 || !attr.GetProperty("normalized").GetBoolean() ||
+               attr.GetProperty("count").GetInt32()!=codes.Length || view.GetProperty("byteLength").GetInt32()!=codes.Length*8)
+                throw new InvalidDataException("色区格式不匹配 "+key);
+            int start=28+size+view.GetProperty("byteOffset").GetInt32();
+            for(int i=0;i<codes.Length;i++)
+            {
+                var alpha=raw.AsSpan(start+i*8+6,2);
+                if(codes[i]>4 || BinaryPrimitives.ReadUInt16LittleEndian(alpha)!=65535)
+                    throw new InvalidDataException("色区编码异常 "+key);
+                BinaryPrimitives.WriteUInt16LittleEndian(alpha,(ushort)(65535-codes[i]*12000));
+                counts[codes[i]]++;
+            }
+        }
+        GD.Print("Tint vertices [keep/skin/hair/eye/brow]: "+string.Join("/",counts));
+        return raw;
+    }
+
+    public int HairTone {get;private set;}=-1;
+    public int SkinTone {get;private set;}=-1;
+    public bool Tint(int hair,int skin)
+    {
+        if(hair==HairTone && skin==SkinTone)return false;
+        var h=TintBook.Hair[hair].Gain; var s=TintBook.Skin[skin].Gain;
+        Vector3 b=hair switch {4=>new(1.45f,1.9f,2.1f),5=>new(2.35f,3.20f,3.70f),_=>h};
+        foreach(var ink in inks)
+        {
+            ink.SetShaderParameter("hair_tint",h);
+            ink.SetShaderParameter("skin_tint",s);
+            ink.SetShaderParameter("brow_tint",b);
+        }
+        Target.SetMeta("hair_tint",HairTone=hair);
+        Target.SetMeta("skin_tint",SkinTone=skin);
+        return true;
+    }
+}
+
+internal static class TintBook
+{
+    internal record struct Tone(string Name,string Swatch,Vector3 Gain);
+    internal static readonly Tone[] Hair=[
+        new("原发","493739",Vector3.One),new("青墨","253646",new(.38f,.70f,1.15f)),
+        new("栗棕","734933",new(1.70f,1.15f,.85f)),new("绛褐","63313b",new(1.45f,.70f,.84f)),
+        new("烟灰","787681",new(1.95f,2.7f,2.95f)),new("霜白","c1c3c6",new(7.7f,11f,11.2f))];
+    internal static readonly Tone[] Skin=[
+        new("原肤","efc9a5",Vector3.One),new("凝雪","ffe1cc",new(1f,1.105f,1.24f)),
+        new("麦色","d3ae86",new(.85f,.73f,.64f)),new("赭铜","bf8d65",new(.62f,.49f,.39f)),
+        new("茶褐","90634e",new(.425f,.31f,.28f))];
+}

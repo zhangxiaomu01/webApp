@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白芦津 · 发色与肤色</title>
+<link rel="stylesheet" href="review.css">
+<main>
+<header><span class="seal">大千<br>录</span><div><h1>白芦津 · 试色</h1><p>同一机位与日光下的 Godot 实拍　／　六种发色 · 五种肤色</p></div><a href="#twins">比较背影 ↓</a></header>
+<section class="body">
+<article>
+ <div id="figures">
+ <div><img id="before" alt="原版人物"><b>原色</b></div>
+ <div><img id="after" alt="试色人物"><b id="chosen"></b></div>
+ </div>
+ <div class="row foot"><div id="pose"></div><button id="reset">恢复原色</button></div>
+</article>
+<aside>
+ <h2>试色人物</h2><div id="models"></div>
+ <h2>发色</h2><div id="hair" class="swatches"></div>
+ <h2>肤色</h2><div id="skin" class="swatches"></div>
+ <p>左侧保留原色，右侧显示所选搭配。选另一位人物时保留当前颜色，方便对照。网页选择不会写入游戏。</p>
+</aside>
+</section>
+<section id="twins">
+ <div class="row"><div><h2>穿同款衣服、梳同款发式，还能认出背影吗？</h2><p>顾棠松与白如风　·　节束长尾 H12　／　渡川 W10　／　外观种子 1702</p></div><div id="turn"></div></div>
+ <div class="pairs"><article><h3>两人均为原色</h3><div id="oldpair"></div></article><article><h3>居民自动配色</h3><div id="newpair"></div></article></div>
+</section>
+<footer>大千录　·　白芦津百相　／　原版 <a href="../crowd/Review.html">居民名册</a></footer>
+</main><script src="pair.js"></script><script src="review.js"></script>
+</html>
