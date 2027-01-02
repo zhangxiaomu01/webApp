@@ -1,5 +1,7 @@
 # 《大千录》任务板
 
+**角色工具与发型评估**　[D52](pm/week-01/minutes.md#d52) · [三版比较](pm/week-01/hair-study/Compare.png) · [独立静态样件](pm/week-01/hair-study/Bai.blend)。默认 Blender 配置复渲通过，底模来源与动画制作方案待定。
+
 **人族眉眼与袖手已迭代五轮，待制作人审阅**　[D51](pm/week-01/minutes.md#d51) · [前后对照](pm/week-01/vroid-refine/Review.html) · [袖手局部](pm/week-01/vroid-refine/Wrists.png)。保留 D50 原始 VRM，静态试装已恢复双手，动态绑定未验证。
 
 **双人静帧待制作人审阅**　[D50](pm/week-01/minutes.md#d50) · [白芦津试装](pm/week-01/vroid-study/Review.html) · [双人 Blender 工程](pm/week-01/vroid-study/Daqianlu-VRoid.blend)。美术与 QA 已复核。原始骨架保留，试装尚未蒙皮，动作与换装待验证。
