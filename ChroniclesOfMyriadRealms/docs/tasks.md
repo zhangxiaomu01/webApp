@@ -1,5 +1,7 @@
 # 《大千录》任务板
 
+**D58 人族外观目录方向已确认**　[选型页](pm/week-01/character-options/Review.html) · [完整方案](pm/week-01/character-options/README.md) · [会议纪要](pm/week-01/minutes.md#d58)。后续试制见 D59。
+
 **D57 两项长程任务已交验，待制作人审阅**　[本机试玩](../Play-Realtime.cmd) · [实机审阅页](pm/week-01/realtime/Review.html) · [操作与源工程](pm/week-01/realtime/README.md) · [制作人决定](pm/week-01/minutes.md#d57) · [逐轮记录](pm/week-01/realtime/iterations.md) · [最终质检](qa/d57/r9/README.md)。R9 将实时白衣女修接入 2D 白芦津，同一副 74 骨人族母版支持 36 种搭配、九段动作和三组独立随动。普通游戏及旧版试玩入口保留。
 
 **角色呈现路线评估完成**　[D56](pm/week-01/minutes.md#d56) · [2D 和 3D 实测](pm/week-01/render-study/README.md)。D57 已验证白芦津单名主角的光照、遮挡与换装，见[实景性能对照](tech/realtime-r8.md)。多名实时人物与其他配置待验证。
