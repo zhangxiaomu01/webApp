@@ -58,6 +58,8 @@
 | <a id="d52"></a>[D52](pm/week-01/minutes.md#d52) | 制作人要求评估 VRoid 的必要性，参考《无径之林》看发型和衣装密度。[三版对照](pm/week-01/hair-study/README.md)仅供讨论，尚未变更工具路线。 |
 | <a id="d53"></a>[D53](pm/week-01/minutes.md#d53) | 制作人指定 B 发型、C 局部衣饰，先用纯 Blender 试制人族模板。以白衣女修验证一副骨架、两身衣服、行走与单手剑四式。[双衣动作预览](pm/week-01/human-motion/Review.html)待审。 |
 | <a id="d54"></a>[D54](pm/week-01/minutes.md#d54) | 制作人要求在白芦津正常镜头、人物大小下检查多方向行走与出剑。[实机对照](pm/week-01/bailu-motion/Review.html)单独试用，保留 D12 画风和原版主角。 |
+| <a id="d55"></a>[D55](pm/week-01/minutes.md#d55) | 制作人要求暂缓场景改造，先拟定角色细节、光影、发衣随动与部件复用方案，补看近景。[近景对照](pm/week-01/character-plan/Review.html) · [待审提案](pm/week-01/character-plan/README.md) |
+| <a id="d56"></a>[D56](pm/week-01/minutes.md#d56) | 制作人要求评估图集瓶颈与实时 3D 的光影收益。[独立测试](pm/week-01/render-study/README.md)已完成，暂未决定切换渲染路线。 |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 

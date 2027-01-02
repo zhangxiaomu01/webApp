@@ -1,5 +1,9 @@
 # 《大千录》任务板
 
+**角色呈现路线评估完成**　[D56](pm/week-01/minutes.md#d56) · [2D 和 3D 实测](pm/week-01/render-study/README.md)。D57 已验证白芦津单名主角的光照、遮挡与换装，见[实景性能对照](tech/realtime-r8.md)。多名实时人物与其他配置待验证。
+
+**角色近景诊断和复用提案已进入试制**　[D55](pm/week-01/minutes.md#d55) · [早期近景对照](pm/week-01/character-plan/Review.html) · [角色方案](pm/week-01/character-plan/README.md)。材质、跑停、发衣绑定与昼夜受光的实机结果见 D57。
+
 **白芦津八向实景待制作人审阅**　[D54](pm/week-01/minutes.md#d54) · [录像和定稿对照](pm/week-01/bailu-motion/Review.html) · [试玩](../Play-BailuMotion.cmd) · [键位与复测](pm/week-01/bailu-motion/README.md)。主程序接入独立演示模式，QA 复核八方向和四剑式。正南、正北刺击遮挡和白衣明暗层次待审。
 
 **人族动作模板初版待制作人审阅**　[D53](pm/week-01/minutes.md#d53) · [同招换装](pm/week-01/human-motion/Review.html) · [Blender 工程](pm/week-01/human-motion/Daqianlu-Human.blend) · [操作与复测](pm/week-01/human-motion/README.md)。PM 已用一副骨架完成两套衣装的行走和单手剑四式。美术复核握持关键帧，QA 回读两套各 491 帧总览。跨体型迁移、拔收剑过渡和游戏集成尚未验证。

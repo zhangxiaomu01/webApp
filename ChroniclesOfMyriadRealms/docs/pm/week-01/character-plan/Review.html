@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大千录 · 白芦津近景诊断</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#132221;color:#f5ebd8;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:1480px;margin:auto;padding:16px 20px}header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}header{justify-content:space-between;border-bottom:1px solid #45544b;padding-bottom:12px}
+h1{font:600 27px "STKaiti","KaiTi",serif;margin:0;letter-spacing:.07em}h2{font-size:19px;margin:12px 0 4px}
+small,p{font-size:14px;color:#c0d0c5}p{margin:6px 0 12px}
+button,a,select{font:inherit;color:inherit;background:#223633;border:1px solid #4c6058;border-radius:5px;padding:6px 12px;cursor:pointer;text-decoration:none}
+button:hover,button.on,a:hover{background:#ebcd96;color:#222f28;border-color:#ebcd96}
+#comparison{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#132221;width:min(100%,990px);margin:auto;padding:6px 0}
+figure{margin:0;background:#233632}figcaption{padding:10px 5px;text-align:center;color:#efd19f;font-weight:bold}
+.crop{height:254px;background-position:center 40%;background-repeat:no-repeat;background-size:1440px 840px}
+section{margin:15px auto;max-width:1160px}nav{justify-content:center;margin-top:12px}
+#stage{display:grid;place-items:center;margin:10px 0}#stage>*{display:block;max-width:100%;max-height:76vh;object-fit:contain}#stage [hidden]{display:none}
+b{color:#e4c795}.row{justify-content:center}.row button{font-size:14px}#details{max-width:990px;margin:auto}
+@media(max-width:620px){main{padding:12px 6px}figcaption{font-size:12px}button,a,select{font-size:13px;padding:5px 7px}.crop{height:224px}}
+</style>
+<main><header><h1>大千录 · 白芦津近景</h1><small>桥西 / Godot 2.45 倍　·　同一地点、时间和脚圈</small><a href="Close.mp4">完整录像 ↗</a></header>
+<section id="details"><h2>分辨率能解决多少问题？</h2>
+<p>下方按截图原始像素显示。中、右两张使用同一模型和姿势，右侧直接读取打包前的渲染帧，人物在场景里的大小保持不变。</p>
+<div id="comparison">
+<figure><div class="crop" style="background-image:url(Original.png)"></div><figcaption>原版主角</figcaption></figure>
+<figure><div class="crop" style="background-image:url(Current.png)"></div><figcaption>当前试玩版</figcaption></figure>
+<figure><div class="crop" style="background-image:url(Density.png)"></div><figcaption>同模型 · 双倍采样</figcaption></figure>
+</div>
+<p><b>先看中间和右边。</b> 发簪、眼睛、绣枝变清楚了。再对比左边，头发的分束亮面、交领的叠压阴影、袖底和鞋面的明暗仍有差距。原主角的手臂也收得更近。双倍采样仅用于这一张正面静帧。</p>
+</section>
+<section><nav id="tabs"><button class="on">近景录像</button><button>当前试玩版</button><button>原版主角</button><button>双倍采样</button><button>定稿近景</button><button>默认镜头</button></nav>
+<div id="stage"><video muted autoplay playsinline controls loop preload="auto" src="Close.mp4"></video>
+<img hidden src="Current.png" alt="近景实机"><img hidden src="Original.png" alt="旧主角"><img hidden src="Density.png" alt="双倍采样"><img hidden src="../figures/bailu-alchemy.png" alt="丹房定稿"><video hidden muted playsinline controls loop preload="metadata" src="../bailu-motion/Bailu.mp4"></video></div>
+<div class="row" id="buttons"><select id="speed" aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select></div>
+<p>两段录像都使用当前试玩版图集，镜头切换时保留播放位置。行走和持剑之间仍直接切换。观察背面发尾何时跟上转身、前摆能否露出鞋尖、出剑时袖缘和手腕是否分明。</p>
+</section></main>
+<script>
+const stage=document.getElementById('stage'), tabs=document.getElementById('tabs'), speed=document.getElementById('speed')
+let current=0, last=0
+function select(i,t){
+ const from=stage.children[current],to=stage.children[i]
+ if(from.tagName==='VIDEO'){last=from.currentTime;from.pause()}
+ Array.from(stage.children).forEach((el,j)=>{el.hidden=i!==j;tabs.children[j].classList.toggle('on',i===j)})
+ current=i
+ if(to.tagName==='VIDEO'){to.currentTime=t??last;to.playbackRate=Number(speed.value);to.play().catch(()=>{})}
+}
+Array.from(tabs.children).forEach((button,i)=>button.onclick=()=>select(i))
+speed.onchange=()=>{for(let v of document.querySelectorAll('video'))v.playbackRate=Number(speed.value)}
+const frames=[0,74,147,215,291,365,438,506]
+;['东 · 挥砍','西 · 上挑','南 · 刺击','北 · 横劈','东南 · 挥砍','西北 · 上挑','西南 · 刺击','东北 · 横劈'].forEach((name,i)=>{
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>select(current===5?5:0,frames[i]/30);document.getElementById('buttons').append(b)
+})
+</script></html>
