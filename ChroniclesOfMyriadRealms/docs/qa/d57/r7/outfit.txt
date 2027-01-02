@@ -1,0 +1,268 @@
+assets/HumanRealtime/Human.glb SHA256 2E11E4CCAB1A553857E50004BED5D4CF6C2C121548DB7181A7CFF748DF2D03BB
+.godot/mono/temp/bin/Debug/Daqianlu.dll SHA256 AAD726D119518DD69D064D98384A69FEEC6443A745B3B32AE6E9DB5AAD9C3211
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+
+Human.glb: 74 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobePlum, RobeWhite, Sachet, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+Initial outfit [0, 0, 0, 1, true, true, true]
+Finished 36 combinations while Idle
+Finished 36 combinations while Run
+Disabled hairSwing local deltas in degrees [12.582, 0.0, 0.0]
+Disabled robeSwing local deltas in degrees [0.0, 5.653, 0.0]
+Disabled charmSwing local deltas in degrees [0.0, 0.0, 3.447]
+Finished 36 combinations while Cut
+Panel selected [1, 1, 2, 2, false, true, false]
+Rejected malformed, missing-field, bad part ID, wrong version and oversized data
+Human.glb: 74 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobePlum, RobeWhite, Sachet, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+Checked absent, saved, reset, load and invalid style data, independent movement toggles and v2 save
+PASS D57 outfit complete
+ERROR: FATAL: Condition "csharp_lang && !csharp_lang->script_bindings.is_empty()" is true.
+   at: _instance_binding_free_callback (modules/mono/csharp_script.cpp:1214)
+ERROR: Leaked unsafe reference to object: ():<SystemFont#-9223372008937486854>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<SystemFont#-9223372008887155201>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372008769714690>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372008702605822>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372008635496956>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372008568388090>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372008501279224>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372008434170358>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372008367061492>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372008299952626>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372008232843760>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372008165734894>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372008098626028>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372008031517162>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372007964408296>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372007897299430>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372007830190564>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372007763081698>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372007695972832>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372007628863966>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372007561755100>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372007494646234>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372007427537368>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372007360428502>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372007293319636>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372007226210770>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372007159101904>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372007091993038>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372007024884172>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372006957775306>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372006890666440>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372006823557574>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372006756448708>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372006689339842>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372006622230976>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372006555122110>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372006488013244>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372006420904378>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372006353795512>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372006286686646>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372006219577780>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372006152468914>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372006085360048>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372006018251182>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372005951142316>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372005884033450>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372005816924584>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372005749815718>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372005682706852>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372005615597986>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372005548489120>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372005481380254>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372005414271388>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372005347162522>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372005280053656>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372005212944790>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372005145835924>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372005078727058>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372005011618192>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372004944509326>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372004877400460>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372004810291594>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372004743182728>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372004676073862>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372004608964996>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372004541856130>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372004491524480>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223372004441192830>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ShaderMaterial#-9223371958119296758>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ShaderMaterial#-9223371958102519543>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ShaderMaterial#-9223371958085742328>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ShaderMaterial#-9223371958068965113>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Idle ():<Animation#-9223371958773608171>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Walk ():<Animation#-9223371958706499303>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Cut ():<Animation#-9223371958807162605>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Rise ():<Animation#-9223371958756830954>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Thrust ():<Animation#-9223371958723276520>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Sweep ():<Animation#-9223371958740053737>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Run ():<Animation#-9223371958689722086>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Draw ():<Animation#-9223371958672944869>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Return ():<Animation#-9223371958656167652>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: Human_FaceF ():<ArrayMesh#-9223371958589058784>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371935805599455>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371935738490587>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371935671381719>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371935604272851>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371935537163983>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371935470055151>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371935402946284>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371935335837426>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371935268728564>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371935201621612>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371935134512752>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371935067403891>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371935000295029>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371934933186167>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371934866077305>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371934798968443>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371934731859581>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371934664750719>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371934597641857>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371934530532995>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371934463424133>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371934396315271>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371934329206409>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371934262097547>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371934194988685>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371934127879823>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371934060770961>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371933993662099>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371933926553237>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371933859444375>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371933792335513>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371933725226651>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371933658117789>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371933591008927>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371933523900065>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371933456791203>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371933389682341>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371933322573479>
+   at: finalize (modules/mono/csharp_script.cpp:179)
+ERROR: Leaked unsafe reference to object: ():<ImageTexture#-9223371933255464617>
+   at: finalize (moduFatal error.
+0xC000001D
+   at Godot.NativeInterop.NativeFuncs.godotsharp_internal_refcounted_disposed(IntPtr, IntPtr, Godot.NativeInterop.godot_bool)
+   at Godot.GodotObject.Dispose(Boolean)
+   at Godot.GodotObject.Finalize()
+   at System.GC.RunFinalizers()

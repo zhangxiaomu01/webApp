@@ -1,0 +1,30 @@
+assets/HumanRealtime/Human.glb SHA256 2E11E4CCAB1A553857E50004BED5D4CF6C2C121548DB7181A7CFF748DF2D03BB
+.godot/mono/temp/bin/Debug/Daqianlu.dll SHA256 8E63FFCDBABDB3E87321ED411499571B2CD77A8A568E358A11CAD21403DECFD9
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+
+initial nodes/focus handlers 1 0
+Human.glb: 74 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobePlum, RobeWhite, Sachet, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+unloaded during 7 nodes/orphans/focus handlers 1 0 0
+Human.glb: 74 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobePlum, RobeWhite, Sachet, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+unloaded during 7 nodes/orphans/focus handlers 1 0 0
+Human.glb: 74 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobePlum, RobeWhite, Sachet, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+unloaded during 2 nodes/orphans/focus handlers 1 0 0
+Human.glb: 74 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobePlum, RobeWhite, Sachet, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+unloaded during 2 nodes/orphans/focus handlers 1 0 0
+Human.glb: 74 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobePlum, RobeWhite, Sachet, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+unloaded during 8 nodes/orphans/focus handlers 1 0 0
+Human.glb: 74 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobePlum, RobeWhite, Sachet, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+unloaded during 8 nodes/orphans/focus handlers 1 0 0
+Human.glb: 74 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobePlum, RobeWhite, Sachet, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+unloaded during 0 nodes/orphans/focus handlers 1 0 0
+Human.glb: 74 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobePlum, RobeWhite, Sachet, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+unloaded during 0 nodes/orphans/focus handlers 1 0 0
+PASS D57 unload complete

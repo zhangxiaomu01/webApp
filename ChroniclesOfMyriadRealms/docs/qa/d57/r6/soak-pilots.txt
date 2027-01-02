@@ -1,0 +1,64 @@
+run-20270101-172609-a91297f3 2027-01-01T17:26:09.7601438Z fast requested 88 seconds
+Daqianlu.dll E22A02D74A99F2FB678595B999D1CD7CD6693292483A04E37501AF3F0476D02E
+Human.glb A53F3741843E72D1E9060CA4E792A0F719906A245211BCBC1D244422AE4A7B66
+events=31 frames=5300 wall=2.328s cycles=33 looks=36/36 attacks=32/32
+counts {'appearance': 99, 'attack': 33, 'focus': 8, 'light': 11, 'pause': 33, 'press': 741, 'release': 33, 'run': 11, 'save': 10, 'walk': 22, 'zoom': 17}
+draw/return starts 33 33
+clock=82.100000s max abs drift=0.00000000s
+  objects first=1757.00 min=1757.00 max=2688.00 last=2688.00
+  nodes first=24.00 min=24.00 max=24.00 last=24.00
+  orphans first=0.00 min=0.00 max=0.00 last=0.00
+  native_bytes MiB first=303.61 min=303.61 max=304.93 last=304.85
+  render_bytes MiB first=0.00 min=0.00 max=0.00 last=0.00
+process sample count=2 including startup
+  private_bytes MiB first=11.91 min=11.91 max=371.47 last=371.47
+  working_set_bytes MiB first=62.43 min=62.43 max=417.28 last=417.28
+  cpu_s first=0.03 min=0.03 max=3.22 last=3.22
+  handles first=226.00 min=226.00 max=439.00 last=439.00
+No long-duration trend estimate
+Completed requested interval without detected errors
+run-20270101-172541-18292862 2027-01-01T17:25:42.0098208Z paced requested 9 seconds
+Human.glb A53F3741843E72D1E9060CA4E792A0F719906A245211BCBC1D244422AE4A7B66
+Daqianlu.dll E22A02D74A99F2FB678595B999D1CD7CD6693292483A04E37501AF3F0476D02E
+events=5 frames=639 wall=10.651s cycles=4 looks=12/36 attacks=4/32
+counts {'appearance': 12, 'attack': 4, 'focus': 1, 'light': 2, 'pause': 4, 'press': 89, 'release': 4, 'run': 1, 'save': 2, 'walk': 3, 'zoom': 2}
+draw/return starts 4 4
+clock=9.950000s max abs drift=0.00000000s
+  objects first=1757.00 min=1757.00 max=2000.00 last=2000.00
+  nodes first=24.00 min=24.00 max=24.00 last=24.00
+  orphans first=0.00 min=0.00 max=0.00 last=0.00
+  native_bytes MiB first=303.61 min=303.61 max=304.67 last=304.67
+  render_bytes MiB first=0.00 min=0.00 max=0.00 last=0.00
+process sample count=4 including startup
+  private_bytes MiB first=12.23 min=12.23 max=358.12 last=358.12
+  working_set_bytes MiB first=62.77 min=62.77 max=402.04 last=402.04
+  cpu_s first=0.03 min=0.03 max=1.48 last=1.48
+  handles first=226.00 min=226.00 max=439.00 last=439.00
+No long-duration trend estimate
+Completed requested interval without detected errors
+run-20270101-172543-515e9158 2027-01-01T17:25:44.2313376Z render requested 12 seconds
+Daqianlu.dll E22A02D74A99F2FB678595B999D1CD7CD6693292483A04E37501AF3F0476D02E
+Human.glb A53F3741843E72D1E9060CA4E792A0F719906A245211BCBC1D244422AE4A7B66
+events=6 frames=801 wall=13.685s cycles=5 looks=15/36 attacks=5/32
+counts {'appearance': 15, 'attack': 5, 'focus': 1, 'light': 2, 'pause': 5, 'press': 116, 'release': 5, 'run': 2, 'save': 3, 'walk': 3, 'zoom': 3}
+draw/return starts 5 5
+Graphics Windows NVIDIA GeForce RTX 5080 drawn frames 801
+  calls first=466.00 min=208.00 max=477.00 last=208.00
+  triangles_and_primitives first=74048.00 min=56222.00 max=74048.00 last=59432.00
+frame_ms samples 801 median window p95=16.769 largest window p95=16.823 longest frame=17.031
+switch_window_ms samples 45 median window p95=16.726 largest window p95=16.761 longest frame=16.897
+start.png 0f0875a7880313f96dde6ecd0dac843ea3695cae10d81c8fa657950183c2e648 dimensions 1440 840
+finish.png 4f7353599cfc998993493c6002263d80310c539b50462d6f1380dbb653b64d4e dimensions 1440 840
+clock=12.526704s variable step
+  objects first=1681.00 min=1681.00 max=1976.00 last=1976.00
+  nodes first=24.00 min=24.00 max=24.00 last=24.00
+  orphans first=0.00 min=0.00 max=0.00 last=0.00
+  native_bytes MiB first=93.20 min=93.20 max=93.91 last=93.91
+  render_bytes MiB first=217.42 min=217.42 max=225.14 last=225.14
+process sample count=6 including startup
+  private_bytes MiB first=14.17 min=14.17 max=543.06 last=543.06
+  working_set_bytes MiB first=64.51 min=64.51 max=324.80 last=324.80
+  cpu_s first=0.08 min=0.08 max=3.86 last=3.86
+  handles first=306.00 min=306.00 max=758.00 last=758.00
+No long-duration trend estimate
+Completed requested interval without detected errors

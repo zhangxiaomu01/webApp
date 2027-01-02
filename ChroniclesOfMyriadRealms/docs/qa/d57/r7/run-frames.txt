@@ -1,0 +1,23 @@
+Source .godot\testing\d57\run
+15 f99fba97a1492c78e21b0d0aa3a79b5565509c8db283198320ce05f9b1be6478 mean absolute RGB step 8.92
+67 ae36d904977c20efe5bbe16666f586d04b2c6f6799866c15c341cff7032d9814 mean absolute RGB step 10.39
+121 d360294fc1bea4faa6fb075266336cd2d28674ce788c3ecde4901499a4d4387a mean absolute RGB step 14.4
+151 2f85c20ec66f47a2ca3e435eee24c1d0f03af4e12b47398a304826c961a6532e mean absolute RGB step 14.49
+223 d03c33f2c7c1e1fe535c66c68cb5c086d855cb53f15d4798674823dab596e8c9 mean absolute RGB step 12.13
+241 879625aa343f786280f5ac3d3c485d662d556a9ebff67966bcff0cc0a57e3d26 mean absolute RGB step 12.9
+268 782143a7a2dc3ad478a42eb097cd7618ed3dad951e7bd241a7b16d173f845f25 mean absolute RGB step 8.72
+269 a9259c01aed5a86640416a3499a267209673def387be2d80856ecd3d881c06ef mean absolute RGB step 9.62
+270 a85c0fa42cbfa21a92e285fb1cbd9a4d82d914403ea69a3d93f1caff00258d76 mean absolute RGB step 8.98
+271 e7092cb3c6f793db78a9aa9e12ca27cd386ccf2e75129a348ef55031607a406e mean absolute RGB step 7.95
+272 ba1d338232a92d5778db899228ae16f446f98723a1572ba225657b59d92a631b mean absolute RGB step 6.51
+273 f6f5f2c2dc9d8e76e9ee8b9e7ff6b2ffaffa15af510397885a9536f0181acfeb mean absolute RGB step 3.46
+274 9aa7b621d59f6de973a38f42fdf1baeae792f498711e4c04a08983034235ef9c mean absolute RGB step 2.58
+275 e75dedb236791388f1cce93deace259f194b864d74e2f01fee0dd6b14f03b836 mean absolute RGB step 1.93
+276 e5b784a5a09753b42c5d8b3327ccfdea7004443e0da88aa56cc5dfd1d27d0887 mean absolute RGB step 1.43
+277 1335d97ac9d3f1089436f881aa0a60ac924c4582e2d7e2f7df3c71ac7ee86b91 mean absolute RGB step 1.13
+314 965bddd6675f7c9b32075024835ee83af8fa6988a5c498fc95caedf6c1eea7bb mean absolute RGB step 6.09
+330 30f21cfa727250a63b0891150a9f5ff1f8fb0c3528354d32ac037481473f3a80 mean absolute RGB step 10.41
+384 82f61c6c854d943ee228dcdbdd67934747585c58b112337a37a3468b20322242 mean absolute RGB step 14.11
+430 images. SHA256 over concatenated binary digests 0f953c7c4caab51145ed06d9bf592cdac294f6130a91e37f16ce5fd4a787c9f0
+Repeated whole frames [] total 0
+Largest motion ROI changes including moving background [(103, 17.56), (178, 17.35), (174, 17.26), (99, 17.26), (98, 17.04), (102, 16.87), (173, 16.83), (104, 16.75), (177, 16.54), (100, 16.46), (101, 16.45), (175, 16.43), (179, 16.41), (176, 16.38), (94, 16.14)]

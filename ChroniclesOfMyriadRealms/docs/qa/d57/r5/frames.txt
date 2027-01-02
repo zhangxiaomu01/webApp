@@ -1,0 +1,56 @@
+Source I:\Project\webApp\ChroniclesOfMyriadRealms\.godot\testing\d57
+day 066386e3234a18f9f2aca28d9f1ff4cf889aba473f9189e00b8e87ef94d130fc
+close 73b8e03d43f8a6dce99e494c9fed1bf9a11c9c8a0284cbd7f6d30c6788661455
+male 3f557b1430721a920a60b5729085cf13a2224978e3374ed747c6377f7c87978c
+pony 2141b78915c4bccda08c77a12fb04692f7a4dc4f64ba342f596e32e091a7b247
+jade 47165eccd6733517a00108d9dd3703313b338915ac65b0716c1e2aac982bb217
+plain e094e831268ae6692fd4e41a6d318bd798126ad03ce779db64bdeb302655fcf9
+sunset 964875d0542b2b99bdeca4dce75308632e669da626dab151cbb5ef27ddea7f7c
+night 1b40527aa721263e1a28e3acf40362f7dc49e0156903ad4bbde6bfaf1b8bd70c
+run 68bf207e820758c201cfd02240d15ff5767cbfc17fb87e4d902bff18a5b869e9
+cut e1854437dfdd226a7edbc8be3e04cf7bbc0b8c8ed3171f0a7d56132f9cefb8f4
+rise e98d5057bc0365a238999efa1d263a6869c7b38f3629f3e76e3cf0195e357295
+thrust 26a5e64ba33c5253dbdc3bbf08e20c81273ac7be5b4090f9667a1bbd0068414c
+sweep 2acdb3abf8b5e8ce361bafb20b0e3ca54f4640511bd355d717b19928255c453d
+wardrobe 011c5dbd3aa27387cf541867b4641ed97bd6a4b90d66540c242c7a338a0da944
+side 843f6ff1e383f3616bf319853f64de95008519aaeeae76a061c6bd51622a6f35
+diagonal 84073d0215ce18d23c8961aca6146e13156b3c2cff2050ff72c121cd72f982ee
+rear-angle 56725fc6bc4b7babf6cb540090899b5d8d94ad89c743ec056a9de55d89386c76
+back 47d28b11401e2ac3fae0ae5f3b7374583400e8dfaa1046fb87b19564b31a8e04
+rear-left 2d70ecd2e74cc87342f9e9ee8670b36874deec4c4b0eed8877c7531a9db7121f
+left 6c95c224805a76210d8d575a13cdd4377842a79198b32d33d349cc7dd3f6d022
+diagonal-left e4780ffeeef50748a8ab2f3645156126f717f98c415e11140cd6234c61b3c708
+plum 189fd994c1dd54a804ad632bda490706d92a83a99b4b8bc69fb497d28e6f4904
+sachet ce8f1f4a963744745910f9c7e7e1fd950ea53359063d946703aca762608fb387
+plum-male d48eda021981b681b6d5e7a86b767fe92aa820400a3f0c2f99d38797484db38c
+plum-back ad8a1fdbc041e0e55923b122bf33368df0c0d327f75ae1047d0caf3e177b141c
+plum-side 9571d8f9106c17800c1bc998fe111f4d5ceaff79069b279ab368134a3b3aa0b5
+sachet-male 783b97983d3420835a082292a0c8114bc3aa63ae6d75bedeef45f2de44fb99d8
+controls bed01fa4c6a3ddcc9571cc19f19515e9b04e6de388ec14b6aa52f3c58d7af6a6
+details 0ebf69a9989f614913c57b52c89bae5f09b777d3021f2a8b91be934f5bf52ca6
+male changed pixels=6513 bounds x=690..753 y=297..458 outside review zone=0
+pony changed pixels=1345 bounds x=692..746 y=297..368 outside review zone=0
+jade changed pixels=4662 bounds x=690..753 y=361..458 outside review zone=0
+plain changed pixels=157 bounds x=712..720 y=401..432 outside review zone=0
+run changed pixels=9607 bounds x=668..761 y=297..463 outside review zone=0
+cut changed pixels=10709 bounds x=631..775 y=297..463 outside review zone=0
+rise changed pixels=11368 bounds x=680..794 y=275..465 outside review zone=0
+thrust changed pixels=13313 bounds x=679..898 y=297..465 outside review zone=0
+sweep changed pixels=11487 bounds x=679..803 y=297..465 outside review zone=0
+side changed pixels=8684 bounds x=675..755 y=297..464 outside review zone=0
+diagonal changed pixels=8552 bounds x=678..763 y=297..465 outside review zone=0
+rear-angle changed pixels=9045 bounds x=676..753 y=297..463 outside review zone=0
+back changed pixels=7132 bounds x=682..757 y=297..463 outside review zone=0
+rear-left changed pixels=8805 bounds x=676..763 y=297..463 outside review zone=0
+left changed pixels=8688 bounds x=682..764 y=297..464 outside review zone=0
+diagonal-left changed pixels=8714 bounds x=682..761 y=297..465 outside review zone=0
+plum changed pixels=4831 bounds x=689..752 y=360..458 outside review zone=0
+sachet changed pixels=313 bounds x=710..722 y=401..435 outside review zone=0
+plum-male changed pixels=6625 bounds x=689..752 y=297..458 outside review zone=0
+plum-back changed pixels=8166 bounds x=682..757 y=297..463 outside review zone=0
+plum-side changed pixels=8734 bounds x=678..763 y=297..465 outside review zone=0
+sachet-male changed pixels=2212 bounds x=692..746 y=297..435 outside review zone=0
+close RGB medians [('bun', [74, 55, 55]), ('fringe', [60, 42, 46]), ('face', [214, 177, 147]), ('robe', [212, 199, 188]), ('stone', [149, 144, 140])]
+sunset RGB medians [('bun', [93, 55, 44]), ('fringe', [84, 48, 39]), ('face', [187, 121, 89]), ('robe', [186, 133, 106]), ('stone', [147, 122, 109])]
+night RGB medians [('bun', [35, 35, 53]), ('fringe', [28, 30, 49]), ('face', [99, 92, 98]), ('robe', [86, 92, 109]), ('stone', [79, 83, 96])]
+PASS 28 readable distinct frames. Difference boxes and colour samples require visual review.

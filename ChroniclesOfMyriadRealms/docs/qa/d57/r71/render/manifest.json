@@ -1,0 +1,14 @@
+{
+  "mode": "render",
+  "requested_seconds": 1800,
+  "interval": 15,
+  "source": "I:\\Project\\webApp\\ChroniclesOfMyriadRealms\\.godot\\testing\\d57qa\\r71-test-72e3e340781a4cf380a9e1da47287fd3",
+  "binary": "D:\\Software\\Godot_v4.8-stable_mono_win64\\Godot_v4.8-stable_mono_win64.exe",
+  "process": 44548,
+  "arguments": "--max-fps 60 --resolution 1440x840 --position -16000,-16000 --path . --log-file \"I:\\Project\\webApp\\ChroniclesOfMyriadRealms\\.godot\\testing\\d57qa\\run-20270101-174539-f09b4a07\\engine.log\" --script res://soak.gd --quit-after 114000 -- --realtime --paused",
+  "inputs": {
+    "assets/HumanRealtime/Human.glb": "2E11E4CCAB1A553857E50004BED5D4CF6C2C121548DB7181A7CFF748DF2D03BB",
+    ".godot/mono/temp/bin/Debug/Daqianlu.dll": "3CD256D2D3A6139993D3AE33FA62D00D026629D84F580A89643B93DA53EC0681"
+  },
+  "utc": "2027-01-01T17:45:40.1057685Z"
+}

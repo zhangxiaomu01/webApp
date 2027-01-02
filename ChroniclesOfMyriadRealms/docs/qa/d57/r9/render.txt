@@ -1,0 +1,29 @@
+run-20270101-183842-dbf7cc41 2027-01-01T18:38:43.2807781Z render requested 2400 seconds
+Human.glb 2E11E4CCAB1A553857E50004BED5D4CF6C2C121548DB7181A7CFF748DF2D03BB
+Daqianlu.dll 8E63FFCDBABDB3E87321ED411499571B2CD77A8A568E358A11CAD21403DECFD9
+events=162 frames=144007 wall=2402.482s cycles=875 looks=36/36 attacks=32/32
+counts {'appearance': 2625, 'attack': 875, 'focus': 219, 'light': 292, 'pause': 875, 'press': 19551, 'release': 875, 'run': 292, 'save': 220, 'walk': 583, 'zoom': 438}
+independent sway settings 27 / 27
+draw/return starts 875 875
+Graphics Windows NVIDIA GeForce RTX 5080 drawn frames 144007
+  calls first=467.00 min=158.00 max=609.00 last=208.00
+  triangles_and_primitives first=71822.00 min=52920.00 max=81580.00 last=76628.00
+frame_ms samples 144007 median window p95=16.779 largest window p95=16.793 longest frame=18.416
+switch_window_ms samples 7875 median window p95=16.770 largest window p95=16.861 longest frame=17.407
+start.png f726195783ed2c1059d6311c3241b48d24a9371d68fa00f88ae26490f58b3ec5 dimensions 1440 840
+finish.png 2ebbac0a0cb76bc4b722dc17a260bbda4eb7f5d0d2e0ebc63d542c47f88f3b24 dimensions 1440 840
+clock=2178.469590s variable step
+  objects first=1684.00 min=1684.00 max=2841.00 last=1904.00
+  nodes first=24.00 min=24.00 max=24.00 last=24.00
+  orphans first=0.00 min=0.00 max=0.00 last=0.00
+  native_bytes MiB first=93.28 min=93.28 max=94.70 last=94.10
+  render_bytes MiB first=217.87 min=217.87 max=225.23 last=225.22
+process sample count=158 including startup
+  private_bytes MiB first=18.72 min=18.72 max=563.79 last=548.04
+  working_set_bytes MiB first=69.07 min=69.07 max=344.92 last=318.08
+  cpu_s first=0.03 min=0.03 max=316.73 last=316.73
+  handles first=302.00 min=302.00 max=754.00 last=726.00
+Change in median MiB, final vs initial fifth after 10 min warmup
+  private_bytes -1.71
+  working_set_bytes -4.48
+Completed requested interval without detected errors

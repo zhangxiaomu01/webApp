@@ -1,0 +1,45 @@
+3CD256D2D3A6139993D3AE33FA62D00D026629D84F580A89643B93DA53EC0681 I:\Project\webApp\ChroniclesOfMyriadRealms\.godot\testing\d57qa\r71-test-72e3e340781a4cf380a9e1da47287fd3\.godot\mono\temp\bin\Debug\Daqianlu.dll
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+
+QA save I:/Project/webApp/ChroniclesOfMyriadRealms/.godot/testing/d57qa/r71-test-72e3e340781a4cf380a9e1da47287fd3/tests/e2e/obj/scene-8ee6eb8100a64fdf9b855138f2045e36/DaqianluDemo/bailu-v2.json
+PASS S1 calendar runs on launch
+PASS S1 advancing world and residents
+PASS S1 pause freezes clock and motion
+PASS S2 camera follows carrier
+PASS S2 Tab tracks next resident
+PASS S2 P finds first resident
+PASS S2 carrier moving without remote pay
+PASS S2 restore during walk
+PASS S3 carrier reaches work before wages
+PASS S3 following camera crosses bridge
+PASS S8 opens agenda tab
+PASS S8 agenda row 1 goes to (32.0, 56.0)
+PASS S8 agenda row 2 goes to (82.0, 44.0)
+PASS S8 agenda row 3 goes to (32.0, 56.0)
+PASS S8 agenda row 4 goes to (55.0, 61.0)
+PASS S8 agenda row 5 goes to (82.0, 44.0)
+PASS S8 agenda row 6 goes to (32.0, 56.0)
+PASS S8 agenda row 7 goes to (55.0, 61.0)
+PASS S8 agenda row 8 goes to (13.0, 22.0)
+PASS S8 follow button returns to resident
+PASS S8 biography tab
+PASS S8 daily tab, no world changes
+PASS S3 Home returns to hero
+PASS S4 region map opens
+PASS S4 region map pans to northern temple
+PASS S4 carrier outside camera
+PASS S4 atlas replaces region map
+PASS S4 work and sleep while region hidden
+PASS S4 accelerated clock
+PASS S4 F9 undoes seasonal advance and pauses
+PASS S4 keyboard control after following and restore
+PASS S5 new seed and paused
+PASS S5 west bank bridge damage blocks carrier only
+PASS S6 zoom out to northern works
+PASS S6 route from bridge to dam and breach
+PASS S6 diversion sends keeper uphill
+PASS S6 keeper reaches high ground
+PASS S6 reload mid-evacuation
+PASS S6 evacuation finishes once
+PASS S7 legacy save untouched
+PASS scene complete

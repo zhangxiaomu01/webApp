@@ -1,0 +1,24 @@
+Human.glb 3857688 bytes SHA256 48d1c6f1f0c0f3ffae3d1037c8391ba9c16bcd2c5be0bf084056bb51399842d6
+R minimum heights [-0.     -0.     -0.     -0.     -0.     -0.     -0.     -0.     -0.
+ -0.     -0.     -0.      0.      0.      0.023   0.076   0.135   0.1957
+  0.259   0.3088  0.329   0.321   0.3005  0.2729  0.2436  0.218   0.1993
+  0.1852  0.1727  0.1587  0.1402  0.114   0.0823  0.0516  0.0252  0.0069]
+R shoe vertices 556
+R contact threshold 0.001 overlapping vertex counts [ 0  0 32 32 32 32 32 27  0  1  1  1  1]
+R stride-axis slip per frame (world pixels) [0.     0.     0.     0.     0.     0.     0.     0.0005 0.     0.0001
+ 0.0002 0.     0.    ]
+R contact threshold 0.01 overlapping vertex counts [20 63 80 80 80 80 80 73 59 12  6  5  2]
+R stride-axis slip per frame (world pixels) [0.0078 0.0104 0.     0.     0.     0.     0.     0.0042 0.0095 0.0114
+ 0.0232 0.0349 0.0108]
+L minimum heights [ 0.259   0.3088  0.329   0.321   0.3005  0.2729  0.2436  0.218   0.1993
+  0.1852  0.1727  0.1587  0.1402  0.114   0.0823  0.0516  0.0252  0.0069
+ -0.     -0.     -0.     -0.     -0.     -0.     -0.     -0.     -0.
+ -0.     -0.      0.      0.      0.      0.023   0.076   0.135   0.1957]
+L shoe vertices 556
+L contact threshold 0.001 overlapping vertex counts [ 0  0 32 32 32 32 32 27  0  1  1  1  1]
+L stride-axis slip per frame (world pixels) [0.     0.     0.     0.     0.     0.     0.     0.0005 0.     0.0001
+ 0.0002 0.     0.    ]
+L contact threshold 0.01 overlapping vertex counts [20 63 80 80 80 80 80 73 59 12  6  5  2]
+L stride-axis slip per frame (world pixels) [0.0078 0.0104 0.     0.     0.     0.     0.     0.0042 0.0095 0.0114
+ 0.0232 0.0349 0.0108]
+both shoes above 0.001 [14 15 16 17 32 33 34 35]

@@ -1,0 +1,7 @@
+"id","trial","profile","mode","cap","vsync","process_to_draw_ms","engine_to_draw_ms","load_ready_ms","scene_to_draw_ms","process_highwater_mib","private_peak_mib"
+"1-Default-bailu-motion","1","Default","bailu-motion","60","1","3342.38","3301.139","1895.519","1922.208","322.65","994.04"
+"1-Default-realtime","1","Default","realtime","60","1","1549.51","1536.551","934.882","981.794","322.28","562.95"
+"2-Default-realtime","2","Default","realtime","60","1","1564.43","1550.63","940.756","989.315","326.36","551.14"
+"2-Default-bailu-motion","2","Default","bailu-motion","60","1","2045.54","2030.784","1424.599","1448.164","318.3","833.23"
+"3-Default-bailu-motion","3","Default","bailu-motion","60","1","2032.72","2020.512","1443.72","1467.582","320.26","923.02"
+"3-Default-realtime","3","Default","realtime","60","1","1555.05","1542.528","935.908","985.064","323","586"

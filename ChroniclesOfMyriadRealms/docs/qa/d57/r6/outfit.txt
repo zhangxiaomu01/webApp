@@ -1,0 +1,19 @@
+assets/HumanRealtime/Human.glb SHA256 A53F3741843E72D1E9060CA4E792A0F719906A245211BCBC1D244422AE4A7B66
+.godot/mono/temp/bin/Debug/Daqianlu.dll SHA256 E22A02D74A99F2FB678595B999D1CD7CD6693292483A04E37501AF3F0476D02E
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+
+Human.glb: 74 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobePlum, RobeWhite, Sachet, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+Initial outfit [0, 0, 0, 1, true, true, true]
+Finished 36 combinations while Idle
+Finished 36 combinations while Run
+Disabled hairSwing local deltas in degrees [12.582, 0.0, 0.0]
+Disabled robeSwing local deltas in degrees [0.0, 5.653, 0.0]
+Disabled charmSwing local deltas in degrees [0.0, 0.0, 3.447]
+Finished 36 combinations while Cut
+Panel selected [1, 1, 2, 2, false, true, false]
+Rejected malformed, missing-field, bad part ID, wrong version and oversized data
+Human.glb: 74 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobePlum, RobeWhite, Sachet, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+Checked absent, saved, reset, load and invalid style data, independent movement toggles and v2 save
+PASS D57 outfit complete

@@ -1,0 +1,164 @@
+{
+  "build": "D57 R9",
+  "sha256": {
+    ".godot/mono/temp/bin/Debug/Daqianlu.dll": "8e63ffcdbabdb3e87321ed411499571b2cd77a8a568e358a11cad21403decfd9",
+    "Play-Realtime.cmd": "39bd017eaf93e440d0ce6fb5e9fdfcda980c0bedba609a0f4e9ed0f4013c2165",
+    "assets/HumanRealtime/Human.blend": "910d36c8041525435b9ebca180b1a0be3bb8e34a49e7beedcc18f49d56284239",
+    "assets/HumanRealtime/Human.glb": "2e11e4ccab1a553857e50004bed5d4cf6c2c121548db7181a7cff748df2d03bb",
+    "assets/HumanRealtime/build.py": "56de5fcf18ceda489ec855ac0b840f31f320a5515cc8c843f3d3169cc41b9a14",
+    "docs/pm/week-01/realtime/Review.html": "12b39d596c6c8251ef5f2f3352db8559416d4925139478a87e6f1ffadd1d9e71",
+    "docs/pm/week-01/realtime/scenes.js": "e61e3398f4d97f881800c62222968d0305a54f17b2d98f1249f7ba97afae6989",
+    "docs/pm/week-01/realtime/Bridge.gif": "789400f6b95f66a3ac73546860bb3047d767446269471e8a046eef445dadc607",
+    "docs/pm/week-01/realtime/people.png": "698c2ad778b399dd87009bf594f8c777c3f92b9841ff03a9fab9df09b30e1ad7",
+    "docs/pm/week-01/realtime/movie.mp4": "dfc9638ba1f879b72e3c89949af8d75e4a3d723e153161f6a31ea6be1a43c0dc",
+    "docs/pm/week-01/realtime/run.mp4": "03437f51309d8dbfc63a0baaab5de42dfe5e2bc403440d00148c179388c77ea5",
+    "docs/pm/week-01/realtime/travel.mp4": "f6fcd931dd210cd99b81be3044e92d9fe540a919adcabbdd002a1872dafb2b80",
+    "docs/pm/week-01/realtime/wardrobe.mp4": "f63b1d213afac240bb89848bfecb680aee98e4550dd98b823a43e29134517e3b"
+  },
+  "edge": [
+    {
+      "clip": "run.mp4",
+      "speed": 1,
+      "resolution": [
+        1440,
+        840
+      ],
+      "frames": 430,
+      "chapters": 8,
+      "error": false,
+      "elapsed_ms": 14491
+    },
+    {
+      "clip": "wardrobe.mp4",
+      "speed": 1,
+      "resolution": [
+        1440,
+        840
+      ],
+      "frames": 450,
+      "chapters": 9,
+      "error": false,
+      "elapsed_ms": 15020
+    },
+    {
+      "clip": "travel.mp4",
+      "speed": 1,
+      "resolution": [
+        1440,
+        840
+      ],
+      "frames": 510,
+      "chapters": 8,
+      "error": false,
+      "elapsed_ms": 17025
+    },
+    {
+      "clip": "movie.mp4",
+      "speed": 1,
+      "resolution": [
+        1440,
+        840
+      ],
+      "frames": 838,
+      "chapters": 8,
+      "error": false,
+      "elapsed_ms": 27954
+    },
+    {
+      "clip": "run.mp4",
+      "speed": 0.5,
+      "resolution": [
+        1440,
+        840
+      ],
+      "frames": 430,
+      "chapters": 8,
+      "error": false,
+      "elapsed_ms": 28804
+    },
+    {
+      "clip": "wardrobe.mp4",
+      "speed": 0.5,
+      "resolution": [
+        1440,
+        840
+      ],
+      "frames": 450,
+      "chapters": 9,
+      "error": false,
+      "elapsed_ms": 30028
+    },
+    {
+      "clip": "travel.mp4",
+      "speed": 0.5,
+      "resolution": [
+        1440,
+        840
+      ],
+      "frames": 510,
+      "chapters": 8,
+      "error": false,
+      "elapsed_ms": 34028
+    },
+    {
+      "clip": "movie.mp4",
+      "speed": 0.5,
+      "resolution": [
+        1440,
+        840
+      ],
+      "frames": 838,
+      "chapters": 8,
+      "error": false,
+      "elapsed_ms": 55890
+    },
+    {
+      "clip": "run.mp4",
+      "speed": 0.25,
+      "resolution": [
+        1440,
+        840
+      ],
+      "frames": 430,
+      "chapters": 8,
+      "error": false,
+      "elapsed_ms": 57361
+    },
+    {
+      "clip": "wardrobe.mp4",
+      "speed": 0.25,
+      "resolution": [
+        1440,
+        840
+      ],
+      "frames": 450,
+      "chapters": 9,
+      "error": false,
+      "elapsed_ms": 60030
+    },
+    {
+      "clip": "travel.mp4",
+      "speed": 0.25,
+      "resolution": [
+        1440,
+        840
+      ],
+      "frames": 510,
+      "chapters": 8,
+      "error": false,
+      "elapsed_ms": 68034
+    },
+    {
+      "clip": "movie.mp4",
+      "speed": 0.25,
+      "resolution": [
+        1440,
+        840
+      ],
+      "frames": 838,
+      "chapters": 8,
+      "error": false,
+      "elapsed_ms": 111767
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+run-20270101-171607-736fcbe6 2027-01-01T17:16:07.5918107Z fast requested 88 seconds
+Daqianlu.dll BA82D3C9873F3049ADF4026CAA0936DE819F436FC0C902ED14E9639722AA40F8
+Human.glb A53F3741843E72D1E9060CA4E792A0F719906A245211BCBC1D244422AE4A7B66
+events=46 frames=5300 wall=3.903s cycles=33 looks=36/36 attacks=32/32
+counts {'appearance': 99, 'attack': 33, 'focus': 8, 'light': 11, 'pause': 33, 'press': 741, 'release': 33, 'run': 11, 'save': 10, 'walk': 22, 'zoom': 17}
+clock=82.100000s max abs drift=0.00000000s
+  objects first=1752.00 min=1752.00 max=2626.00 last=2626.00
+  nodes first=23.00 min=23.00 max=23.00 last=23.00
+  orphans first=0.00 min=0.00 max=0.00 last=0.00
+  native_bytes MiB first=303.30 min=303.30 max=304.69 last=304.56
+  render_bytes MiB first=0.00 min=0.00 max=0.00 last=0.00
+process sample count=3 including startup
+  private_bytes MiB first=7.12 min=7.12 max=369.04 last=369.04
+  working_set_bytes MiB first=58.29 min=58.29 max=413.44 last=413.44
+  cpu_s first=0.03 min=0.03 max=4.11 last=4.11
+  handles first=223.00 min=223.00 max=438.00 last=438.00
+No long-duration trend estimate
+Completed requested interval without detected errors

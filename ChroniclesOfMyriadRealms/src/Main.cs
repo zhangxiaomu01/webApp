@@ -42,6 +42,30 @@ public partial class Main : Node2D
         if (GodotObject.IsInstanceValid(motionWindow)) motionWindow!.FocusExited -= motionHeld.Clear;
         motionWindow = null;
     }
+    // Predelete, rather than ExitTree, keeps the scene reusable if it is merely
+    // detached. Only dispose resources allocated by this Main instance.
+    void ReleaseSceneResources()
+    {
+        buttons.Clear();
+        foreach (var image in tex.Values) image.Dispose();
+        tex.Clear();
+        foreach (var page in studyPages.Values) page.Dispose();
+        studyPages.Clear();
+        foreach (var page in bailuArt) page?.Dispose();
+        foreach (var item in jianFrames) item.Frame.Dispose();
+        jianFrames.Clear();
+        angleSheet?.Dispose();
+        terrain?.Dispose();
+        localMap?.Dispose();
+        if (halo != null)
+        {
+            halo.Gradient.Dispose();
+            halo.Dispose();
+        }
+        rig?.Dispose();
+        title.Dispose();
+        font.Dispose();
+    }
     public override void _Ready()
     {
         if (args.Contains("--selftest"))
@@ -67,7 +91,8 @@ public partial class Main : Node2D
         }
         Reset(World.Create(1701));
         paused = args.Contains("--capture") || args.Contains("--paused");
-        if (args.Contains("--bailu-motion")) BeginBailu();
+        if (args.Contains("--realtime")) BeginRealtime();
+        else if (args.Contains("--bailu-motion")) BeginBailu();
         else if (args.Contains("--jian-study")) BeginStudy(StudyProfile.Jian);
         else if (args.Contains("--weapon-study")) BeginStudy(StudyProfile.Weapon);
     }
@@ -164,6 +189,7 @@ public partial class Main : Node2D
     public override void _Process(double delta)
     {
         if (w == null) return;
+        if (realtime) { ProcessRealtime(delta); return; }
         if (bailu) { ProcessBailu(delta); return; }
         if (IsStudy) { ProcessStudy(delta); return; }
         clock += delta; step -= delta; notice -= delta; walk -= delta; flash -= delta;
@@ -215,6 +241,7 @@ public partial class Main : Node2D
     public override void _Input(InputEvent e)
     {
         if (w == null) return;
+        if (realtime) { InputRealtime(e); return; }
         if (bailu) { InputBailu(e); return; }
         if (IsStudy) { InputStudy(e); return; }
         if (e is InputEventKey k && k.Pressed && !k.Echo)

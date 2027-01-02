@@ -1,0 +1,2 @@
+F5EDEB1818A311BEF0A70AEABF4D2B5F4A63467D95908BF8478B007291CFD47E I:\Project\webApp\ChroniclesOfMyriadRealms\.godot\testing\d57\run-summary.png
+D8B00CD0233BD590E160B50FF57206B31A6F484C482BE953A52B002481F471F9 I:\Project\webApp\ChroniclesOfMyriadRealms\.godot\testing\d57\sword-summary.png

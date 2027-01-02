@@ -1,0 +1,52 @@
+Batch 20270102-021638-2065fa AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD 24 logical CPUs
+assets/HumanRealtime/Human.glb 2E11E4CCAB1A553857E50004BED5D4CF6C2C121548DB7181A7CFF748DF2D03BB verified
+.godot/mono/temp/bin/Debug/Daqianlu.dll 3CD256D2D3A6139993D3AE33FA62D00D026629D84F580A89643B93DA53EC0681 verified
+demo 39 PNG disk 521970 RGBA8 with all mips 4481672 bytes 4.2741 MiB
+region 25 PNG disk 58767544 RGBA8 with all mips 209672984 bytes 199.9597 MiB
+BailuMotion 48 PNG disk 7420022 RGBA8 with all mips 301988352 bytes 287.9985 MiB
+Device NVIDIA GeForce RTX 5080 3.3.0 NVIDIA 617.14 4.8-stable (official)
+Validated 12 process reports, 6826 OS samples, 90 phases, 137129 intervals
+Default bailu-motion 2190 frames 36.531 s, fps pooled (unmatched activities) 59.949 over 20ms 0 over 33.33ms 0 slowest (16.839, '1-Default-bailu-motion', 'sword_wide')
+  startup medians {'process_to_draw_ms': 1957.942, 'process_highwater_mib': 321.582, 'private_peak_mib': 922.43, 'engine_to_draw_ms': 1945.142, 'load_ready_ms': 1375.11, 'scene_to_draw_ms': 1398.988}
+Default realtime 8952 frames 149.326 s, fps pooled (unmatched activities) 59.949 over 20ms 0 over 33.33ms 0 slowest (16.857, '1-Default-realtime', 'idle_wide')
+  startup medians {'process_to_draw_ms': 1532.131, 'process_highwater_mib': 325.051, 'private_peak_mib': 555.238, 'engine_to_draw_ms': 1519.491, 'load_ready_ms': 917.328, 'scene_to_draw_ms': 962.391}
+Free bailu-motion 21522 frames 36.496 s, fps pooled (unmatched activities) 589.709 over 20ms 0 over 33.33ms 0 slowest (4.92, '1-Free-bailu-motion', 'walk_wide')
+  startup medians {'process_to_draw_ms': 1979.319, 'process_highwater_mib': 332.34, 'private_peak_mib': 929.863, 'engine_to_draw_ms': 1963.731, 'load_ready_ms': 1386.889, 'scene_to_draw_ms': 1410.542}
+Free realtime 104465 frames 147.144 s, fps pooled (unmatched activities) 709.949 over 20ms 0 over 33.33ms 0 slowest (17.138, '2-Free-realtime', 'run_no_swing')
+  startup medians {'process_to_draw_ms': 1520.121, 'process_highwater_mib': 334.926, 'private_peak_mib': 557.77, 'engine_to_draw_ms': 1506.017, 'load_ready_ms': 913.844, 'scene_to_draw_ms': 960.924}
+Default 108 look changes input to draw pooled p50/95/max 16.669 16.714 16.739 median trial p50 16.668 zoom transitions min/median/max 750.57 750.6325 750.669
+Default p95 range 16.718 16.743 peak p99 16.792 sampled focus losses 0
+Free 108 look changes input to draw pooled p50/95/max 1.234 1.527 2.079 median trial p50 1.234 zoom transitions min/median/max 727.209 737.2125 747.377
+Free p95 range 1.303 2.295 peak p99 2.71 sampled focus losses 0
+Profile mode phase : trial medians (3) duration_s fps p50_ms p95_ms p99_ms cpu_cores working_peak_mib private_peak_mib texture_mib godot_video_mib worst_frame_ms
+Default bailu-motion idle_wide 3.003 59.95 16.68 16.73 16.759 0.138 320.75 922.43 491.754 497.958 16.824
+Default bailu-motion sword_wide 4.637 59.949 16.68 16.731 16.77 0.122 311.82 802.75 491.754 497.958 16.839
+Default bailu-motion walk_wide 4.537 59.949 16.68 16.735 16.769 0.129 320.03 816.93 491.754 497.96 16.817
+Default realtime idle_near 3.003 59.949 16.681 16.724 16.749 0.101 317.09 540.39 212.978 224.974 16.78
+Default realtime idle_wide 3.002 59.95 16.68 16.726 16.778 0.149 314.91 526.82 205.832 217.869 16.857
+Default realtime lamp_day 1.802 59.95 16.678 16.724 16.735 0.098 325.0 540.6 212.978 224.972 16.808
+Default realtime lamp_dusk 1.802 59.949 16.681 16.72 16.739 0.106 325.02 540.61 212.936 224.93 16.782
+Default realtime lamp_night 1.802 59.949 16.68 16.726 16.745 0.107 325.04 540.62 212.936 224.93 16.812
+Default realtime outfits_near 4.204 59.949 16.68 16.727 16.749 0.106 324.93 540.59 212.978 224.974 16.788
+Default realtime run_near 4.537 59.949 16.681 16.727 16.762 0.104 318.72 540.29 212.978 224.974 16.798
+Default realtime run_no_swing 4.537 59.95 16.678 16.73 16.755 0.097 324.81 546.84 212.978 224.974 16.789
+Default realtime sword_near 8.023 59.95 16.68 16.728 16.748 0.104 324.87 538.46 212.978 224.974 16.818
+Default realtime sword_wide 8.023 59.949 16.68 16.729 16.763 0.153 316.31 519.19 205.957 217.994 16.815
+Default realtime walk_wide 4.537 59.949 16.68 16.729 16.762 0.159 312.5 515.49 205.832 217.872 16.822
+Default realtime zoom_roundtrips 4.504 59.949 16.68 16.73 16.757 0.133 324.91 555.24 212.936 224.938 16.793
+Free bailu-motion idle_wide 3.001 589.376 1.672 1.834 2.064 0.99 329.78 929.86 491.754 497.958 2.503
+Free bailu-motion sword_wide 4.638 589.258 1.664 1.826 2.001 1.002 330.43 818.95 491.754 497.958 2.771
+Free bailu-motion walk_wide 4.527 587.161 1.672 1.838 2.113 1.004 332.06 826.53 491.754 497.96 4.92
+Free realtime idle_near 3.001 845.909 1.152 1.328 1.527 0.982 321.08 542.65 212.978 224.974 2.364
+Free realtime idle_wide 3.001 476.48 2.058 2.294 2.601 0.999 324.62 528.37 205.832 217.869 9.245
+Free realtime lamp_day 1.801 850.705 1.146 1.314 1.565 0.986 317.12 529.59 212.978 224.972 2.077
+Free realtime lamp_dusk 1.8 832.621 1.16 1.362 1.59 1.01 319.24 531.79 212.936 224.93 8.383
+Free realtime lamp_night 1.8 834.433 1.164 1.363 1.54 1.002 319.24 531.76 212.936 224.93 1.927
+Free realtime outfits_near 3.596 839.762 1.154 1.351 1.544 0.996 319.21 531.79 212.978 224.974 8.662
+Free realtime run_near 4.525 841.001 1.159 1.351 1.583 0.995 325.61 543.39 212.978 224.974 6.17
+Free realtime run_no_swing 4.525 840.416 1.158 1.335 1.598 0.986 329.75 543.72 212.978 224.974 17.138
+Free realtime sword_near 8.02 840.504 1.157 1.352 1.561 0.992 319.59 529.4 212.978 224.974 9.073
+Free realtime sword_wide 8.02 478.762 2.058 2.287 2.535 0.993 334.65 535.29 205.957 217.994 11.862
+Free realtime walk_wide 4.529 479.719 2.062 2.27 2.561 0.99 324.98 526.03 205.832 217.872 3.042
+Free realtime zoom_roundtrips 4.424 665.952 1.263 2.22 2.405 0.988 319.52 543.51 212.936 224.938 9.911
+PASS raw frame timing, process intervals, phase tables and trial medians. Renderer counters and input timestamps originate from the engine report.

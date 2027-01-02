@@ -1,0 +1,3 @@
+Inspected 56 full images plus RGBA targets
+Lowest alpha margins [(26, '5-0-Cut-19-actor.png'), (30, '5-0-Cut-17-actor.png'), (49, '5-0-Cut-15-actor.png'), (63, '1-2-Rise-37-actor.png'), (80, '1-2-Rise-48-actor.png')]
+Source .godot\testing\d57qa\r9-test-5376ea658df643dfa2050763d9dd3881\.godot\testing\d57qa\jade-0e421c560cf149b486ebe1033d4a8e59

@@ -1,0 +1,21 @@
+Human.glb 3857688 bytes SHA256 48d1c6f1f0c0f3ffae3d1037c8391ba9c16bcd2c5be0bf084056bb51399842d6
+nodes 84 skin tables 1 unique joint sets 1
+Body verts=4194 surfaces=1 joints=42 secondary=[]
+FaceF verts=4274 surfaces=1 joints=1 secondary=[]
+FaceM verts=3478 surfaces=1 joints=1 secondary=[]
+HairLong verts=13332 surfaces=1 joints=8 secondary=['hair', 'hairTip_C', 'hairTip_L', 'hairTip_R', 'hair_C', 'hair_L', 'hair_R']
+HairPony verts=8356 surfaces=1 joints=8 secondary=['hair', 'hairTip_C', 'hairTip_L', 'hairTip_R', 'hair_C', 'hair_L', 'hair_R']
+Pendant verts=1130 surfaces=1 joints=2 secondary=['pendant', 'tassel']
+RobeJade verts=8226 surfaces=1 joints=24 secondary=['backHem_L', 'backHem_R', 'belt', 'beltTip', 'frontHem_L', 'frontHem_R', 'sleeve_L', 'sleeve_R']
+RobeWhite verts=7610 surfaces=1 joints=20 secondary=['backHem_L', 'backHem_R', 'belt', 'beltTip', 'frontHem_L', 'frontHem_R', 'sleeve_L', 'sleeve_R']
+Scabbard verts=64 surfaces=1 joints=1 secondary=[]
+Sword verts=762 surfaces=1 joints=1 secondary=[]
+triangles 98516 weighted joints 68 unweighted follow candidates []
+clip Cut 1.2000s samples=2..73 moving=38 end_delta=0.000000 at upper_R/translation secondary=['backHem_L', 'backHem_R', 'belt', 'beltTip', 'frontHem_L', 'frontHem_R', 'hair', 'hairTip_C', 'hairTip_L', 'hairTip_R', 'hair_C', 'hair_L', 'hair_R', 'pendant', 'sleeve_L', 'sleeve_R', 'tassel']
+clip Idle 0.8667s samples=2..53 moving=39 end_delta=0.000000 at upper_R/translation secondary=['backHem_L', 'backHem_R', 'belt', 'beltTip', 'frontHem_L', 'frontHem_R', 'hair', 'hairTip_C', 'hairTip_L', 'hairTip_R', 'hair_C', 'hair_L', 'hair_R', 'pendant', 'sleeve_L', 'sleeve_R', 'tassel']
+clip Rise 1.1500s samples=2..70 moving=38 end_delta=0.000000 at upper_R/translation secondary=['backHem_L', 'backHem_R', 'belt', 'beltTip', 'frontHem_L', 'frontHem_R', 'hair', 'hairTip_C', 'hairTip_L', 'hairTip_R', 'hair_C', 'hair_L', 'hair_R', 'pendant', 'sleeve_L', 'sleeve_R', 'tassel']
+clip Sweep 1.2667s samples=2..77 moving=38 end_delta=0.000000 at upper_R/translation secondary=['backHem_L', 'backHem_R', 'belt', 'beltTip', 'frontHem_L', 'frontHem_R', 'hair', 'hairTip_C', 'hairTip_L', 'hairTip_R', 'hair_C', 'hair_L', 'hair_R', 'pendant', 'sleeve_L', 'sleeve_R', 'tassel']
+clip Thrust 1.0000s samples=2..61 moving=38 end_delta=0.000000 at upper_R/translation secondary=['backHem_L', 'backHem_R', 'belt', 'beltTip', 'frontHem_L', 'frontHem_R', 'hair', 'hairTip_C', 'hairTip_L', 'hairTip_R', 'hair_C', 'hair_L', 'hair_R', 'pendant', 'sleeve_L', 'sleeve_R', 'tassel']
+clip Walk 0.8667s samples=2..53 moving=39 end_delta=0.000000 at hips/translation secondary=['backHem_L', 'backHem_R', 'belt', 'beltTip', 'frontHem_L', 'frontHem_R', 'hair', 'hairTip_C', 'hairTip_L', 'hairTip_R', 'hair_C', 'hair_L', 'hair_R', 'pendant', 'sleeve_L', 'sleeve_R', 'tassel']
+clip Run 0.6000s samples=2..37 moving=40 end_delta=0.000000 at upper_R/translation secondary=['backHem_L', 'backHem_R', 'belt', 'beltTip', 'frontHem_L', 'frontHem_R', 'hair', 'hairTip_C', 'hairTip_L', 'hairTip_R', 'hair_C', 'hair_L', 'hair_R', 'pendant', 'sleeve_L', 'sleeve_R', 'tassel']
+PASS binary structure and finite skin data. Appearance and in-game motion require separate checks.

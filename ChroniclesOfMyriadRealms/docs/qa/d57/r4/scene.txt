@@ -1,0 +1,74 @@
+assets/HumanRealtime/Human.glb SHA256 25480F60774F554718A6BF1A82725D3BF0B09E20A4F8599289F21CEE5CE8805C
+.godot/mono/temp/bin/Debug/Daqianlu.dll SHA256 2F94BD89CCA0F49AFFBFFABC521B8276589F95284FC2084F0BE2E2A35A4F04FE
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+
+Human.glb: 73 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobeWhite, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+Sword vertices 762 tip (-0.0, 2.038, -0.001) target (192, 192) orthographic size 10.2399997711182
+Loaded 73 bones ["Cut", "Draw", "Idle", "Return", "Rise", "Run", "Sweep", "Thrust", "Walk"] meshes ["Body", "FaceF", "FaceM", "HairLong", "HairPony", "Pendant", "RobeJade", "RobeWhite", "Scabbard", "Sword"]
+Appearance combinations [9, 11, 10, 14, 15, 13, 12, 4, 5, 7, 6, 2, 3, 1, 0, 8]
+Paused heading correction (degrees) [11.31, 22.0, 11.31, 0.0, 11.31, 22.0, 11.31, 0.0]
+Zoom 0.87000000476837 -> 2.45000004768372
+Zoom 0.87000000476837 viewport (192, 192)
+Sword stages [7, 2, 8] frames [21, 72, 30]
+Sword stages [7, 3, 8] frames [21, 69, 30]
+Thrust d0 projected floor (x,z) (-0.082188, 3.874186)
+Sword stages [7, 4, 8] frames [21, 60, 30]
+Sword stages [7, 5, 8] frames [21, 76, 30]
+Direction 0 final jade true walk (0.0, 3.773926) attack frames [123, 120, 111, 127]
+Thrust d1 projected floor (x,z) (-2.797579, 2.681347)
+Direction 1 final jade false walk (-4.334473, 2.668579) attack frames [123, 120, 111, 127]
+Thrust d2 projected floor (x,z) (-3.874186, -0.082188)
+Direction 2 final jade true walk (-6.129883, 0.0) attack frames [123, 120, 111, 127]
+Thrust d3 projected floor (x,z) (-2.681347, -2.797579)
+Direction 3 final jade false walk (-4.334473, -2.668579) attack frames [123, 120, 111, 127]
+Thrust d4 projected floor (x,z) (0.082188, -3.874186)
+Direction 4 final jade true walk (0.0, -3.773926) attack frames [123, 120, 111, 127]
+Thrust d5 projected floor (x,z) (2.797579, -2.681347)
+Direction 5 final jade false walk (4.334473, -2.668579) attack frames [123, 120, 111, 127]
+Thrust d6 projected floor (x,z) (3.874186, 0.082188)
+Direction 6 final jade true walk (6.129883, 0.0) attack frames [123, 120, 111, 127]
+Thrust d7 projected floor (x,z) (2.681346, 2.79758)
+Direction 7 final jade false walk (4.334473, 2.668579) attack frames [123, 120, 111, 127]
+Minimum blade margin 3.6277682399996 target pixels at 4-Rise frame 33 tip minimum height 0.13570117950439
+Zoom 2.45000004768372 viewport (480, 480)
+Sword stages [7, 2, 8] frames [21, 72, 30]
+Sword stages [7, 3, 8] frames [21, 69, 30]
+Thrust d0 projected floor (x,z) (-0.082188, 3.874186)
+Sword stages [7, 4, 8] frames [21, 60, 30]
+Sword stages [7, 5, 8] frames [21, 76, 30]
+Direction 0 final jade true walk (0.0, 3.773926) attack frames [123, 120, 111, 127]
+Thrust d1 projected floor (x,z) (-2.797579, 2.681347)
+Direction 1 final jade false walk (-4.334473, 2.668579) attack frames [123, 120, 111, 127]
+Thrust d2 projected floor (x,z) (-3.874186, -0.082188)
+Direction 2 final jade true walk (-6.129883, 0.0) attack frames [123, 120, 111, 127]
+Thrust d3 projected floor (x,z) (-2.681347, -2.797579)
+Direction 3 final jade false walk (-4.334473, -2.668579) attack frames [123, 120, 111, 127]
+Thrust d4 projected floor (x,z) (0.082188, -3.874186)
+Direction 4 final jade true walk (0.0, -3.773926) attack frames [123, 120, 111, 127]
+Thrust d5 projected floor (x,z) (2.797579, -2.681347)
+Direction 5 final jade false walk (4.334473, -2.668579) attack frames [123, 120, 111, 127]
+Thrust d6 projected floor (x,z) (3.874186, 0.082188)
+Direction 6 final jade true walk (6.129883, 0.0) attack frames [123, 120, 111, 127]
+Thrust d7 projected floor (x,z) (2.681346, 2.79758)
+Direction 7 final jade false walk (4.334473, 2.668579) attack frames [123, 120, 111, 127]
+Minimum blade margin 9.06942059999899 target pixels at 4-Rise frame 33 tip minimum height 0.13570117950439
+Paused 48 frames, appearance switches during thrust, pose changes []
+East 10 frames walk/run 6.1298828125 / 15.9375
+Run d0 36 frames (0.0, 35.32349) vs target (0.0, 35.32349)
+Run d1 36 frames (-40.57031, 24.97754) vs target (-40.57025, 24.97748)
+Run d2 36 frames (-57.375, 0.0) vs target (-57.375, 0.0)
+Run d3 36 frames (-40.57031, -24.97754) vs target (-40.57025, -24.97748)
+Run d4 36 frames (0.0, -35.32349) vs target (0.0, -35.32349)
+Run d5 36 frames (40.57031, -24.97754) vs target (40.57025, -24.97748)
+Run d6 36 frames (57.375, 0.0) vs target (57.375, 0.0)
+Run d7 36 frames (40.57031, 24.97754) vs target (40.57025, 24.97748)
+Walk/Run/Walk and pause/resume verified
+Peak locked tip displacement 0.00000108649067 at 0 7/1
+Sword stages [7, 2, 3, 8] frames [21, 72, 69, 30]
+Thrust d0 projected floor (x,z) (-0.082188, 3.874186)
+Sword stages [7, 3, 4, 8] frames [21, 69, 60, 30]
+Thrust d0 projected floor (x,z) (-0.082188, 3.874186)
+Sword stages [7, 4, 5, 8] frames [21, 60, 76, 30]
+Sword stages [7, 5, 2, 8] frames [21, 76, 72, 30]
+PASS D57 scene complete

@@ -120,6 +120,19 @@ public partial class Main
         foreach (var (x, y, index) in new[] { (25, 40, 0), (25, 46, 1), (25, 52, 2), (109, 40, 3), (109, 46, 0), (109, 52, 1), (110, 59, 2), (26, 59, 3) })
             Structure("stalls", index, (x - 1) * S, (y - 1) * S, 4 * S, 3 * S);
     }
+    static readonly int[] BridgePosts = [38,134,229,324];
+    // Two walkable rows share a narrower painted deck. Only the projected
+    // footpoint bends over the ramp, never the navigation cell or gait clock.
+    static Vector2 BridgePosition(Vector2 world)
+    {
+        float x = world.X / S, y = (world.Y + 14) / S;
+        if (x <= 61.55f || x >= 71.45f || y <= 50.1f || y >= 52.5f) return world;
+        float ramp = Mathf.SmoothStep(61.55f,62.85f,x) * (1-Mathf.SmoothStep(70.15f,71.45f,x));
+        float weight = ramp * (1-Mathf.SmoothStep(51.39f,52.5f,y));
+        float delta = y-50.1f;
+        world.Y -= weight * S * delta*delta / (.30f+delta);
+        return world;
+    }
     void DrawTown()
     {
         DrawSetTransform(center - camera * zoom, 0, new Vector2(zoom, zoom));
@@ -162,7 +175,29 @@ public partial class Main
             Structure(b.Art, b.Index, b.X * S, b.Y * S, b.Width * S, b.Height * S);
         Stalls();
         var brect = rects["waterside"][w.Durability[0] > 0 ? 0 : 1];
-        DrawTextureRectRegion(tex["waterside"], new Rect2(62.2f * S, 47.9f * S, 8.6f * S, 4.15f * S), new Rect2(brect[0], brect[1], brect[2], brect[3]));
+        void BridgeSlice(float x, float y, float width, float height)
+        {
+            DrawTextureRectRegion(tex["waterside"],
+                new Rect2((62.2f + 8.6f*x)*S, (47.9f + 4.15f*y)*S, 8.6f*width*S, 4.15f*height*S),
+                new Rect2(brect[0]+brect[2]*x, brect[1]+brect[3]*y, brect[2]*width, brect[3]*height));
+        }
+        // The bridge atlas includes both lamps and rails. Give each foreground
+        // slice one depth without repainting a second copy of its soft edges.
+        const float lampWidth = .118f, caps = 117f/214, rail = 130f/214;
+        if (realtime)
+        {
+            BridgeSlice(lampWidth,0,1-2*lampWidth,caps);
+            // At the cap height only the four posts are in front of the feet.
+            // The intervening planks are background, including the entrance.
+            float from=0;
+            foreach (int left in BridgePosts)
+            {
+                BridgeSlice(from/399,caps,(left-from)/399,rail-caps);
+                from=left+20;
+            }
+            BridgeSlice(from/399,caps,1-from/399,rail-caps);
+        }
+        else BridgeSlice(0,0,1,1);
         if (!w.Diverted)
         {
             foreach (int y in new[] { 59, 68 })
@@ -189,15 +224,31 @@ public partial class Main
                 StampArt("wares", 0, Mid(Cell(x, y)) + new Vector2(0, 33), 19);
             foreach (var b in Courts) if (b.Art == "homes") StampArt("wares", 0, Mid(Cell(b.X + 5, b.Y + 4)) + new Vector2(-13, 6), 19);
         }
+        if (realtime) foreground.Clear();
         foreach (var prop in decor)
         {
             if (prop.Pos.X < (minX - 7) * S || prop.Pos.X > (maxX + 7) * S || prop.Pos.Y < (minY - 1) * S || prop.Pos.Y > (maxY + 10) * S) continue;
             if (prop.Id == "forest" && prop.Index < 6) DrawEllipse(prop.Pos + new Vector2(9, -6), prop.Height * .35f, prop.Height * .09f, new Color("141e263c"));
+            if (realtime && prop.Height >= 37)
+            {
+                foreground.Add(prop);
+                continue;
+            }
             StampArt(prop.Id, prop.Index, prop.Pos, prop.Height);
         }
         foreach (var b in Courts)
         {
             var p = Mid(b.Door);
+            if (realtime)
+            {
+                if (b.Art == "homes") foreground.Add(("waterside", 4, p + new Vector2(-81,28),57));
+                else
+                {
+                    foreground.Add(("waterside",5,p+new Vector2(-89,26),61));
+                    foreground.Add(("waterside",5,p+new Vector2(46,26),61));
+                }
+                continue;
+            }
             if (b.Art == "homes") StampArt("waterside", 4, p + new Vector2(-81, 28), 57);
             else { StampArt("waterside", 5, p + new Vector2(-89, 26), 61); StampArt("waterside", 5, p + new Vector2(46, 26), 61); }
         }
@@ -216,9 +267,42 @@ public partial class Main
 
         foreach (int c in path) DrawCircle(Mid(c), 2, Gold);
         if (!bailu && study == null && !hideUi && !bird && Tile(GetLocalMousePosition()) is int hover && hover >= 0) DrawRect(new Rect2(Mid(hover) - new Vector2(17, 17), new(34, 34)), new Color("ffe8ac70"), false);
-        for (int i = 0; i < Local; i++)
+        if (realtime)
         {
+            depthOrder.Clear();
+            depthOrder.Add((BridgePosition(visual).Y+14,Local));
+            for (int i=0;i<Local;i++) depthOrder.Add((BridgePosition(Citizen(i)).Y+14,i));
+            for (int i=0;i<foreground.Count;i++) depthOrder.Add((foreground[i].Pos.Y,-1-i));
+            depthOrder.Add((51.05f*S,Local+1));
+            depthOrder.Add((BridgeLampDepth,Local+2));
+            depthOrder.Sort();
+        }
+        for (int slot = 0; slot < (realtime ? depthOrder.Count : Local); slot++)
+        {
+            int i = realtime ? depthOrder[slot].Slot : slot;
+            if (i == Local) { DrawRigActor(); continue; }
+            if (i == Local+1)
+            {
+                foreach (int left in BridgePosts) BridgeSlice(left/399f,caps,20f/399,rail-caps);
+                BridgeSlice(0,rail,1,1-rail);
+                continue;
+            }
+            if (i == Local+2)
+            {
+                BridgeSlice(0,0,lampWidth,caps);
+                BridgeSlice(1-lampWidth,0,lampWidth,caps);
+                continue;
+            }
+            if (i < 0)
+            {
+                var prop=foreground[-1-i];
+                float obscure = prop.Id == "forest" && prop.Index < 6 && prop.Pos.Y>visual.Y+14 ?
+                    1-Mathf.SmoothStep(0,prop.Height*.46f,(prop.Pos-new Vector2(0,prop.Height*.48f)-visual+new Vector2(0,14)).Length()) : 0;
+                StampArt(prop.Id, prop.Index, prop.Pos, prop.Height, new Color(1,1,1,1-.57f*obscure));
+                continue;
+            }
             var s = w.Locals[i]; var p = Citizen(i); bool moving = w.Now < s.Arrive && !s.Blocked, active = !moving && !s.Blocked;
+            if (realtime) p=BridgePosition(p);
             if (p.X < (minX - 1) * S || p.X > (maxX + 1) * S || p.Y < (minY - 1) * S || p.Y > (maxY + 2) * S) continue;
             if (i == follow || life && selected == s.Person) DrawEllipse(p + new Vector2(0, 10), 19, 8, Jade, false, 1.7f);
             DrawEllipse(p + new Vector2(0, 10), 13, 5, new Color("160c0580"));
@@ -268,8 +352,8 @@ public partial class Main
             var m = Mid(Sites[t]); DrawEllipse(m + new Vector2(0, 10), 15, 6, Red, false, 1.7f);
             StampArt("folk", 12 + t % 2, m + new Vector2(0, 13), 61, flash > 0 && attack == t ? Red : Colors.White);
         }
-        if (study != null) DrawStudyActor();
-        else if (w.Hp > 0)
+        if (!realtime && study != null) DrawStudyActor();
+        else if (!realtime && w.Hp > 0)
         {
             DrawEllipse(visual + new Vector2(0, 11), 16, 6, new Color("160c0580"));
             DrawEllipse(visual + new Vector2(0, 11), 18, 7, Gold, false, 1.8f);
@@ -280,6 +364,7 @@ public partial class Main
         if (flash > 0 && attack >= 0) DrawArc(Mid(Sites[attack]), (float)(21 + 38 * flash), .3f, 4.4f, 20, Gold, 3);
         DrawSetTransform(Vector2.Zero);
         Color tintSeason = w.Season switch { 1 => new Color("ffcf560a"), 2 => new Color("e999331c"), 3 => new Color("b8dcff2b"), _ => Colors.Transparent };
+        if (realtime) { DrawAir(tintSeason); return; }
         Box(0, 56, 1440, 727, tintSeason);
         float dark = Math.Clamp(Math.Max(380 - w.Minute, w.Minute - 1040) / 180f, 0, 1);
         if (dark > 0)

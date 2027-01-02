@@ -1,0 +1,36 @@
+run-20270101-164713-b84269aa 2027-01-01T16:47:14.0491200Z fast requested 65 seconds
+Human.glb 326D308586995CE1DE95447CA02CC08885D07D5B740C1C68ECB70AA4889CA405
+Daqianlu.dll A00F41352FB129A0DC8AB392CC6B2C96D178CEA7630D7B0039B73D86B7EA4CB0
+events=67 frames=3945 wall=2.795s cycles=36 looks=16/16 attacks=32/32
+counts {'appearance': 108, 'attack': 36, 'focus': 9, 'light': 12, 'pause': 36, 'press': 756, 'release': 36, 'run': 12, 'save': 10, 'walk': 24, 'zoom': 18}
+clock=58.950000s max abs drift=0.00000000s
+  objects first=1745.00 min=1745.00 max=2812.00 last=2313.00
+  nodes first=21.00 min=21.00 max=21.00 last=21.00
+  orphans first=0.00 min=0.00 max=0.00 last=0.00
+  native_bytes MiB first=300.83 min=300.83 max=302.05 last=301.53
+  render_bytes MiB first=0.00 min=0.00 max=0.00 last=0.00
+process sample count=4 including startup
+  private_bytes MiB first=9.62 min=9.62 max=359.96 last=359.96
+  working_set_bytes MiB first=24.73 min=24.73 max=404.41 last=404.41
+  cpu_s first=0.02 min=0.02 max=3.03 last=3.03
+  handles first=223.00 min=223.00 max=439.00 last=439.00
+No long-duration trend estimate
+Completed requested interval without detected errors
+run-20270101-164718-5a0972b9 2027-01-01T16:47:19.1954890Z paced requested 8 seconds
+Daqianlu.dll A00F41352FB129A0DC8AB392CC6B2C96D178CEA7630D7B0039B73D86B7EA4CB0
+Human.glb 326D308586995CE1DE95447CA02CC08885D07D5B740C1C68ECB70AA4889CA405
+events=6 frames=546 wall=9.101s cycles=5 looks=15/16 attacks=5/32
+counts {'appearance': 15, 'attack': 5, 'focus': 1, 'light': 2, 'pause': 5, 'press': 108, 'release': 5, 'run': 2, 'save': 3, 'walk': 3, 'zoom': 3}
+clock=8.200000s max abs drift=0.00000000s
+  objects first=1745.00 min=1745.00 max=2013.00 last=2013.00
+  nodes first=21.00 min=21.00 max=21.00 last=21.00
+  orphans first=0.00 min=0.00 max=0.00 last=0.00
+  native_bytes MiB first=300.83 min=300.83 max=301.53 last=301.53
+  render_bytes MiB first=0.00 min=0.00 max=0.00 last=0.00
+process sample count=6 including startup
+  private_bytes MiB first=9.21 min=9.21 max=352.41 last=352.41
+  working_set_bytes MiB first=24.10 min=24.10 max=397.16 last=397.16
+  cpu_s first=0.02 min=0.02 max=1.48 last=1.48
+  handles first=223.00 min=223.00 max=438.00 last=438.00
+No long-duration trend estimate
+Completed requested interval without detected errors

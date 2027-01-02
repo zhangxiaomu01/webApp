@@ -1,0 +1,28 @@
+Source .godot\testing\d57pm\R1\.godot\testing\d57
+day 64a8cbc3dfc5e71788d4819233fb15d48b7b974657a4d4e6b9101b3bc4ebf706
+close 0e86e46922d4a4e71996fe8a30ee37d78bb850a04bc0b20ae74e88661290b456
+male 0fcd8304f746d3643db576fc7fb12cbeb7308e8b012aa6d8cdafb47beb035afc
+pony 93d86011ba6d95a85fa1fc032149b3586a0ed7b2a1e3c87dcae5f545b6ef7f0c
+jade c2278a54c46b53a79de0ad1115d00939e30987672382c19ae74f2c8003f2cac6
+plain 888603c99bf5ce86eabfc4c313546a40ab624ab2e193fe3ed9264f4a3f944e57
+sunset 3f38d73c5aedabae0b652f4a823342a12ff19005f2a6e5ee3149f1e65791fb95
+night 1854be7d963991bcee0a30f0261e140501134dbc61493fa162e7fd8ffa0a1587
+run 15f7b0c6f0dff29da4e0f56a46dfad691871fcdc0ce425749af9f9ee6641be7e
+cut 3bd223707c71f48ea4903c09eb9279bc442ecc46b9a65c850c8783e75d7ef2ad
+rise e38fcebea76c59b7fb17d06a8076b0535ed5faf7af672917b4f8527ed7bd8e7b
+thrust 92ecfbbf41a2160f73227a5f554692a0b2de8ebf00b1aac2ba21bbcab85ace59
+sweep 4c3b221b3044e5d292fd80975ba54106da4532a2e276aada8692507eb93a9071
+wardrobe 48d0a09924f3d270af897b8227f689d74c474c2894eaec01782b3d4edb7313d2
+male changed pixels=6726 bounds x=681..758 y=300..457 outside review zone=0
+pony changed pixels=1321 bounds x=695..751 y=300..372 outside review zone=0
+jade changed pixels=5244 bounds x=681..758 y=362..457 outside review zone=0
+plain changed pixels=152 bounds x=713..719 y=399..435 outside review zone=0
+run changed pixels=7583 bounds x=680..758 y=300..463 outside review zone=0
+cut changed pixels=9507 bounds x=629..777 y=300..463 outside review zone=0
+rise changed pixels=10923 bounds x=680..795 y=276..464 outside review zone=0
+thrust changed pixels=13615 bounds x=679..899 y=300..464 outside review zone=0
+sweep changed pixels=11482 bounds x=679..805 y=300..464 outside review zone=0
+close RGB medians [('bun', [29, 17, 22]), ('fringe', [29, 17, 22]), ('face', [213, 159, 116]), ('robe', [229, 212, 185]), ('stone', [149, 144, 140])]
+sunset RGB medians [('bun', [65, 34, 26]), ('fringe', [65, 34, 26]), ('face', [187, 104, 67]), ('robe', [202, 133, 92]), ('stone', [147, 122, 109])]
+night RGB medians [('bun', [12, 17, 38]), ('fringe', [12, 17, 38]), ('face', [92, 80, 88]), ('robe', [87, 93, 113]), ('stone', [79, 83, 96])]
+PASS 14 readable distinct frames. Difference boxes and colour samples require visual review.

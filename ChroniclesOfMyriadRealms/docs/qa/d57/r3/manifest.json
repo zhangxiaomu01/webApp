@@ -1,0 +1,14 @@
+{
+  "mode": "paced",
+  "requested_seconds": 2100,
+  "interval": 15,
+  "source": "I:\\Project\\webApp\\ChroniclesOfMyriadRealms",
+  "binary": "D:\\Software\\Godot_v4.8-stable_mono_win64\\Godot_v4.8-stable_mono_win64.exe",
+  "process": 39868,
+  "arguments": "--headless --fixed-fps 60 --path . --log-file ../engine.log --script res://soak.gd --quit-after 132000 -- --realtime --paused",
+  "inputs": {
+    ".godot/mono/temp/bin/Debug/Daqianlu.dll": "844A3C3ECC0E4C993271F27ABB2047D4CEEC407F5E9CD544D65AC6A6BF1A8326",
+    "assets/HumanRealtime/Human.glb": "48D1C6F1F0C0F3FFAE3D1037C8391BA9C16BCD2C5BE0BF084056BB51399842D6"
+  },
+  "utc": "2027-01-01T16:54:53.6054157Z"
+}

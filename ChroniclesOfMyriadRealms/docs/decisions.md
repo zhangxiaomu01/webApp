@@ -60,6 +60,7 @@
 | <a id="d54"></a>[D54](pm/week-01/minutes.md#d54) | 制作人要求在白芦津正常镜头、人物大小下检查多方向行走与出剑。[实机对照](pm/week-01/bailu-motion/Review.html)单独试用，保留 D12 画风和原版主角。 |
 | <a id="d55"></a>[D55](pm/week-01/minutes.md#d55) | 制作人要求暂缓场景改造，先拟定角色细节、光影、发衣随动与部件复用方案，补看近景。[近景对照](pm/week-01/character-plan/Review.html) · [待审提案](pm/week-01/character-plan/README.md) |
 | <a id="d56"></a>[D56](pm/week-01/minutes.md#d56) | 制作人要求评估图集瓶颈与实时 3D 的光影收益。[独立测试](pm/week-01/render-study/README.md)已完成，暂未决定切换渲染路线。 |
+| <a id="d57"></a>[D57](pm/week-01/minutes.md#d57) | 制作人启动两项长程任务。白芦津保留 2D 场景，接入实时 3D 白衣女修。并行建立男女可换装的角色建模与控制系统，逐轮独立质检。[迭代记录](pm/week-01/realtime/iterations.md) · [R9 实机与源工程](pm/week-01/realtime/README.md) · [QA](qa/d57/r9/README.md) |
 
 [D29–D32 实机复核](pm/week-01/minutes.md#d29d32-的实机复核)对应[区域试玩 02](pm/week-01/region-review.md)。
 

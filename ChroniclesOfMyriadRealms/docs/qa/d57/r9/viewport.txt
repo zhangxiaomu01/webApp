@@ -1,0 +1,5 @@
+near static zoom endpoint samples 57 range 225.217 225.231 MiB
+first/last half medians 225.221 225.22
+wide static zoom endpoint samples 83 range 217.869 218.257 MiB
+first/last half medians 218.244 218.237
+Drawn delta 144007 ticks 144007

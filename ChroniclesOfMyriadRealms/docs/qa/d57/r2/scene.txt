@@ -1,0 +1,30 @@
+assets/HumanRealtime/Human.glb SHA256 322BC11ECE126BF5E34A9F7A2D7B03063895C41B863B6CBAB181F4A4FB65F1C7
+.godot/mono/temp/bin/Debug/Daqianlu.dll SHA256 756962494280E5E40AB58FFD8D33C85244F493D93477E4705689034F63BB46E1
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+
+Human.glb: 72 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobeWhite, Scabbard, Sword / Cut, Idle, Rise, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947
+Sword vertices 762 tip (-0.0, 2.038, -0.001) target (192, 192) orthographic size 10.2399997711182
+Loaded 72 bones ["Cut", "Idle", "Rise", "Sweep", "Thrust", "Walk"] meshes ["Body", "FaceF", "FaceM", "HairLong", "HairPony", "Pendant", "RobeJade", "RobeWhite", "Scabbard", "Sword"]
+Appearance combinations [1, 3, 2, 6, 7, 5, 4, 0]
+Zoom 0.87000000476837 -> 2.45000004768372
+Thrust d0 projected floor (x,z) (-0.082188, 3.874186)
+Direction 0 walk (0.0, 3.774414) attack frames [72, 69, 60, 76]
+Thrust d1 projected floor (x,z) (-2.797579, 2.681347)
+Direction 1 walk (-4.333496, 2.668457) attack frames [72, 69, 60, 76]
+Thrust d2 projected floor (x,z) (-3.874186, -0.082188)
+Direction 2 walk (-6.130371, 0.0) attack frames [72, 69, 60, 76]
+Thrust d3 projected floor (x,z) (-2.681347, -2.797579)
+Direction 3 walk (-4.333496, -2.668457) attack frames [72, 69, 60, 76]
+Thrust d4 projected floor (x,z) (0.082188, -3.874186)
+Direction 4 walk (0.0, -3.774414) attack frames [72, 69, 60, 76]
+Thrust d5 projected floor (x,z) (2.797579, -2.681347)
+Direction 5 walk (4.333496, -2.668457) attack frames [72, 69, 60, 76]
+Thrust d6 projected floor (x,z) (3.874186, 0.082188)
+Direction 6 walk (6.130371, 0.0) attack frames [72, 69, 60, 76]
+Thrust d7 projected floor (x,z) (2.681346, 2.79758)
+Direction 7 walk (4.333496, 2.668457) attack frames [72, 69, 60, 76]
+Minimum blade margin 3.62777718069651 target pixels at 4-Rise frame 33 tip minimum height 0.13570117950439
+Paused 48 frames, appearance switches during thrust, pose changes []
+East 10 frames walk/run 6.13037109375 / 10.7275390625
+PASS D57 scene complete

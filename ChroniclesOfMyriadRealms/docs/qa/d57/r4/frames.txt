@@ -1,0 +1,43 @@
+Source I:\Project\webApp\ChroniclesOfMyriadRealms\.godot\testing\d57
+day fe02de342830000f2a36848f93d5078de8925899d6d4ca98ede6754417968b8f
+close fa25f589ebee717857ec87d787ed478c996c45f79950316ffa31661445026e03
+male 7376e00117eee28e7dd2d443b62e0e080f1bf672301b524cf97b7b179ae96c3e
+pony a7cb97449a1e31c33ffd4d78a081c46437f82393a5cc1362db9a189354415a49
+jade 5704ee07d17172d2af72bf1dd99e817009976234f8e3961bf0e9f34f781801bd
+plain 689d666d48a79d85b4312530161b6c92e4a12eb74dcf255af61d1de018ea4ad7
+sunset 730001275b63f01a6159819f4fc7b254cde10ed2cf359e223d06428d0cb43da9
+night 00afb76253a8f2a70651ba36c0559f3752dd54adfc9d15b2273d66c1d9c810cf
+run 6ae85a3bf935b575364bc835134a02bcd8fd3e86f1084e1d993b223b23786fdb
+cut 80b5a037eb83d01ab5dedefcb45d2196b1492abbb086d537e17571db01ef7c8b
+rise 05e523e76e4acbde38ae236591c60e9e6c2614ec8597a72432a7dc349b497f00
+thrust bc4bd621c1f3762ae604efe73efc74c4e661d208fb34fe3d46177849f7d8e51d
+sweep db7eaf670fdd0db5fff92928100d85427694d9abe6007a9117372c48eb7dd7aa
+wardrobe 4e12854991d11ff089d800b6334adc73dcede1014c8883b33bd133345e4a2887
+side 393b983687fdb3b1b8e63301c93c26e715eb5fb5fb83f4de7449ff0313b2aa15
+diagonal f547e3f7f575457e729c2b8bde6615b229d4ccb6ca28bf303e7aaaaeeb5c5d02
+rear-angle 0eea65405721630fb7b4559d77d285200a19e873964826842227c9155ed54068
+back b289caac4a388c8c801df1126cfe52e836f4491d03fc4c28500f40208e358fd8
+rear-left ce2f747f0c63992aa0268411848fcf08c7a1d2c5ee313142bd73cfe993e7670f
+left 2c66c27d9172b74aca5bf000654c51c011455ddd1ac208dca04765d734921be4
+diagonal-left c96e515ca8679b0115a9cc3f0d1599ef6b367b398f337735e00f31123148a75e
+details 1a411eab0fbf58e60f3262da595e93463e55a540f1e4eafde049c7a6ce940afc
+male changed pixels=6311 bounds x=690..753 y=297..458 outside review zone=0
+pony changed pixels=1345 bounds x=692..746 y=297..368 outside review zone=0
+jade changed pixels=4645 bounds x=690..753 y=361..458 outside review zone=0
+plain changed pixels=128 bounds x=713..719 y=403..435 outside review zone=0
+run changed pixels=9589 bounds x=668..760 y=297..463 outside review zone=0
+cut changed pixels=10756 bounds x=631..775 y=297..463 outside review zone=0
+rise changed pixels=11427 bounds x=680..794 y=275..465 outside review zone=0
+thrust changed pixels=13304 bounds x=679..898 y=297..465 outside review zone=0
+sweep changed pixels=11544 bounds x=679..803 y=297..465 outside review zone=0
+side changed pixels=8588 bounds x=675..754 y=297..464 outside review zone=0
+diagonal changed pixels=8531 bounds x=678..763 y=297..465 outside review zone=0
+rear-angle changed pixels=8955 bounds x=676..753 y=297..463 outside review zone=0
+back changed pixels=6934 bounds x=682..757 y=297..463 outside review zone=0
+rear-left changed pixels=8787 bounds x=676..763 y=297..463 outside review zone=0
+left changed pixels=8617 bounds x=682..764 y=297..464 outside review zone=0
+diagonal-left changed pixels=8658 bounds x=682..761 y=297..465 outside review zone=0
+close RGB medians [('bun', [75, 55, 55]), ('fringe', [60, 42, 46]), ('face', [214, 177, 147]), ('robe', [221, 200, 170]), ('stone', [149, 144, 140])]
+sunset RGB medians [('bun', [93, 55, 44]), ('fringe', [84, 48, 39]), ('face', [187, 121, 89]), ('robe', [193, 134, 97]), ('stone', [147, 122, 109])]
+night RGB medians [('bun', [35, 35, 53]), ('fringe', [28, 30, 49]), ('face', [99, 92, 98]), ('robe', [93, 95, 104]), ('stone', [79, 83, 96])]
+PASS 21 readable distinct frames. Difference boxes and colour samples require visual review.

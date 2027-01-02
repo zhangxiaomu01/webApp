@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大千录 · 白芦津行者衣冠</title>
+<style>
+:root{color-scheme:dark;--ground:#121e1c;--accent:#ead2a0;--paper:#f6eedc;--quiet:#b0c4ba;--rule:#3c5049;--wash:#233730}
+*{box-sizing:border-box}body{background:var(--ground);color:var(--paper);margin:0;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:1520px;margin:auto;padding:18px 30px 32px}header,nav,footer,.switch,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer,.bar{justify-content:space-between}header{padding:0 0 14px;border-bottom:1px solid var(--rule)}
+h1{font:600 29px/1.4 "STKaiti","KaiTi",serif;letter-spacing:.06em;margin:0}h1 span{font:15px "Microsoft YaHei",sans-serif;color:var(--quiet);letter-spacing:.03em;margin-left:14px}
+button,select,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button,select{padding:6px 15px;border:1px solid transparent;border-radius:5px;background:var(--wash)}
+button:hover,a:hover,select:hover{color:var(--accent);border-color:var(--accent)}
+button[aria-pressed=true]{color:#212e28;background:var(--accent)}
+nav{margin:12px 0;gap:4px}nav button{background:none;color:var(--quiet);font-size:16px;padding:6px 19px}
+a{border-bottom:1px solid var(--rule)}.quiet,footer{color:var(--quiet);font-size:14px}
+#stage{display:grid;place-items:center;position:relative;overflow:auto;max-height:calc(100vh - 260px);min-height:220px}
+#stage>*{display:block;max-width:100%;max-height:max(220px,calc(100vh - 260px));object-fit:contain}
+#stage.actual{display:block}#stage.actual>*{max-width:none;max-height:none;margin:auto}
+#stage.focus{overflow:clip;position:relative;display:flex;justify-content:center;align-items:center;height:max(220px,calc(100vh - 280px))}
+#stage.focus>*{flex:none;max-height:none;max-width:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);width:clamp(1440px,min(235vw,500vh - 1400px),4320px);image-rendering:pixelated}
+#stage #strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,1160px);gap:10px;max-height:none}
+#stage.compare{max-height:none}
+#strip figure{margin:0;min-width:0;background:#1c2f29}
+#strip figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.3em;padding:.6em 1em;font-size:16px}
+#strip small{color:var(--quiet);font-size:13px}
+#strip canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
+#stage.actual #strip{width:calc(3 * 240px + 20px)}
+#stage.actual #strip small{display:none}
+@media(max-width:720px){#stage #strip{grid-template-columns:repeat(2,minmax(0,1fr))}#strip figcaption{font-size:14px}#strip small{display:none}#stage.actual #strip{width:490px}}
+#hint{margin:8px 0;color:#dfd5bf;font-size:14px}#hint strong{font-weight:500;color:var(--accent)}
+#controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar{margin:12px 0 5px}#tabs button,.bar button,.bar select{font-size:14px;padding:6px 12px}
+#tabs{display:flex;gap:5px;flex-wrap:wrap}#clipInfo{font:14px ui-monospace,monospace;color:var(--accent)}
+footer{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}footer a{color:var(--accent)}
+[hidden]{display:none!important}
+@media(max-width:820px){main{padding:10px 12px}nav button,#tabs button,.bar select,.bar button{font-size:13px;padding:5px 7px}h1{font-size:23px}h1 span{font-size:13px}#stage{max-height:70vh}#stage>*{max-height:70vh}}
+</style></head>
+<body>
+<main>
+<header><h1>大千录<span>白芦津　/　行者衣冠</span></h1><div class="switch quiet"><a href="README.md">操作说明</a>　<a href="iterations.md">迭代与质检</a>　<a href="../../../../assets/HumanRealtime/Human.blend" download>Blender 工程 ↓</a></div></header>
+<nav id="sections" aria-label="审阅内容"></nav>
+<div id="stage"><video id="v" muted autoplay playsinline preload="metadata" controls loop></video><img hidden id="shot" alt="白芦津实机画面"><div hidden id="strip"></div></div>
+<div class="bar"><div id="tabs" role="group" aria-label="画面切换"></div>
+<div class="switch"><span id="clipInfo"></span><button id="focus">放大人物</button><button id="size">原始像素</button><a class="quiet" id="link" href="movie.mp4">单独打开 ↗</a></div></div>
+<div id="controls"><button id="play">暂停</button><button id="prev">上一帧</button><button id="next">下一帧</button>
+<select id="rate" aria-label="播放速度"><option value=".25">四分之一速</option><option value=".5">半速</option><option value="1" selected>原速</option></select></div>
+<p id="hint" aria-live="polite"></p>
+<footer><span>实机画面来自本地 Godot，录像隐藏了操作面板。原画单独标注。</span>
+<div class="switch"><a href="../character-plan/Review.html">上一版近景</a>　<a href="../figures/bailu-settlement.png">白芦津定稿全景</a></div></footer>
+</main>
+<script src="scenes.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), v=$('v'), shot=$('shot'), stage=$('stage');
+let page=-1,item=-1,active=null,tabButtons=[],pageButtons=[];
+const press=(arr,index)=>arr.forEach((el,i)=>el.setAttribute('aria-pressed',i===index));
+function button(parent,name,onClick){
+ const el=document.createElement('button');el.textContent=name;el.onclick=onClick;parent.append(el);return el
+}
+function center(){
+ if(stage.classList.contains('focus')){stage.scrollTop=stage.scrollLeft=0;return}
+ stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;stage.scrollTop=(stage.scrollHeight-stage.clientHeight)/2
+}
+function frame(){return Math.max(0,Math.floor(v.currentTime*(active?.fps||30)+.001))}
+function update(){
+ if(!active?.src)return;
+ const f=frame();let current=0;
+ active.items.forEach((entry,i)=>{if(f>=entry[1])current=i});
+ if(current!==item){item=current;press(tabButtons,current)}
+ $('clipInfo').textContent='F '+String(f).padStart(3,'0')+'　'+v.currentTime.toFixed(2)+' s';
+ $('play').textContent=v.paused?'播放':'暂停'
+}
+function choose(i){
+ const [name,value,note]=active.items[i];
+ if(active.compare){
+  $('strip').replaceChildren();press(tabButtons,i);item=i;
+  $('hint').textContent=note||active.note;
+  for(const [title,path,info,x=720,y=386] of value){
+   const card=document.createElement('figure'),cap=document.createElement('figcaption'),meta=document.createElement('small');
+   const source=new Image(),canvas=document.createElement('canvas');
+   canvas.width=240;canvas.height=230;meta.textContent=info;cap.textContent=title;cap.append(meta);
+   const a=document.createElement('a');a.href=path;a.title='打开原图';a.append(canvas);
+   card.append(a,cap);$('strip').append(card);
+   source.onload=()=>{canvas.getContext('2d').drawImage(source,x-120,y-115,240,230,0,0,240,230);canvas.dataset.ready='yes'};
+   source.onerror=()=>cap.textContent=title+'　原图缺失';source.src=path;
+  }
+ }else if(active.src){
+  v.currentTime=(value+.1)/active.fps;v.play().catch(()=>{});update()
+ }else{
+  $('focus').hidden=value.includes('figures/');
+  if($('focus').hidden)resize();
+  shot.alt=name;shot.src=value;$('link').href=value;press(tabButtons,i);item=i;
+  $('hint').textContent=note||active.note
+ }
+}
+function show(i){
+ page=i;item=-1;active=chapters[i];press(pageButtons,page);
+ $('tabs').replaceChildren();tabButtons=active.items.map(([name],i)=>button($('tabs'),name,()=>choose(i)));
+ v.pause();v.hidden=!active.src;shot.hidden=!!active.src||!!active.compare;
+ $('strip').hidden=!active.compare;stage.classList.toggle('compare',!!active.compare);
+ $('link').hidden=$('focus').hidden=!!active.compare;resize();
+ $('controls').hidden=!active.src;$('clipInfo').hidden=!active.src;$('hint').textContent=active.note;
+ if(active.src){v.src=active.src;$('link').href=active.src;v.playbackRate=Number($('rate').value);v.play().catch(()=>{})}
+ else choose(0)
+}
+function step(delta){
+ if(!active.src||!Number.isFinite(v.duration))return;
+ v.pause();let f=Math.max(0,Math.min(frame()+delta,Math.round(v.duration*active.fps)-1));
+ v.currentTime=(f+.1)/active.fps;update()
+}
+function resize(mode=''){
+ for(const key of ['focus','actual'])stage.classList.toggle(key,mode===key);
+ $('focus').textContent=mode==='focus'?'适应窗口':'放大人物';$('size').textContent=mode==='actual'?'适应窗口':'原始像素';center();
+}
+$('size').onclick=()=>resize(stage.classList.contains('actual')?'':'actual');
+$('focus').onclick=()=>resize(stage.classList.contains('focus')?'':'focus');
+$('rate').onchange=()=>v.playbackRate=Number($('rate').value);
+$('play').onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+v.onloadedmetadata=()=>{v.playbackRate=Number($('rate').value);update();center()};shot.onload=center;
+v.ontimeupdate=v.onseeked=v.onpause=v.onplay=update;
+v.onerror=()=>{if(active?.src)$('hint').textContent='无法播放当前视频，请确认视频与页面在同一目录，或单独打开视频。'};
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('select,video')||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();const d=e.key==='ArrowRight'?1:-1;
+  if(active.src)step(d);else choose((item+d+tabButtons.length)%tabButtons.length)
+ }
+});
+pageButtons=chapters.map(({title},i)=>button($('sections'),title,()=>show(i)));show(0);
+</script>
+</body></html>

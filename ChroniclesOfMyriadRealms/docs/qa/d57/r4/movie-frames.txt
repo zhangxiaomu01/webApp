@@ -1,0 +1,84 @@
+Source .godot\testing\d57\movie
+6 3dc24c31910536ac751e9acae21efc67ad43a536bb153c8814663d770bcb8194 mean absolute RGB step 3.81
+32 3c969e5afb0f9cc9470fb350e32741a888c5e74bcfb31d5cc9876dd9ccd0974b mean absolute RGB step 6.46
+38 ccc9918e1dcd7bb2bac7049aaaecac0aada5e18ec6c1e01e987c7e1fd6054377 mean absolute RGB step 1.3
+42 ff705e6ea35c1acd3db6cc1216ecef14c0bf1228b72ccabed34421261957ca47 mean absolute RGB step 0.98
+45 23d6400c062cd70a2be91ecbcb950fed828358da259051fbe468b9e82ca92c64 mean absolute RGB step 1.15
+48 2e3fd7a401a900b7cb8f76b516cdf5d36582adcc3e4b04131a36a5a29cac874d mean absolute RGB step 0.46
+112 2bed3b68b364e484353dc02e62e8c1fe6a6a58411b0b84de59215851637371a8 mean absolute RGB step 3.99
+138 5823f40a4a6d2fdde92a987edbca803858e056449dabb904b0d26eed08c48918 mean absolute RGB step 6.1
+144 f09fec857c04a4ac23dc911a9d4bb45262b1b5a677c50cef99d358dd8ea71d0c mean absolute RGB step 1.22
+148 12faac345d6531bbb43e53f93777d684f71da80f48df2de5a777288317e529e6 mean absolute RGB step 0.8
+151 95a1122e9b28e6c348d301917f45fb5297384c2193061f90e9ef01be27308841 mean absolute RGB step 1.01
+154 884edd880c9e580f84918fb17ca6fa67debaffd86e352603a91513cf0dc23f60 mean absolute RGB step 0.31
+217 79aac6907c95508f96dd43ad5de0d37bec652e1f6c8497214b8e0adcd27fcb1a mean absolute RGB step 2.88
+243 7833aa52dec63fe01f3919d0d570c094a100ef83ff17e2c100e566438cd8dfb8 mean absolute RGB step 5.16
+249 ea008dccd9e981c74c40ac1daa38d2d5077fba734aad31f1d50a4477737e6271 mean absolute RGB step 0.86
+253 0eef7e172b5f29ad33a5c555b515eafbde95a4b48aac72e0adfed81743c6336c mean absolute RGB step 0.84
+256 4da7b5e91f41466c3f03af5ce4405f7939a9abb5bd2182b0795047b1fa382b99 mean absolute RGB step 0.98
+259 f6e562c3f65b8143181f8a17e469d35252e23b4568b7f04ae0804a24e92affec mean absolute RGB step 0.3
+317 d358014e4affa9a73de6a73a07e0c403505af917c827ecf16c4416ca19fc5723 mean absolute RGB step 2.57
+343 542e1a5dcebbc3e1261beb0db71d2c57f037128f76842c443ae4a1b11c7d812f mean absolute RGB step 5.18
+349 8eecac2ae45b23c302e573dee8d7b7da8f2a1cfd2677576a828ea255ba25f033 mean absolute RGB step 0.87
+353 2ca6cf37e33cf801b3fc68cea5b7700204dabc8a8c48fa0c9b627f75409f733f mean absolute RGB step 0.87
+356 b36f1f8a5e85df19fd29a24867d6ac7d6e12cbcdac64d41c176196fa15f4eaee mean absolute RGB step 0.79
+359 ecd371f86e5b86b46466788ce7d906c4c259381f662e5690d04dd7bc93748735 mean absolute RGB step 0.4
+425 0326e428c8c9c30f65ce137b4411a16c517dc2e771cad77aae9493a3545632f3 mean absolute RGB step 3.66
+451 b1c3272df2e82e8fe8beab7bae0bbbe60ff8421d914c016b7331f8b5f6edbdb0 mean absolute RGB step 6.54
+457 1286a7e079c4546e30e4bbc2ea946a9f30abb50aabf89d3f3372b062c8a98384 mean absolute RGB step 1.19
+461 a60d92973e159c43816b8cbd4117793d0b7547604d464bd8b8428bae85338557 mean absolute RGB step 0.84
+464 06dcd1a2d849746eeba873cbd9e9414d58e4209dd7d270c6943b83bfbed7fc88 mean absolute RGB step 0.86
+467 2f1c2404079fd3583229a444fef9e17e48142f477b8c16650cceea3bb187c0c1 mean absolute RGB step 0.39
+531 213d3d28f71a2cd2c70268ca5655f1721a0a5a29a447e0c0fc1e792381a0b9a6 mean absolute RGB step 3.69
+557 932fa3b9879712dc6d3404e79bcce8ad9da31e2c66e8e48d1e55dc6263a9e5f7 mean absolute RGB step 6.41
+563 5ca81e2d71e772f444ca34805ac0c79972fe5ed7c64e2456037b87ef08ce66f3 mean absolute RGB step 1.16
+567 ffeff2ef44e1feef75c97128515b879798d7bcdecbcb7c229f00e3caccf266e0 mean absolute RGB step 0.81
+570 96e3d681faa2f487c617b93c0c3148215532e6c3a6924bd3993cb3505e14ff99 mean absolute RGB step 0.5
+573 6417c6fa606d034e4daae74550660e39250eaad09c9b0a362f923eb095edf237 mean absolute RGB step 0.27
+636 d1a3d5b413fc5fca58a9baaca29f6d970f7fed3a5bb5dbdf0e5165751400a1c6 mean absolute RGB step 3.73
+662 0f8020b4e653a7d597719bafbbff37f175a9468f92363574c281c5489b459630 mean absolute RGB step 6.32
+668 fd3930d1e3a4acc0b4541114ae454b293a8917f21a6efb03d3ccc2a6de382179 mean absolute RGB step 1.17
+672 aecfab1942e6491381d698c740d182c094c69627055d12efcf8e99e04f6366e7 mean absolute RGB step 0.96
+675 eb6724b634cbeedd99f470c011bff610ccc85b75f340fc6400491b0ffb34e888 mean absolute RGB step 1.23
+678 127a3a251939b32be2409cb4ddcf41d25cc83b5a6d57966804e6e4d01634884d mean absolute RGB step 0.33
+736 2ab47046d1f98b49c6976b8e4212f6b04acd4a8c0be2fb1f1f3dfe14dca5e190 mean absolute RGB step 3.46
+762 402c535783bf086472b763a6ec1484496b43cc0491bfc842630a6cb530f7e35d mean absolute RGB step 5.92
+768 72e90323f0ff77128e5ac1bfb268943cc4f4c98bd041d16d58e443596923d3c2 mean absolute RGB step 1.12
+772 82e598cd8ca7cb8e5b513101d6715514406fdd661a0ac80cde9447ccf7c51d43 mean absolute RGB step 0.86
+775 283ccd7fc699fa432e275284e2cc1368f6aeabd838fc9e16f1d506dcf2ed6106 mean absolute RGB step 1.12
+778 ad2aea20b6a108d186fdcd78e3d0291268bdef8975e817fcb586841d012cd308 mean absolute RGB step 0.37
+838 images. SHA256 over concatenated binary digests e748c31f95f009257bfb63204cc1507db6617a6d0572fa458d24f716276d8155
+Repeated whole frames [] total 0
+Largest motion ROI changes including moving background [(442, 6.79), (653, 6.78), (656, 6.78), (448, 6.78), (655, 6.77), (753, 6.77), (659, 6.76), (652, 6.75), (760, 6.75), (441, 6.74), (654, 6.73), (443, 6.73), (657, 6.72), (759, 6.72), (756, 6.71)]
+Chapter 0 to 105
+draw whole-ROI peak 1.38 at 39
+strike whole-ROI peak 2.54 at 60
+return whole-ROI peak 1.02 at 88
+Chapter 106 to 210
+draw whole-ROI peak 1.33 at 145
+strike whole-ROI peak 1.86 at 168
+return whole-ROI peak 0.86 at 192
+Chapter 211 to 310
+draw whole-ROI peak 1.14 at 251
+strike whole-ROI peak 2.06 at 270
+return whole-ROI peak 0.97 at 294
+Chapter 311 to 418
+draw whole-ROI peak 0.94 at 351
+strike whole-ROI peak 1.8 at 373
+return whole-ROI peak 0.7 at 402
+Chapter 419 to 524
+draw whole-ROI peak 1.3 at 458
+strike whole-ROI peak 2.28 at 479
+return whole-ROI peak 0.89 at 508
+Chapter 525 to 629
+draw whole-ROI peak 1.16 at 563
+strike whole-ROI peak 1.49 at 585
+return whole-ROI peak 0.46 at 614
+Chapter 630 to 729
+draw whole-ROI peak 1.4 at 670
+strike whole-ROI peak 2.65 at 689
+return whole-ROI peak 1.11 at 712
+Chapter 730 to 837
+draw whole-ROI peak 1.23 at 769
+strike whole-ROI peak 2.04 at 793
+return whole-ROI peak 1.01 at 820

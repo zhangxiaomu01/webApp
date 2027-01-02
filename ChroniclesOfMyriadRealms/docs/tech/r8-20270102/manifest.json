@@ -1,0 +1,11 @@
+{
+  "engine": "D:\\Software\\Godot_v4.8-stable_mono_win64\\Godot_v4.8-stable_mono_win64_console.exe",
+  "dll_sha256": "3CD256D2D3A6139993D3AE33FA62D00D026629D84F580A89643B93DA53EC0681",
+  "glb_sha256": "2E11E4CCAB1A553857E50004BED5D4CF6C2C121548DB7181A7CFF748DF2D03BB",
+  "glb_bytes": 5726252,
+  "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "logical_cpus": 24,
+  "repeat": 3,
+  "profile": "All",
+  "smoke": false
+}

@@ -1,0 +1,20 @@
+run-20270101-165453-15ec3bd2 2027-01-01T16:54:53.6054157Z paced requested 2100 seconds
+Daqianlu.dll 844A3C3ECC0E4C993271F27ABB2047D4CEEC407F5E9CD544D65AC6A6BF1A8326
+Human.glb 48D1C6F1F0C0F3FFAE3D1037C8391BA9C16BCD2C5BE0BF084056BB51399842D6
+events=141 frames=126031 wall=2100.518s cycles=1150 looks=16/16 attacks=32/32
+counts {'appearance': 3450, 'attack': 1150, 'focus': 288, 'light': 384, 'pause': 1150, 'press': 24020, 'release': 1150, 'run': 383, 'save': 289, 'walk': 767, 'zoom': 575}
+clock=1883.350000s max abs drift=0.00000000s
+  objects first=1746.00 min=1746.00 max=3491.00 last=2314.00
+  nodes first=21.00 min=21.00 max=21.00 last=21.00
+  orphans first=0.00 min=0.00 max=0.00 last=0.00
+  native_bytes MiB first=301.66 min=301.66 max=303.09 last=302.37
+  render_bytes MiB first=0.00 min=0.00 max=0.00 last=0.00
+process sample count=137 including startup
+  private_bytes MiB first=6.22 min=6.22 max=374.68 last=359.16
+  working_set_bytes MiB first=15.08 min=15.08 max=419.95 last=404.95
+  cpu_s first=0.02 min=0.02 max=158.78 last=158.78
+  handles first=218.00 min=218.00 max=442.00 last=435.00
+Change in median MiB, final vs initial fifth after 10 min warmup
+  private_bytes -3.73
+  working_set_bytes -3.57
+Completed requested interval without detected errors

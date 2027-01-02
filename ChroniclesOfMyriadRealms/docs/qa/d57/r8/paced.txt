@@ -1,0 +1,20 @@
+run-20270101-182651-19d886cf 2027-01-01T18:26:51.5454007Z paced requested 95 seconds
+Human.glb 2E11E4CCAB1A553857E50004BED5D4CF6C2C121548DB7181A7CFF748DF2D03BB
+Daqianlu.dll 3CD256D2D3A6139993D3AE33FA62D00D026629D84F580A89643B93DA53EC0681
+events=11 frames=5781 wall=96.351s cycles=36 looks=36/36 attacks=32/32
+counts {'appearance': 108, 'attack': 36, 'focus': 9, 'light': 12, 'pause': 36, 'press': 805, 'release': 36, 'run': 12, 'save': 10, 'walk': 24, 'zoom': 18}
+paced timeline minus wall ms at heartbeats min=-1.000 max=16.000 final=-1.000
+draw/return starts 36 36
+clock=89.550000s max abs drift=0.00000000s
+  objects first=1760.00 min=1760.00 max=2672.00 last=1957.00
+  nodes first=24.00 min=24.00 max=24.00 last=24.00
+  orphans first=0.00 min=0.00 max=0.00 last=0.00
+  native_bytes MiB first=304.10 min=304.10 max=305.33 last=304.89
+  render_bytes MiB first=0.00 min=0.00 max=0.00 last=0.00
+process sample count=10 including startup
+  private_bytes MiB first=18.97 min=18.97 max=379.88 last=379.88
+  working_set_bytes MiB first=42.76 min=42.76 max=424.99 last=424.99
+  cpu_s first=0.03 min=0.03 max=6.97 last=6.97
+  handles first=295.00 min=295.00 max=437.00 last=437.00
+No long-duration trend estimate
+Completed requested interval without detected errors

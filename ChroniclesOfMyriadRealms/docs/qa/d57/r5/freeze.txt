@@ -1,0 +1,87 @@
+EDC969D4A3D95BB9A068CBF2B9BC13F38197A4A015A7008AE2A3A80E4DF9E828 I:\Project\webApp\ChroniclesOfMyriadRealms\.godot\testing\d57qa\r5-test-9ee0cb880a7a4b929274194b20aef9be\.godot\mono\temp\bin\Debug\Daqianlu.dll
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+
+Human.glb: 74 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobePlum, RobeWhite, Sachet, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+Treatment false Thrust f=20.0000003576279 count=74
+Human.glb: 74 bones, Body, FaceF, FaceM, HairLong, HairPony, Pendant, RobeJade, RobePlum, RobeWhite, Sachet, Scabbard, Sword / Cut, Draw, Idle, Return, Rise, Run, Sweep, Thrust, Walk
+Secondary motion: 20 joints. Clip times: 0.8666666746139526, 0.8666666746139526, 1.2000000476837158, 1.149999976158142, 1, 1.2666666507720947, 0.6000000238418579, 0.3499999940395355, 0.5
+Treatment true Thrust f=20.0000003576279 count=74
+V changed during ["pendant", "tassel"] after reversal ["pendant", "tassel"]
+ERROR: pose changed after V
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/e2e/d57/scene.gd:113)
+       [1] experiment (res://tests/e2e/d57/freeze.gd:41)
+       [2] frames (res://tests/e2e/d57/scene.gd:127)
+B changed during ["pendant", "tassel"] after reversal ["pendant", "tassel"]
+ERROR: pose changed after B
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/e2e/d57/scene.gd:113)
+       [1] experiment (res://tests/e2e/d57/freeze.gd:41)
+       [2] frames (res://tests/e2e/d57/scene.gd:127)
+U changed during ["hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"] after reversal ["hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"]
+ERROR: pose changed after U
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/e2e/d57/scene.gd:113)
+       [1] experiment (res://tests/e2e/d57/freeze.gd:41)
+       [2] frames (res://tests/e2e/d57/scene.gd:127)
+J changed during ["back_L", "backHem_L", "back_R", "backHem_R", "front_L", "frontHem_L", "front_R", "frontHem_R", "belt", "beltTip", "sleeve_L", "sleeve_R", "hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"] after reversal ["back_L", "backHem_L", "back_R", "backHem_R", "front_L", "frontHem_L", "front_R", "frontHem_R", "belt", "beltTip", "sleeve_L", "sleeve_R", "hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"]
+ERROR: pose changed after J
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/e2e/d57/scene.gd:113)
+       [1] experiment (res://tests/e2e/d57/freeze.gd:41)
+       [2] frames (res://tests/e2e/d57/scene.gd:127)
+K changed during ["back_L", "backHem_L", "back_R", "backHem_R", "front_L", "frontHem_L", "front_R", "frontHem_R", "belt", "beltTip", "sleeve_L", "sleeve_R", "hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"] after reversal ["back_L", "backHem_L", "back_R", "backHem_R", "front_L", "frontHem_L", "front_R", "frontHem_R", "belt", "beltTip", "sleeve_L", "sleeve_R", "hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"]
+ERROR: pose changed after K
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/e2e/d57/scene.gd:113)
+       [1] experiment (res://tests/e2e/d57/freeze.gd:41)
+       [2] frames (res://tests/e2e/d57/scene.gd:127)
+I changed during ["back_L", "backHem_L", "back_R", "backHem_R", "front_L", "frontHem_L", "front_R", "frontHem_R", "belt", "beltTip", "sleeve_L", "sleeve_R", "hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"] after reversal ["back_L", "backHem_L", "back_R", "backHem_R", "front_L", "frontHem_L", "front_R", "frontHem_R", "belt", "beltTip", "sleeve_L", "sleeve_R", "hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"]
+ERROR: pose changed after I
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/e2e/d57/scene.gd:113)
+       [1] experiment (res://tests/e2e/d57/freeze.gd:41)
+       [2] frames (res://tests/e2e/d57/scene.gd:127)
+X changed during ["back_L", "backHem_L", "back_R", "backHem_R", "front_L", "frontHem_L", "front_R", "frontHem_R", "belt", "beltTip", "sleeve_L", "sleeve_R", "hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"] after reversal ["back_L", "backHem_L", "back_R", "backHem_R", "front_L", "frontHem_L", "front_R", "frontHem_R", "belt", "beltTip", "sleeve_L", "sleeve_R", "hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"]
+ERROR: pose changed after X
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/e2e/d57/scene.gd:113)
+       [1] experiment (res://tests/e2e/d57/freeze.gd:41)
+       [2] frames (res://tests/e2e/d57/scene.gd:127)
+H changed during ["back_L", "backHem_L", "back_R", "backHem_R", "front_L", "frontHem_L", "front_R", "frontHem_R", "belt", "beltTip", "sleeve_L", "sleeve_R", "hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"] after reversal ["back_L", "backHem_L", "back_R", "backHem_R", "front_L", "frontHem_L", "front_R", "frontHem_R", "belt", "beltTip", "sleeve_L", "sleeve_R", "hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"]
+ERROR: pose changed after H
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/e2e/d57/scene.gd:113)
+       [1] experiment (res://tests/e2e/d57/freeze.gd:41)
+       [2] frames (res://tests/e2e/d57/scene.gd:127)
+R changed during ["back_L", "backHem_L", "back_R", "backHem_R", "front_L", "frontHem_L", "front_R", "frontHem_R", "belt", "beltTip", "sleeve_L", "sleeve_R", "hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"] after reversal ["back_L", "backHem_L", "back_R", "backHem_R", "front_L", "frontHem_L", "front_R", "frontHem_R", "belt", "beltTip", "sleeve_L", "sleeve_R", "hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"]
+ERROR: pose changed after R
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/e2e/d57/scene.gd:113)
+       [1] experiment (res://tests/e2e/d57/freeze.gd:41)
+       [2] frames (res://tests/e2e/d57/scene.gd:127)
+Y changed during ["back_L", "backHem_L", "back_R", "backHem_R", "front_L", "frontHem_L", "front_R", "frontHem_R", "belt", "beltTip", "sleeve_L", "sleeve_R", "hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"] after reversal ["back_L", "backHem_L", "back_R", "backHem_R", "front_L", "frontHem_L", "front_R", "frontHem_R", "belt", "beltTip", "sleeve_L", "sleeve_R", "hair_C", "hairTip_C", "hair_L", "hairTip_L", "hair_R", "hairTip_R", "pendant", "tassel"]
+ERROR: pose changed after Y
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/e2e/d57/scene.gd:113)
+       [1] experiment (res://tests/e2e/d57/freeze.gd:41)
+       [2] frames (res://tests/e2e/d57/scene.gd:127)
+Different poses across first 12 resumed frames vs untouched control 240
+ERROR: resumed pose differs from control
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] expect (res://tests/e2e/d57/scene.gd:113)
+       [1] run (res://tests/e2e/d57/freeze.gd:59)
+       [2] experiment (res://tests/e2e/d57/freeze.gd:49)
+       [3] frames (res://tests/e2e/d57/scene.gd:127)

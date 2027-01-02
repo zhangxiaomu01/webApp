@@ -1,0 +1,23 @@
+Source I:\Project\webApp\ChroniclesOfMyriadRealms\.godot\testing\d57\run
+15 01c86014373e2ae033dd0d67bbc9fb1290e5fdd38148d94ce324b488bc297b0f mean absolute RGB step 8.77
+67 a06569c47caed183a5c66ef2f43f0027260e950e8275098c02b9412825fa4f1b mean absolute RGB step 10.29
+121 9c4866b2128cd523cb8feb6e65bda73fb398e8dc85870e34c9f1425bfb856eff mean absolute RGB step 14.47
+151 c1cb44186702f74c3529b36338355c10f865838c6a86f5540fe6677e91394a65 mean absolute RGB step 14.73
+223 95fd4e396d389f6b11cd2860683e5e7b5081278b3c1152684f6f0d2dd9e4e2fd mean absolute RGB step 12.58
+241 0a2ba59c04596d09f05a4a861007d97936f3ac1bd5270ef7533cb39592083569 mean absolute RGB step 13.05
+268 eb2f5a5196466c70972dc7bd721e34d07bab025794e1d9d848733723b225c31e mean absolute RGB step 8.52
+269 963f45efd0e5e499ff62d9fd597f293aef204eacc5c3741737535ebfdd477415 mean absolute RGB step 9.41
+270 8837a25c86432af3d2e35563027a1851dc8de0e3c1371ecc34dae04c6fc07aea mean absolute RGB step 9.08
+271 3aacef775fa1a862ca280e188a6a391f1f704039c051d3e3d80e9aee88788537 mean absolute RGB step 8.02
+272 7f6cf3f37c9c279e0a42a4af44482374d267e9fc316538ee535f59bb77d1f4c9 mean absolute RGB step 6.58
+273 3fa5f533ef2933a38945e5b31dbf33b3d6e3b65222f460b4d37397d7f91c24b8 mean absolute RGB step 3.34
+274 acad64f3b57ff6d7b2758d2adca6bfd10150ad87e07e0e385ac76fbd81ba94f3 mean absolute RGB step 2.44
+275 10d89e10501de9a850e4d0df100b24bd0a82fefe28d33bab57b39cc73cf1d628 mean absolute RGB step 1.81
+276 ed4865a7c95f1bc2aa5fd020344ccf39246dca29c21c537496bbeb7b79836021 mean absolute RGB step 1.36
+277 f7eb839f44e0954d63fe9b1e04217494aa6eec5aa948ece5419adc38a253827f mean absolute RGB step 1.04
+314 f475184018336fe61859429525575b1d47e7e60b4c9c4c81e23bcdef99fd4708 mean absolute RGB step 6.54
+330 858ff75cf7b78b1319714e065c749e2eeccbfd4988d49cc7715a5bb2d62b8935 mean absolute RGB step 10.28
+384 fedd2a56d12369ce95e2e21adbd7b9eb3ff8aa2f7da95ae45a0cd2490ea55fe6 mean absolute RGB step 14.13
+430 images. SHA256 over concatenated binary digests 6052a0726339187c8f568a4637db2c3369d6729c6ac0369685437ac96b26c94d
+Repeated whole frames [] total 0
+Largest motion ROI changes including moving background [(103, 17.53), (178, 17.46), (174, 17.33), (99, 17.24), (98, 17.01), (173, 16.88), (102, 16.85), (104, 16.72), (177, 16.59), (179, 16.48), (175, 16.45), (176, 16.44), (100, 16.44), (101, 16.43), (170, 16.21)]

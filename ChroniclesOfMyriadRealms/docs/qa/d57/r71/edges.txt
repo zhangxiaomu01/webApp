@@ -1,0 +1,14 @@
+close night top changed fraction 0.9956 median max channel delta 39.0
+close night bottom changed fraction 1.0 median max channel delta 46.0
+close night left changed fraction 1.0 median max channel delta 57.0
+close night right changed fraction 1.0 median max channel delta 30.0
+bridge-day bridge-night top changed fraction 1.0 median max channel delta 43.0
+bridge-day bridge-night bottom changed fraction 1.0 median max channel delta 49.0
+bridge-day bridge-night left changed fraction 0.9996 median max channel delta 56.0
+bridge-day bridge-night right changed fraction 1.0 median max channel delta 54.0
+clinic-day clinic-night top changed fraction 1.0 median max channel delta 44.0
+clinic-day clinic-night bottom changed fraction 0.9995 median max channel delta 59.0
+clinic-day clinic-night left changed fraction 1.0 median max channel delta 57.0
+clinic-day clinic-night right changed fraction 0.9992 median max channel delta 56.0
+UI vs hidden, changed y intervals [(0, 57), (790, 839)]
+Changed pixels inside y=58..789 0

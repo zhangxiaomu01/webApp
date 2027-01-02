@@ -330,6 +330,7 @@ public partial class Main
     }
     public override void _Notification(int what)
     {
+        if (what == NotificationPredelete) ReleaseSceneResources();
         if (what == NotificationWMWindowFocusOut) studyLeft = studyRight = false;
     }
     void InputStudy(InputEvent e)

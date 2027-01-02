@@ -1,0 +1,91 @@
+Source I:\Project\webApp\ChroniclesOfMyriadRealms\.godot\testing\d57
+day d5e52a8b78fd5f5bbec76465628c78a7d6c0dd401447b535b6f534d4d53b4268
+close 27adca832cb18e8eed7358941ad7e314a1c23825f29bd2fe399a3f3986b6e410
+male b4696c93906119aa0fffa21c9f32943e8215442ccfc3ef0c8903b8389ef30c99
+pony 75286451183a38e1bb6d4aff7402f7cd0b149a74c917db67202f67dfedd6f386
+jade abcc18f67fe1b52fb1d3d22d94c5e395b0100548addadaa7967bc618b6d5e136
+plain f46020d1e85b1519ab4980272150149fd31552e9e3ef469d89f29c0bcde480ea
+sunset 97250e67e0d88237742fd7e97a671d96d548e672bfb8373ae64eb03e9578fa87
+night 0eed15a12a6b8266876c92ef44f74d4a08876e3b42e85f53c5df1ad88570998d
+run 2bc02e28a1c5ecdb506bb9509ef4859b08dff63d0e29831ae5f02f8512a2b0e2
+cut 23a15a388a2d4b063a6838f57025b3b8fec3eb2351fb254e734338cc1571eed8
+rise 2f5f1d28ecd09dc9d3ca25f8448befaff6df3755857b860fb2988e337ecea88d
+thrust 94fffc9a44ef5cf4d4253b57edc7654c4bbd5d5348a25d9285a2beda1586226d
+sweep dab90058812f97ed05a0644195ba14088d436916e4562220c5a83bf718c3ecb2
+wardrobe da46df39b19c84f19ed7b69ae615c50f637d658ca7f3a6180fa5e26f0def9ca8
+side c2824fc5c9cbd2a8d6b36eb18fe076115a3949965b7edbb69b5977432bd0511a
+diagonal 254a544d8a2ab099cfb66a6c2ca84ae39ac267ee77e9c384c24ad7251060b0a9
+rear-angle e70f2fda6df897175006d0b609d08976cd51a7e65ab3561adcbf66d7279661c6
+back 5ab2ea7219841ce5093904bfa11514861f3845149eb98d262c193fea08e6c86e
+rear-left 3ed2aa9489265a11cedb1668c1c3ad311afa79474ad80756812eeaa3bb591735
+left 8667a9f8b7d60db7a0cbf095e6e76386f35bb317413e91a54adfa62c6c7357c3
+diagonal-left 299a37f74179b18613184afbcccc47247ed7d19108c47bb6dda42af1634c600b
+plum dcf8b6df6fc4ca753d5b8f4207646788ac92ebd83472e3101ee31303809b8f82
+sachet c26b0a443bcc43efd1a1ea94103a533246af120df16f4d1c15f5ae30bcfe824a
+plum-male a229ec23fc42eaec0211f98e3cb3b908d6849a586fb489f6a8624d31d02aa875
+plum-back 108e11eb5d6927e7a788dd95ed394779fdbac35b71e72263b45cd28ad3103559
+plum-side 66a677820a97c1bb9ef30e2f03a3c7ca2a63f2ea84792f0f00e6d4f35c042753
+sachet-male 478fdfa784da59e82f2f1463a9788075cd3985eb3d8be851fda0892141040716
+controls b547c35f947a5843d06d5d2ebba8480e28d2dd13e8b257c0016bfbe8cad55694
+bridge-day 979d6f3010ba6dfd36b5bfa89f7f50b1b55480e3f0b4bec5c41e3e7e68220ec5
+bridge-dusk 4462419abf7bc6fda9c46b53cdc3f72d5826dbad756ae3f6b3d0f9e890d8a630
+bridge-night cec1ce660db7ff608426a19f8f79d8034f700a6de04bb6b38abed6ea2b85a238
+eaves 9833b840472a0bdb1df52de59b513958efe662f534ed4698f25f04d9c80327ae
+clinic-day de576941fa530abc2d3cf2319b4342d7b706410adc881a056a9b65a30a7814e2
+clinic-night ecd93a4bc37d85e74ee9a9dc040e560e6f1a098643b0d18f4b0f60056e8ae168
+bamboo bf3187a7d8627e873c1098812d5fb812a02f3a2f7bbf88940ef03070b8827355
+lamp 6fe442b42413b97a104b291e786f25aa1d393a5ae2f45eccfc96b8e4f15644a7
+outing repeats day (same stop, time and zoom)
+outing d5e52a8b78fd5f5bbec76465628c78a7d6c0dd401447b535b6f534d4d53b4268
+shade 6c49a91524a2d03076b65cc23c7999cff63fa415342feefee22a061c4a332af5
+behind fc7026284421e56aa784d9f958b7f3525ec8beac2e48c5f8674e4ded75fd0e59
+entry e6df3f05aeb5422265442bb8b197bd33fd7ed22bb431ab9f9c7601970f9758b1
+natural 11083d302c907124df1028221f9ee47cf5a042c9c7ff26b12df6230907e4d7a4
+lantern 86ca061389efd6b64f43cd7a33da436b3771dff8add51e48d441cbfc32ba995f
+details 80860c65bac59e107bb93f26860ae1a90a890b47818c2f44521d151b613b4528
+male changed pixels=6512 bounds x=690..753 y=297..458 outside review zone=0
+pony changed pixels=1345 bounds x=692..746 y=297..368 outside review zone=0
+jade changed pixels=4661 bounds x=690..753 y=361..458 outside review zone=0
+plain changed pixels=157 bounds x=712..720 y=401..432 outside review zone=0
+run changed pixels=9608 bounds x=668..761 y=297..463 outside review zone=0
+cut changed pixels=10709 bounds x=631..775 y=297..463 outside review zone=0
+rise changed pixels=11368 bounds x=680..794 y=275..465 outside review zone=0
+thrust changed pixels=13314 bounds x=679..898 y=297..465 outside review zone=0
+sweep changed pixels=11487 bounds x=679..803 y=297..465 outside review zone=0
+side changed pixels=8680 bounds x=675..755 y=297..464 outside review zone=0
+diagonal changed pixels=8552 bounds x=678..763 y=297..465 outside review zone=0
+rear-angle changed pixels=9046 bounds x=676..753 y=297..463 outside review zone=0
+back changed pixels=7132 bounds x=682..757 y=297..463 outside review zone=0
+rear-left changed pixels=8805 bounds x=676..763 y=297..463 outside review zone=0
+left changed pixels=8687 bounds x=682..764 y=297..464 outside review zone=0
+diagonal-left changed pixels=8716 bounds x=682..761 y=297..465 outside review zone=0
+plum changed pixels=4829 bounds x=689..752 y=360..458 outside review zone=0
+sachet changed pixels=313 bounds x=710..722 y=401..435 outside review zone=0
+plum-male changed pixels=6623 bounds x=689..752 y=297..458 outside review zone=0
+plum-back changed pixels=8166 bounds x=682..757 y=297..463 outside review zone=0
+plum-side changed pixels=8734 bounds x=678..763 y=297..465 outside review zone=0
+sachet-male changed pixels=2212 bounds x=692..746 y=297..435 outside review zone=0
+close RGB medians [('bun', [74, 55, 55]), ('fringe', [60, 42, 46]), ('face', [214, 177, 147]), ('robe', [212, 199, 188]), ('stone', [149, 144, 140])]
+sunset RGB medians [('bun', [88, 53, 45]), ('fringe', [78, 46, 40]), ('face', [191, 127, 94]), ('robe', [189, 140, 113]), ('stone', [145, 125, 115])]
+night RGB medians [('bun', [47, 45, 63]), ('fringe', [39, 38, 57]), ('face', [119, 114, 122]), ('robe', [106, 115, 137]), ('stone', [93, 93, 101])]
+bridge-day RGB medians [('bun', [74, 55, 55]), ('fringe', [60, 42, 46]), ('face', [214, 177, 147]), ('robe', [212, 199, 188]), ('stone', [157, 112, 78])]
+bridge-dusk RGB medians [('bun', [99, 60, 45]), ('fringe', [91, 54, 42]), ('face', [204, 133, 91]), ('robe', [197, 143, 109]), ('stone', [152, 102, 70])]
+bridge-night RGB medians [('bun', [86, 66, 63]), ('fringe', [88, 67, 60]), ('face', [166, 130, 107]), ('robe', [146, 128, 121]), ('stone', [99, 75, 66])]
+eaves RGB medians [('bun', [68, 51, 55]), ('fringe', [55, 40, 46]), ('face', [184, 156, 141]), ('robe', [178, 169, 171]), ('stone', [107, 107, 108])]
+clinic-day RGB medians [('bun', [70, 52, 55]), ('fringe', [57, 41, 46]), ('face', [196, 165, 143]), ('robe', [192, 181, 178]), ('stone', [203, 161, 135])]
+clinic-night RGB medians [('bun', [73, 59, 63]), ('fringe', [67, 53, 58]), ('face', [150, 120, 109]), ('robe', [135, 122, 122]), ('stone', [134, 108, 97])]
+bamboo RGB medians [('bun', [74, 55, 55]), ('fringe', [60, 42, 46]), ('face', [179, 158, 108]), ('robe', [153, 152, 115]), ('stone', [146, 142, 137])]
+shade RGB medians [('bun', [71, 53, 55]), ('fringe', [58, 41, 46]), ('face', [200, 167, 144]), ('robe', [196, 185, 180]), ('stone', [104, 105, 107])]
+behind RGB medians [('bun', [74, 55, 55]), ('fringe', [60, 42, 46]), ('face', [214, 177, 147]), ('robe', [212, 199, 188]), ('stone', [144, 139, 135])]
+entry RGB medians [('bun', [68, 56, 63]), ('fringe', [61, 50, 58]), ('face', [139, 115, 110]), ('robe', [125, 116, 123]), ('stone', [79, 77, 83])]
+lantern RGB medians [('bun', [74, 60, 63]), ('fringe', [66, 53, 58]), ('face', [145, 119, 111]), ('robe', [127, 119, 126]), ('stone', [65, 69, 82])]
+close median weighted RGB samples (hair face robe) [46.29, 182.91, 200.97]
+night median weighted RGB samples (hair face robe) [39.62, 115.93, 114.46]
+bridge-day median weighted RGB samples (hair face robe) [46.29, 182.91, 200.97]
+bridge-night median weighted RGB samples (hair face robe) [70.89, 135.78, 131.25]
+eaves median weighted RGB samples (hair face robe) [43.41, 160.87, 171.45]
+entry median weighted RGB samples (hair face robe) [53.17, 119.24, 118.45]
+clinic-day median weighted RGB samples (hair face robe) [44.51, 169.58, 183.48]
+clinic-night median weighted RGB samples (hair face robe) [56.27, 125.16, 124.83]
+behind median weighted RGB samples (hair face robe) [46.29, 182.91, 200.97]
+PASS 42 frames, 41 distinct. Difference boxes and colour samples require visual review.
